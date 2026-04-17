@@ -72,27 +72,15 @@ MERGED from [androidx.dynamicanimation:dynamicanimation:1.0.0] /home/al/.gradle/
 MERGED from [androidx.legacy:legacy-support-core-utils:1.0.0] /home/al/.gradle/caches/transforms-3/f9536f68af8e285e98efee3bbd3435d1/transformed/legacy-support-core-utils-1.0.0/AndroidManifest.xml:17:1-22:12
 MERGED from [androidx.viewpager2:viewpager2:1.0.0] /home/al/.gradle/caches/transforms-3/5bc1f277842d067deb75a70c41f8960a/transformed/jetified-viewpager2-1.0.0/AndroidManifest.xml:17:1-24:12
 MERGED from [com.google.mlkit:barcode-scanning:17.2.0] /home/al/.gradle/caches/transforms-3/0ebc2dc7e1247bb902851c2ef15fda88/transformed/jetified-barcode-scanning-17.2.0/AndroidManifest.xml:2:1-7:12
-MERGED from [com.google.mlkit:image-labeling:17.0.1] /home/al/.gradle/caches/transforms-3/adc0ad09edc6a6c7cb6f6e7d1ec8b538/transformed/jetified-image-labeling-17.0.1/AndroidManifest.xml:2:1-17:12
 MERGED from [com.google.mlkit:text-recognition:16.0.0] /home/al/.gradle/caches/transforms-3/f5eadf116b1cac2602110051840a0d9f/transformed/jetified-text-recognition-16.0.0/AndroidManifest.xml:2:1-7:12
 MERGED from [com.google.android.gms:play-services-mlkit-barcode-scanning:18.3.0] /home/al/.gradle/caches/transforms-3/a363a3c069dbb1c5bfebb0bb14ff494f/transformed/jetified-play-services-mlkit-barcode-scanning-18.3.0/AndroidManifest.xml:2:1-18:12
 MERGED from [com.google.mlkit:barcode-scanning-common:17.0.0] /home/al/.gradle/caches/transforms-3/4f89dce5fba05bfc52479806538af022/transformed/jetified-barcode-scanning-common-17.0.0/AndroidManifest.xml:2:1-7:12
-MERGED from [com.google.mlkit:image-labeling-default-common:16.0.0] /home/al/.gradle/caches/transforms-3/24992221a6324b943458ea4b920d2bac/transformed/jetified-image-labeling-default-common-16.0.0/AndroidManifest.xml:2:1-7:12
-MERGED from [com.google.mlkit:image-labeling-common:17.0.0] /home/al/.gradle/caches/transforms-3/006daa8ae2124605d1a08e6920c4d0ab/transformed/jetified-image-labeling-common-17.0.0/AndroidManifest.xml:2:1-7:12
-MERGED from [com.google.mlkit:vision-internal-vkp:18.0.0] /home/al/.gradle/caches/transforms-3/6dc80a08f8a3dfa2ffe8927f553b4005/transformed/jetified-vision-internal-vkp-18.0.0/AndroidManifest.xml:2:1-17:12
 MERGED from [com.google.mlkit:text-recognition-bundled-common:16.0.0] /home/al/.gradle/caches/transforms-3/1a2ca654184636bef7f9b537200007b5/transformed/jetified-text-recognition-bundled-common-16.0.0/AndroidManifest.xml:2:1-7:12
 MERGED from [com.google.android.gms:play-services-mlkit-text-recognition:19.0.0] /home/al/.gradle/caches/transforms-3/b3dfd3795b9515d71dea618cd306b9c4/transformed/jetified-play-services-mlkit-text-recognition-19.0.0/AndroidManifest.xml:2:1-8:12
 MERGED from [com.google.android.gms:play-services-mlkit-text-recognition-common:19.0.0] /home/al/.gradle/caches/transforms-3/85c47448a4e20da9bac9cbfc6d3dd7eb/transformed/jetified-play-services-mlkit-text-recognition-common-19.0.0/AndroidManifest.xml:2:1-18:12
 MERGED from [com.google.mlkit:vision-common:17.3.0] /home/al/.gradle/caches/transforms-3/93a1e9b1ea5ce4e9869766b548b91726/transformed/jetified-vision-common-17.3.0/AndroidManifest.xml:2:1-18:12
 MERGED from [com.google.mlkit:common:18.9.0] /home/al/.gradle/caches/transforms-3/3de1a64be53ca135bfc9a37167bb8b2d/transformed/jetified-common-18.9.0/AndroidManifest.xml:2:1-26:12
-MERGED from [com.google.android.gms:play-services-clearcut:17.0.0] /home/al/.gradle/caches/transforms-3/437edd3a5f11441daf0eb3fb4ce157e1/transformed/jetified-play-services-clearcut-17.0.0/AndroidManifest.xml:17:1-24:12
-MERGED from [com.google.android.gms:play-services-phenotype:17.0.0] /home/al/.gradle/caches/transforms-3/3d9e29d1a2e09c4e51e4d156c60eb66e/transformed/jetified-play-services-phenotype-17.0.0/AndroidManifest.xml:17:1-24:12
 MERGED from [com.google.android.gms:play-services-base:18.1.0] /home/al/.gradle/caches/transforms-3/c2c9a22ce195fef39377b3038a6585b8/transformed/jetified-play-services-base-18.1.0/AndroidManifest.xml:16:1-24:12
-MERGED from [androidx.room:room-runtime:2.6.1] /home/al/.gradle/caches/transforms-3/0d0b281686c3ff5d4689287c4fec24dc/transformed/room-runtime-2.6.1/AndroidManifest.xml:17:1-31:12
-MERGED from [androidx.room:room-ktx:2.6.1] /home/al/.gradle/caches/transforms-3/b714e6b8315946cce8a4d0c84e910bc9/transformed/jetified-room-ktx-2.6.1/AndroidManifest.xml:17:1-22:12
-MERGED from [androidx.compose.runtime:runtime-saveable-android:1.5.4] /home/al/.gradle/caches/transforms-3/cee937b8124028916fa3d078e21b2308/transformed/jetified-runtime-saveable-release/AndroidManifest.xml:2:1-7:12
-MERGED from [androidx.compose.runtime:runtime-android:1.5.4] /home/al/.gradle/caches/transforms-3/38f44d669b4eaaa444e52bec2a298548/transformed/jetified-runtime-release/AndroidManifest.xml:2:1-7:12
-MERGED from [androidx.datastore:datastore-preferences:1.0.0] /home/al/.gradle/caches/transforms-3/2ff50fc0d56da4dc5dea50548c79ccd9/transformed/jetified-datastore-preferences-1.0.0/AndroidManifest.xml:17:1-24:12
-MERGED from [androidx.datastore:datastore:1.0.0] /home/al/.gradle/caches/transforms-3/87025bf91b2ddb864d14b47a96fa2365/transformed/jetified-datastore-1.0.0/AndroidManifest.xml:17:1-24:12
 MERGED from [com.google.mlkit:vision-interfaces:16.2.0] /home/al/.gradle/caches/transforms-3/75214d98388bfbafaaea2b9b43688e35/transformed/jetified-vision-interfaces-16.2.0/AndroidManifest.xml:2:1-7:12
 MERGED from [com.google.android.gms:play-services-tasks:18.0.2] /home/al/.gradle/caches/transforms-3/bb7a6a5c2f4e5c100705a6bd37f2dfde/transformed/jetified-play-services-tasks-18.0.2/AndroidManifest.xml:2:1-6:12
 MERGED from [com.google.android.gms:play-services-basement:18.1.0] /home/al/.gradle/caches/transforms-3/d6a300bf573f3a80b33c297ee2cbc691/transformed/jetified-play-services-basement-18.1.0/AndroidManifest.xml:16:1-26:12
@@ -124,15 +112,18 @@ MERGED from [androidx.autofill:autofill:1.0.0] /home/al/.gradle/caches/transform
 MERGED from [androidx.core:core:1.12.0] /home/al/.gradle/caches/transforms-3/9aa40b39053669ba36f6f5717a3cd047/transformed/core-1.12.0/AndroidManifest.xml:17:1-30:12
 MERGED from [androidx.customview:customview-poolingcontainer:1.0.0] /home/al/.gradle/caches/transforms-3/936eed7f329fbdea9047fc5aadad38c4/transformed/jetified-customview-poolingcontainer-1.0.0/AndroidManifest.xml:17:1-23:12
 MERGED from [androidx.core:core-ktx:1.12.0] /home/al/.gradle/caches/transforms-3/529aae0b7c4897fc8ddb58dbf5348752/transformed/jetified-core-ktx-1.12.0/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.datastore:datastore-preferences:1.0.0] /home/al/.gradle/caches/transforms-3/2ff50fc0d56da4dc5dea50548c79ccd9/transformed/jetified-datastore-preferences-1.0.0/AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.room:room-runtime:2.6.1] /home/al/.gradle/caches/transforms-3/0d0b281686c3ff5d4689287c4fec24dc/transformed/room-runtime-2.6.1/AndroidManifest.xml:17:1-31:12
+MERGED from [androidx.room:room-ktx:2.6.1] /home/al/.gradle/caches/transforms-3/b714e6b8315946cce8a4d0c84e910bc9/transformed/jetified-room-ktx-2.6.1/AndroidManifest.xml:17:1-22:12
 MERGED from [androidx.annotation:annotation-experimental:1.3.1] /home/al/.gradle/caches/transforms-3/7229d638baae444999d442011f4db135/transformed/jetified-annotation-experimental-1.3.1/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.datastore:datastore:1.0.0] /home/al/.gradle/caches/transforms-3/87025bf91b2ddb864d14b47a96fa2365/transformed/jetified-datastore-1.0.0/AndroidManifest.xml:17:1-24:12
 MERGED from [androidx.sqlite:sqlite-framework:2.4.0] /home/al/.gradle/caches/transforms-3/bc6b90c12c2358e060a207abd2407ce0/transformed/sqlite-framework-2.4.0/AndroidManifest.xml:17:1-22:12
 MERGED from [androidx.sqlite:sqlite:2.4.0] /home/al/.gradle/caches/transforms-3/4269aca5a2b33a63114fe238560ae9a4/transformed/sqlite-2.4.0/AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.compose.runtime:runtime-saveable-android:1.5.4] /home/al/.gradle/caches/transforms-3/cee937b8124028916fa3d078e21b2308/transformed/jetified-runtime-saveable-release/AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.runtime:runtime-android:1.5.4] /home/al/.gradle/caches/transforms-3/38f44d669b4eaaa444e52bec2a298548/transformed/jetified-runtime-release/AndroidManifest.xml:2:1-7:12
 MERGED from [io.github.aakira:napier-android-debug:1.4.1] /home/al/.gradle/caches/transforms-3/4bb0f11e30ea07b4191ce85cd1f82484/transformed/jetified-napier-debug/AndroidManifest.xml:2:1-11:12
 MERGED from [androidx.cursoradapter:cursoradapter:1.0.0] /home/al/.gradle/caches/transforms-3/5211c4b1cb43d015022cff3871d41fd0/transformed/cursoradapter-1.0.0/AndroidManifest.xml:17:1-22:12
 MERGED from [androidx.cardview:cardview:1.0.0] /home/al/.gradle/caches/transforms-3/9374ed23c20db3d1799dd789e0ee6584/transformed/cardview-1.0.0/AndroidManifest.xml:17:1-22:12
-MERGED from [com.google.android.datatransport:transport-backend-cct:2.3.3] /home/al/.gradle/caches/transforms-3/89437ffca6f7ac137667e62106c85da2/transformed/jetified-transport-backend-cct-2.3.3/AndroidManifest.xml:15:1-38:12
-MERGED from [com.google.android.datatransport:transport-runtime:2.2.6] /home/al/.gradle/caches/transforms-3/1ca06be517e6c10500d24e1b48553c5d/transformed/jetified-transport-runtime-2.2.6/AndroidManifest.xml:15:1-41:12
-MERGED from [com.google.android.datatransport:transport-api:2.2.1] /home/al/.gradle/caches/transforms-3/953f05b39a8816e0bdcec908b796cadc/transformed/jetified-transport-api-2.2.1/AndroidManifest.xml:15:1-22:12
 MERGED from [androidx.arch.core:core-runtime:2.2.0] /home/al/.gradle/caches/transforms-3/b59c0efb5250e2eadd8950c09b2981f7/transformed/core-runtime-2.2.0/AndroidManifest.xml:17:1-22:12
 MERGED from [androidx.interpolator:interpolator:1.0.0] /home/al/.gradle/caches/transforms-3/7afe548649b6b49192f03832fb033bb1/transformed/interpolator-1.0.0/AndroidManifest.xml:17:1-22:12
 MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] /home/al/.gradle/caches/transforms-3/c1ed19f9b2861d8393d565ba02502fda/transformed/versionedparcelable-1.1.1/AndroidManifest.xml:17:1-27:12
@@ -140,6 +131,9 @@ MERGED from [androidx.profileinstaller:profileinstaller:1.3.0] /home/al/.gradle/
 MERGED from [androidx.startup:startup-runtime:1.1.1] /home/al/.gradle/caches/transforms-3/413f724614dc37f4395d7a36acc629cf/transformed/jetified-startup-runtime-1.1.1/AndroidManifest.xml:17:1-33:12
 MERGED from [androidx.tracing:tracing:1.0.0] /home/al/.gradle/caches/transforms-3/955891291f43aa1c8cd7202c57759b61/transformed/jetified-tracing-1.0.0/AndroidManifest.xml:17:1-24:12
 MERGED from [androidx.exifinterface:exifinterface:1.3.2] /home/al/.gradle/caches/transforms-3/df2ad99fa71121eb83f681360bb9536e/transformed/exifinterface-1.3.2/AndroidManifest.xml:17:1-24:12
+MERGED from [com.google.android.datatransport:transport-backend-cct:2.3.3] /home/al/.gradle/caches/transforms-3/89437ffca6f7ac137667e62106c85da2/transformed/jetified-transport-backend-cct-2.3.3/AndroidManifest.xml:15:1-38:12
+MERGED from [com.google.android.datatransport:transport-runtime:2.2.6] /home/al/.gradle/caches/transforms-3/1ca06be517e6c10500d24e1b48553c5d/transformed/jetified-transport-runtime-2.2.6/AndroidManifest.xml:15:1-41:12
+MERGED from [com.google.android.datatransport:transport-api:2.2.1] /home/al/.gradle/caches/transforms-3/953f05b39a8816e0bdcec908b796cadc/transformed/jetified-transport-api-2.2.1/AndroidManifest.xml:15:1-22:12
 MERGED from [com.google.firebase:firebase-components:16.1.0] /home/al/.gradle/caches/transforms-3/31646ab058e9c3cadbf8162c90365f4d/transformed/jetified-firebase-components-16.1.0/AndroidManifest.xml:15:1-23:12
 MERGED from [com.google.firebase:firebase-encoders-json:17.1.0] /home/al/.gradle/caches/transforms-3/7992c021f60bcea0d7dc9e05cc1e1f2c/transformed/jetified-firebase-encoders-json-17.1.0/AndroidManifest.xml:15:1-23:12
 MERGED from [androidx.documentfile:documentfile:1.0.0] /home/al/.gradle/caches/transforms-3/45adeccd8ee736418feaadc51aab44ef/transformed/documentfile-1.0.0/AndroidManifest.xml:17:1-22:12
@@ -214,42 +208,34 @@ MERGED from [androidx.emoji2:emoji2:1.4.0] /home/al/.gradle/caches/transforms-3/
 MERGED from [androidx.emoji2:emoji2:1.4.0] /home/al/.gradle/caches/transforms-3/12748832036dbe10c8c4bc37b270a018/transformed/jetified-emoji2-1.4.0/AndroidManifest.xml:23:5-33:19
 MERGED from [androidx.lifecycle:lifecycle-process:2.6.2] /home/al/.gradle/caches/transforms-3/5f86507c1315c50ffcc0bb7d7d42f92b/transformed/jetified-lifecycle-process-2.6.2/AndroidManifest.xml:23:5-33:19
 MERGED from [androidx.lifecycle:lifecycle-process:2.6.2] /home/al/.gradle/caches/transforms-3/5f86507c1315c50ffcc0bb7d7d42f92b/transformed/jetified-lifecycle-process-2.6.2/AndroidManifest.xml:23:5-33:19
-MERGED from [com.google.mlkit:image-labeling:17.0.1] /home/al/.gradle/caches/transforms-3/adc0ad09edc6a6c7cb6f6e7d1ec8b538/transformed/jetified-image-labeling-17.0.1/AndroidManifest.xml:7:5-15:19
-MERGED from [com.google.mlkit:image-labeling:17.0.1] /home/al/.gradle/caches/transforms-3/adc0ad09edc6a6c7cb6f6e7d1ec8b538/transformed/jetified-image-labeling-17.0.1/AndroidManifest.xml:7:5-15:19
 MERGED from [com.google.android.gms:play-services-mlkit-barcode-scanning:18.3.0] /home/al/.gradle/caches/transforms-3/a363a3c069dbb1c5bfebb0bb14ff494f/transformed/jetified-play-services-mlkit-barcode-scanning-18.3.0/AndroidManifest.xml:8:5-16:19
 MERGED from [com.google.android.gms:play-services-mlkit-barcode-scanning:18.3.0] /home/al/.gradle/caches/transforms-3/a363a3c069dbb1c5bfebb0bb14ff494f/transformed/jetified-play-services-mlkit-barcode-scanning-18.3.0/AndroidManifest.xml:8:5-16:19
-MERGED from [com.google.mlkit:vision-internal-vkp:18.0.0] /home/al/.gradle/caches/transforms-3/6dc80a08f8a3dfa2ffe8927f553b4005/transformed/jetified-vision-internal-vkp-18.0.0/AndroidManifest.xml:7:5-15:19
-MERGED from [com.google.mlkit:vision-internal-vkp:18.0.0] /home/al/.gradle/caches/transforms-3/6dc80a08f8a3dfa2ffe8927f553b4005/transformed/jetified-vision-internal-vkp-18.0.0/AndroidManifest.xml:7:5-15:19
 MERGED from [com.google.android.gms:play-services-mlkit-text-recognition-common:19.0.0] /home/al/.gradle/caches/transforms-3/85c47448a4e20da9bac9cbfc6d3dd7eb/transformed/jetified-play-services-mlkit-text-recognition-common-19.0.0/AndroidManifest.xml:8:5-16:19
 MERGED from [com.google.android.gms:play-services-mlkit-text-recognition-common:19.0.0] /home/al/.gradle/caches/transforms-3/85c47448a4e20da9bac9cbfc6d3dd7eb/transformed/jetified-play-services-mlkit-text-recognition-common-19.0.0/AndroidManifest.xml:8:5-16:19
 MERGED from [com.google.mlkit:vision-common:17.3.0] /home/al/.gradle/caches/transforms-3/93a1e9b1ea5ce4e9869766b548b91726/transformed/jetified-vision-common-17.3.0/AndroidManifest.xml:8:5-16:19
 MERGED from [com.google.mlkit:vision-common:17.3.0] /home/al/.gradle/caches/transforms-3/93a1e9b1ea5ce4e9869766b548b91726/transformed/jetified-vision-common-17.3.0/AndroidManifest.xml:8:5-16:19
 MERGED from [com.google.mlkit:common:18.9.0] /home/al/.gradle/caches/transforms-3/3de1a64be53ca135bfc9a37167bb8b2d/transformed/jetified-common-18.9.0/AndroidManifest.xml:8:5-24:19
 MERGED from [com.google.mlkit:common:18.9.0] /home/al/.gradle/caches/transforms-3/3de1a64be53ca135bfc9a37167bb8b2d/transformed/jetified-common-18.9.0/AndroidManifest.xml:8:5-24:19
-MERGED from [com.google.android.gms:play-services-clearcut:17.0.0] /home/al/.gradle/caches/transforms-3/437edd3a5f11441daf0eb3fb4ce157e1/transformed/jetified-play-services-clearcut-17.0.0/AndroidManifest.xml:22:5-20
-MERGED from [com.google.android.gms:play-services-clearcut:17.0.0] /home/al/.gradle/caches/transforms-3/437edd3a5f11441daf0eb3fb4ce157e1/transformed/jetified-play-services-clearcut-17.0.0/AndroidManifest.xml:22:5-20
-MERGED from [com.google.android.gms:play-services-phenotype:17.0.0] /home/al/.gradle/caches/transforms-3/3d9e29d1a2e09c4e51e4d156c60eb66e/transformed/jetified-play-services-phenotype-17.0.0/AndroidManifest.xml:22:5-20
-MERGED from [com.google.android.gms:play-services-phenotype:17.0.0] /home/al/.gradle/caches/transforms-3/3d9e29d1a2e09c4e51e4d156c60eb66e/transformed/jetified-play-services-phenotype-17.0.0/AndroidManifest.xml:22:5-20
 MERGED from [com.google.android.gms:play-services-base:18.1.0] /home/al/.gradle/caches/transforms-3/c2c9a22ce195fef39377b3038a6585b8/transformed/jetified-play-services-base-18.1.0/AndroidManifest.xml:19:5-23:19
 MERGED from [com.google.android.gms:play-services-base:18.1.0] /home/al/.gradle/caches/transforms-3/c2c9a22ce195fef39377b3038a6585b8/transformed/jetified-play-services-base-18.1.0/AndroidManifest.xml:19:5-23:19
-MERGED from [androidx.room:room-runtime:2.6.1] /home/al/.gradle/caches/transforms-3/0d0b281686c3ff5d4689287c4fec24dc/transformed/room-runtime-2.6.1/AndroidManifest.xml:23:5-29:19
-MERGED from [androidx.room:room-runtime:2.6.1] /home/al/.gradle/caches/transforms-3/0d0b281686c3ff5d4689287c4fec24dc/transformed/room-runtime-2.6.1/AndroidManifest.xml:23:5-29:19
 MERGED from [com.google.android.gms:play-services-tasks:18.0.2] /home/al/.gradle/caches/transforms-3/bb7a6a5c2f4e5c100705a6bd37f2dfde/transformed/jetified-play-services-tasks-18.0.2/AndroidManifest.xml:5:5-20
 MERGED from [com.google.android.gms:play-services-tasks:18.0.2] /home/al/.gradle/caches/transforms-3/bb7a6a5c2f4e5c100705a6bd37f2dfde/transformed/jetified-play-services-tasks-18.0.2/AndroidManifest.xml:5:5-20
 MERGED from [com.google.android.gms:play-services-basement:18.1.0] /home/al/.gradle/caches/transforms-3/d6a300bf573f3a80b33c297ee2cbc691/transformed/jetified-play-services-basement-18.1.0/AndroidManifest.xml:20:5-24:19
 MERGED from [com.google.android.gms:play-services-basement:18.1.0] /home/al/.gradle/caches/transforms-3/d6a300bf573f3a80b33c297ee2cbc691/transformed/jetified-play-services-basement-18.1.0/AndroidManifest.xml:20:5-24:19
 MERGED from [androidx.core:core:1.12.0] /home/al/.gradle/caches/transforms-3/9aa40b39053669ba36f6f5717a3cd047/transformed/core-1.12.0/AndroidManifest.xml:28:5-89
 MERGED from [androidx.core:core:1.12.0] /home/al/.gradle/caches/transforms-3/9aa40b39053669ba36f6f5717a3cd047/transformed/core-1.12.0/AndroidManifest.xml:28:5-89
-MERGED from [com.google.android.datatransport:transport-backend-cct:2.3.3] /home/al/.gradle/caches/transforms-3/89437ffca6f7ac137667e62106c85da2/transformed/jetified-transport-backend-cct-2.3.3/AndroidManifest.xml:28:5-36:19
-MERGED from [com.google.android.datatransport:transport-backend-cct:2.3.3] /home/al/.gradle/caches/transforms-3/89437ffca6f7ac137667e62106c85da2/transformed/jetified-transport-backend-cct-2.3.3/AndroidManifest.xml:28:5-36:19
-MERGED from [com.google.android.datatransport:transport-runtime:2.2.6] /home/al/.gradle/caches/transforms-3/1ca06be517e6c10500d24e1b48553c5d/transformed/jetified-transport-runtime-2.2.6/AndroidManifest.xml:25:5-39:19
-MERGED from [com.google.android.datatransport:transport-runtime:2.2.6] /home/al/.gradle/caches/transforms-3/1ca06be517e6c10500d24e1b48553c5d/transformed/jetified-transport-runtime-2.2.6/AndroidManifest.xml:25:5-39:19
+MERGED from [androidx.room:room-runtime:2.6.1] /home/al/.gradle/caches/transforms-3/0d0b281686c3ff5d4689287c4fec24dc/transformed/room-runtime-2.6.1/AndroidManifest.xml:23:5-29:19
+MERGED from [androidx.room:room-runtime:2.6.1] /home/al/.gradle/caches/transforms-3/0d0b281686c3ff5d4689287c4fec24dc/transformed/room-runtime-2.6.1/AndroidManifest.xml:23:5-29:19
 MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] /home/al/.gradle/caches/transforms-3/c1ed19f9b2861d8393d565ba02502fda/transformed/versionedparcelable-1.1.1/AndroidManifest.xml:24:5-25:19
 MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] /home/al/.gradle/caches/transforms-3/c1ed19f9b2861d8393d565ba02502fda/transformed/versionedparcelable-1.1.1/AndroidManifest.xml:24:5-25:19
 MERGED from [androidx.profileinstaller:profileinstaller:1.3.0] /home/al/.gradle/caches/transforms-3/1d47a84ecbc3ed0e0815c0da41216d9e/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:23:5-53:19
 MERGED from [androidx.profileinstaller:profileinstaller:1.3.0] /home/al/.gradle/caches/transforms-3/1d47a84ecbc3ed0e0815c0da41216d9e/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:23:5-53:19
 MERGED from [androidx.startup:startup-runtime:1.1.1] /home/al/.gradle/caches/transforms-3/413f724614dc37f4395d7a36acc629cf/transformed/jetified-startup-runtime-1.1.1/AndroidManifest.xml:25:5-31:19
 MERGED from [androidx.startup:startup-runtime:1.1.1] /home/al/.gradle/caches/transforms-3/413f724614dc37f4395d7a36acc629cf/transformed/jetified-startup-runtime-1.1.1/AndroidManifest.xml:25:5-31:19
+MERGED from [com.google.android.datatransport:transport-backend-cct:2.3.3] /home/al/.gradle/caches/transforms-3/89437ffca6f7ac137667e62106c85da2/transformed/jetified-transport-backend-cct-2.3.3/AndroidManifest.xml:28:5-36:19
+MERGED from [com.google.android.datatransport:transport-backend-cct:2.3.3] /home/al/.gradle/caches/transforms-3/89437ffca6f7ac137667e62106c85da2/transformed/jetified-transport-backend-cct-2.3.3/AndroidManifest.xml:28:5-36:19
+MERGED from [com.google.android.datatransport:transport-runtime:2.2.6] /home/al/.gradle/caches/transforms-3/1ca06be517e6c10500d24e1b48553c5d/transformed/jetified-transport-runtime-2.2.6/AndroidManifest.xml:25:5-39:19
+MERGED from [com.google.android.datatransport:transport-runtime:2.2.6] /home/al/.gradle/caches/transforms-3/1ca06be517e6c10500d24e1b48553c5d/transformed/jetified-transport-runtime-2.2.6/AndroidManifest.xml:25:5-39:19
 MERGED from [com.google.android.odml:image:1.0.0-beta1] /home/al/.gradle/caches/transforms-3/28b6a7de48a2cae7619f9e060ddb4426/transformed/jetified-image-1.0.0-beta1/AndroidManifest.xml:7:5-20
 MERGED from [com.google.android.odml:image:1.0.0-beta1] /home/al/.gradle/caches/transforms-3/28b6a7de48a2cae7619f9e060ddb4426/transformed/jetified-image-1.0.0-beta1/AndroidManifest.xml:7:5-20
 	android:extractNativeLibs
@@ -433,20 +419,12 @@ MERGED from [androidx.viewpager2:viewpager2:1.0.0] /home/al/.gradle/caches/trans
 MERGED from [androidx.viewpager2:viewpager2:1.0.0] /home/al/.gradle/caches/transforms-3/5bc1f277842d067deb75a70c41f8960a/transformed/jetified-viewpager2-1.0.0/AndroidManifest.xml:20:5-22:41
 MERGED from [com.google.mlkit:barcode-scanning:17.2.0] /home/al/.gradle/caches/transforms-3/0ebc2dc7e1247bb902851c2ef15fda88/transformed/jetified-barcode-scanning-17.2.0/AndroidManifest.xml:5:5-44
 MERGED from [com.google.mlkit:barcode-scanning:17.2.0] /home/al/.gradle/caches/transforms-3/0ebc2dc7e1247bb902851c2ef15fda88/transformed/jetified-barcode-scanning-17.2.0/AndroidManifest.xml:5:5-44
-MERGED from [com.google.mlkit:image-labeling:17.0.1] /home/al/.gradle/caches/transforms-3/adc0ad09edc6a6c7cb6f6e7d1ec8b538/transformed/jetified-image-labeling-17.0.1/AndroidManifest.xml:5:5-44
-MERGED from [com.google.mlkit:image-labeling:17.0.1] /home/al/.gradle/caches/transforms-3/adc0ad09edc6a6c7cb6f6e7d1ec8b538/transformed/jetified-image-labeling-17.0.1/AndroidManifest.xml:5:5-44
 MERGED from [com.google.mlkit:text-recognition:16.0.0] /home/al/.gradle/caches/transforms-3/f5eadf116b1cac2602110051840a0d9f/transformed/jetified-text-recognition-16.0.0/AndroidManifest.xml:5:5-44
 MERGED from [com.google.mlkit:text-recognition:16.0.0] /home/al/.gradle/caches/transforms-3/f5eadf116b1cac2602110051840a0d9f/transformed/jetified-text-recognition-16.0.0/AndroidManifest.xml:5:5-44
 MERGED from [com.google.android.gms:play-services-mlkit-barcode-scanning:18.3.0] /home/al/.gradle/caches/transforms-3/a363a3c069dbb1c5bfebb0bb14ff494f/transformed/jetified-play-services-mlkit-barcode-scanning-18.3.0/AndroidManifest.xml:6:5-44
 MERGED from [com.google.android.gms:play-services-mlkit-barcode-scanning:18.3.0] /home/al/.gradle/caches/transforms-3/a363a3c069dbb1c5bfebb0bb14ff494f/transformed/jetified-play-services-mlkit-barcode-scanning-18.3.0/AndroidManifest.xml:6:5-44
 MERGED from [com.google.mlkit:barcode-scanning-common:17.0.0] /home/al/.gradle/caches/transforms-3/4f89dce5fba05bfc52479806538af022/transformed/jetified-barcode-scanning-common-17.0.0/AndroidManifest.xml:5:5-44
 MERGED from [com.google.mlkit:barcode-scanning-common:17.0.0] /home/al/.gradle/caches/transforms-3/4f89dce5fba05bfc52479806538af022/transformed/jetified-barcode-scanning-common-17.0.0/AndroidManifest.xml:5:5-44
-MERGED from [com.google.mlkit:image-labeling-default-common:16.0.0] /home/al/.gradle/caches/transforms-3/24992221a6324b943458ea4b920d2bac/transformed/jetified-image-labeling-default-common-16.0.0/AndroidManifest.xml:5:5-44
-MERGED from [com.google.mlkit:image-labeling-default-common:16.0.0] /home/al/.gradle/caches/transforms-3/24992221a6324b943458ea4b920d2bac/transformed/jetified-image-labeling-default-common-16.0.0/AndroidManifest.xml:5:5-44
-MERGED from [com.google.mlkit:image-labeling-common:17.0.0] /home/al/.gradle/caches/transforms-3/006daa8ae2124605d1a08e6920c4d0ab/transformed/jetified-image-labeling-common-17.0.0/AndroidManifest.xml:5:5-44
-MERGED from [com.google.mlkit:image-labeling-common:17.0.0] /home/al/.gradle/caches/transforms-3/006daa8ae2124605d1a08e6920c4d0ab/transformed/jetified-image-labeling-common-17.0.0/AndroidManifest.xml:5:5-44
-MERGED from [com.google.mlkit:vision-internal-vkp:18.0.0] /home/al/.gradle/caches/transforms-3/6dc80a08f8a3dfa2ffe8927f553b4005/transformed/jetified-vision-internal-vkp-18.0.0/AndroidManifest.xml:5:5-44
-MERGED from [com.google.mlkit:vision-internal-vkp:18.0.0] /home/al/.gradle/caches/transforms-3/6dc80a08f8a3dfa2ffe8927f553b4005/transformed/jetified-vision-internal-vkp-18.0.0/AndroidManifest.xml:5:5-44
 MERGED from [com.google.mlkit:text-recognition-bundled-common:16.0.0] /home/al/.gradle/caches/transforms-3/1a2ca654184636bef7f9b537200007b5/transformed/jetified-text-recognition-bundled-common-16.0.0/AndroidManifest.xml:5:5-44
 MERGED from [com.google.mlkit:text-recognition-bundled-common:16.0.0] /home/al/.gradle/caches/transforms-3/1a2ca654184636bef7f9b537200007b5/transformed/jetified-text-recognition-bundled-common-16.0.0/AndroidManifest.xml:5:5-44
 MERGED from [com.google.android.gms:play-services-mlkit-text-recognition:19.0.0] /home/al/.gradle/caches/transforms-3/b3dfd3795b9515d71dea618cd306b9c4/transformed/jetified-play-services-mlkit-text-recognition-19.0.0/AndroidManifest.xml:6:5-44
@@ -457,24 +435,8 @@ MERGED from [com.google.mlkit:vision-common:17.3.0] /home/al/.gradle/caches/tran
 MERGED from [com.google.mlkit:vision-common:17.3.0] /home/al/.gradle/caches/transforms-3/93a1e9b1ea5ce4e9869766b548b91726/transformed/jetified-vision-common-17.3.0/AndroidManifest.xml:6:5-44
 MERGED from [com.google.mlkit:common:18.9.0] /home/al/.gradle/caches/transforms-3/3de1a64be53ca135bfc9a37167bb8b2d/transformed/jetified-common-18.9.0/AndroidManifest.xml:6:5-44
 MERGED from [com.google.mlkit:common:18.9.0] /home/al/.gradle/caches/transforms-3/3de1a64be53ca135bfc9a37167bb8b2d/transformed/jetified-common-18.9.0/AndroidManifest.xml:6:5-44
-MERGED from [com.google.android.gms:play-services-clearcut:17.0.0] /home/al/.gradle/caches/transforms-3/437edd3a5f11441daf0eb3fb4ce157e1/transformed/jetified-play-services-clearcut-17.0.0/AndroidManifest.xml:20:5-44
-MERGED from [com.google.android.gms:play-services-clearcut:17.0.0] /home/al/.gradle/caches/transforms-3/437edd3a5f11441daf0eb3fb4ce157e1/transformed/jetified-play-services-clearcut-17.0.0/AndroidManifest.xml:20:5-44
-MERGED from [com.google.android.gms:play-services-phenotype:17.0.0] /home/al/.gradle/caches/transforms-3/3d9e29d1a2e09c4e51e4d156c60eb66e/transformed/jetified-play-services-phenotype-17.0.0/AndroidManifest.xml:20:5-44
-MERGED from [com.google.android.gms:play-services-phenotype:17.0.0] /home/al/.gradle/caches/transforms-3/3d9e29d1a2e09c4e51e4d156c60eb66e/transformed/jetified-play-services-phenotype-17.0.0/AndroidManifest.xml:20:5-44
 MERGED from [com.google.android.gms:play-services-base:18.1.0] /home/al/.gradle/caches/transforms-3/c2c9a22ce195fef39377b3038a6585b8/transformed/jetified-play-services-base-18.1.0/AndroidManifest.xml:18:5-43
 MERGED from [com.google.android.gms:play-services-base:18.1.0] /home/al/.gradle/caches/transforms-3/c2c9a22ce195fef39377b3038a6585b8/transformed/jetified-play-services-base-18.1.0/AndroidManifest.xml:18:5-43
-MERGED from [androidx.room:room-runtime:2.6.1] /home/al/.gradle/caches/transforms-3/0d0b281686c3ff5d4689287c4fec24dc/transformed/room-runtime-2.6.1/AndroidManifest.xml:21:5-44
-MERGED from [androidx.room:room-runtime:2.6.1] /home/al/.gradle/caches/transforms-3/0d0b281686c3ff5d4689287c4fec24dc/transformed/room-runtime-2.6.1/AndroidManifest.xml:21:5-44
-MERGED from [androidx.room:room-ktx:2.6.1] /home/al/.gradle/caches/transforms-3/b714e6b8315946cce8a4d0c84e910bc9/transformed/jetified-room-ktx-2.6.1/AndroidManifest.xml:20:5-44
-MERGED from [androidx.room:room-ktx:2.6.1] /home/al/.gradle/caches/transforms-3/b714e6b8315946cce8a4d0c84e910bc9/transformed/jetified-room-ktx-2.6.1/AndroidManifest.xml:20:5-44
-MERGED from [androidx.compose.runtime:runtime-saveable-android:1.5.4] /home/al/.gradle/caches/transforms-3/cee937b8124028916fa3d078e21b2308/transformed/jetified-runtime-saveable-release/AndroidManifest.xml:5:5-44
-MERGED from [androidx.compose.runtime:runtime-saveable-android:1.5.4] /home/al/.gradle/caches/transforms-3/cee937b8124028916fa3d078e21b2308/transformed/jetified-runtime-saveable-release/AndroidManifest.xml:5:5-44
-MERGED from [androidx.compose.runtime:runtime-android:1.5.4] /home/al/.gradle/caches/transforms-3/38f44d669b4eaaa444e52bec2a298548/transformed/jetified-runtime-release/AndroidManifest.xml:5:5-44
-MERGED from [androidx.compose.runtime:runtime-android:1.5.4] /home/al/.gradle/caches/transforms-3/38f44d669b4eaaa444e52bec2a298548/transformed/jetified-runtime-release/AndroidManifest.xml:5:5-44
-MERGED from [androidx.datastore:datastore-preferences:1.0.0] /home/al/.gradle/caches/transforms-3/2ff50fc0d56da4dc5dea50548c79ccd9/transformed/jetified-datastore-preferences-1.0.0/AndroidManifest.xml:20:5-22:41
-MERGED from [androidx.datastore:datastore-preferences:1.0.0] /home/al/.gradle/caches/transforms-3/2ff50fc0d56da4dc5dea50548c79ccd9/transformed/jetified-datastore-preferences-1.0.0/AndroidManifest.xml:20:5-22:41
-MERGED from [androidx.datastore:datastore:1.0.0] /home/al/.gradle/caches/transforms-3/87025bf91b2ddb864d14b47a96fa2365/transformed/jetified-datastore-1.0.0/AndroidManifest.xml:20:5-22:41
-MERGED from [androidx.datastore:datastore:1.0.0] /home/al/.gradle/caches/transforms-3/87025bf91b2ddb864d14b47a96fa2365/transformed/jetified-datastore-1.0.0/AndroidManifest.xml:20:5-22:41
 MERGED from [com.google.mlkit:vision-interfaces:16.2.0] /home/al/.gradle/caches/transforms-3/75214d98388bfbafaaea2b9b43688e35/transformed/jetified-vision-interfaces-16.2.0/AndroidManifest.xml:5:5-44
 MERGED from [com.google.mlkit:vision-interfaces:16.2.0] /home/al/.gradle/caches/transforms-3/75214d98388bfbafaaea2b9b43688e35/transformed/jetified-vision-interfaces-16.2.0/AndroidManifest.xml:5:5-44
 MERGED from [com.google.android.gms:play-services-tasks:18.0.2] /home/al/.gradle/caches/transforms-3/bb7a6a5c2f4e5c100705a6bd37f2dfde/transformed/jetified-play-services-tasks-18.0.2/AndroidManifest.xml:4:5-43
@@ -537,24 +499,30 @@ MERGED from [androidx.customview:customview-poolingcontainer:1.0.0] /home/al/.gr
 MERGED from [androidx.customview:customview-poolingcontainer:1.0.0] /home/al/.gradle/caches/transforms-3/936eed7f329fbdea9047fc5aadad38c4/transformed/jetified-customview-poolingcontainer-1.0.0/AndroidManifest.xml:20:5-21:38
 MERGED from [androidx.core:core-ktx:1.12.0] /home/al/.gradle/caches/transforms-3/529aae0b7c4897fc8ddb58dbf5348752/transformed/jetified-core-ktx-1.12.0/AndroidManifest.xml:5:5-44
 MERGED from [androidx.core:core-ktx:1.12.0] /home/al/.gradle/caches/transforms-3/529aae0b7c4897fc8ddb58dbf5348752/transformed/jetified-core-ktx-1.12.0/AndroidManifest.xml:5:5-44
+MERGED from [androidx.datastore:datastore-preferences:1.0.0] /home/al/.gradle/caches/transforms-3/2ff50fc0d56da4dc5dea50548c79ccd9/transformed/jetified-datastore-preferences-1.0.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.datastore:datastore-preferences:1.0.0] /home/al/.gradle/caches/transforms-3/2ff50fc0d56da4dc5dea50548c79ccd9/transformed/jetified-datastore-preferences-1.0.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.room:room-runtime:2.6.1] /home/al/.gradle/caches/transforms-3/0d0b281686c3ff5d4689287c4fec24dc/transformed/room-runtime-2.6.1/AndroidManifest.xml:21:5-44
+MERGED from [androidx.room:room-runtime:2.6.1] /home/al/.gradle/caches/transforms-3/0d0b281686c3ff5d4689287c4fec24dc/transformed/room-runtime-2.6.1/AndroidManifest.xml:21:5-44
+MERGED from [androidx.room:room-ktx:2.6.1] /home/al/.gradle/caches/transforms-3/b714e6b8315946cce8a4d0c84e910bc9/transformed/jetified-room-ktx-2.6.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.room:room-ktx:2.6.1] /home/al/.gradle/caches/transforms-3/b714e6b8315946cce8a4d0c84e910bc9/transformed/jetified-room-ktx-2.6.1/AndroidManifest.xml:20:5-44
 MERGED from [androidx.annotation:annotation-experimental:1.3.1] /home/al/.gradle/caches/transforms-3/7229d638baae444999d442011f4db135/transformed/jetified-annotation-experimental-1.3.1/AndroidManifest.xml:20:5-44
 MERGED from [androidx.annotation:annotation-experimental:1.3.1] /home/al/.gradle/caches/transforms-3/7229d638baae444999d442011f4db135/transformed/jetified-annotation-experimental-1.3.1/AndroidManifest.xml:20:5-44
+MERGED from [androidx.datastore:datastore:1.0.0] /home/al/.gradle/caches/transforms-3/87025bf91b2ddb864d14b47a96fa2365/transformed/jetified-datastore-1.0.0/AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.datastore:datastore:1.0.0] /home/al/.gradle/caches/transforms-3/87025bf91b2ddb864d14b47a96fa2365/transformed/jetified-datastore-1.0.0/AndroidManifest.xml:20:5-22:41
 MERGED from [androidx.sqlite:sqlite-framework:2.4.0] /home/al/.gradle/caches/transforms-3/bc6b90c12c2358e060a207abd2407ce0/transformed/sqlite-framework-2.4.0/AndroidManifest.xml:20:5-44
 MERGED from [androidx.sqlite:sqlite-framework:2.4.0] /home/al/.gradle/caches/transforms-3/bc6b90c12c2358e060a207abd2407ce0/transformed/sqlite-framework-2.4.0/AndroidManifest.xml:20:5-44
 MERGED from [androidx.sqlite:sqlite:2.4.0] /home/al/.gradle/caches/transforms-3/4269aca5a2b33a63114fe238560ae9a4/transformed/sqlite-2.4.0/AndroidManifest.xml:20:5-44
 MERGED from [androidx.sqlite:sqlite:2.4.0] /home/al/.gradle/caches/transforms-3/4269aca5a2b33a63114fe238560ae9a4/transformed/sqlite-2.4.0/AndroidManifest.xml:20:5-44
+MERGED from [androidx.compose.runtime:runtime-saveable-android:1.5.4] /home/al/.gradle/caches/transforms-3/cee937b8124028916fa3d078e21b2308/transformed/jetified-runtime-saveable-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.runtime:runtime-saveable-android:1.5.4] /home/al/.gradle/caches/transforms-3/cee937b8124028916fa3d078e21b2308/transformed/jetified-runtime-saveable-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.runtime:runtime-android:1.5.4] /home/al/.gradle/caches/transforms-3/38f44d669b4eaaa444e52bec2a298548/transformed/jetified-runtime-release/AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.runtime:runtime-android:1.5.4] /home/al/.gradle/caches/transforms-3/38f44d669b4eaaa444e52bec2a298548/transformed/jetified-runtime-release/AndroidManifest.xml:5:5-44
 MERGED from [io.github.aakira:napier-android-debug:1.4.1] /home/al/.gradle/caches/transforms-3/4bb0f11e30ea07b4191ce85cd1f82484/transformed/jetified-napier-debug/AndroidManifest.xml:7:5-9:41
 MERGED from [io.github.aakira:napier-android-debug:1.4.1] /home/al/.gradle/caches/transforms-3/4bb0f11e30ea07b4191ce85cd1f82484/transformed/jetified-napier-debug/AndroidManifest.xml:7:5-9:41
 MERGED from [androidx.cursoradapter:cursoradapter:1.0.0] /home/al/.gradle/caches/transforms-3/5211c4b1cb43d015022cff3871d41fd0/transformed/cursoradapter-1.0.0/AndroidManifest.xml:20:5-44
 MERGED from [androidx.cursoradapter:cursoradapter:1.0.0] /home/al/.gradle/caches/transforms-3/5211c4b1cb43d015022cff3871d41fd0/transformed/cursoradapter-1.0.0/AndroidManifest.xml:20:5-44
 MERGED from [androidx.cardview:cardview:1.0.0] /home/al/.gradle/caches/transforms-3/9374ed23c20db3d1799dd789e0ee6584/transformed/cardview-1.0.0/AndroidManifest.xml:20:5-44
 MERGED from [androidx.cardview:cardview:1.0.0] /home/al/.gradle/caches/transforms-3/9374ed23c20db3d1799dd789e0ee6584/transformed/cardview-1.0.0/AndroidManifest.xml:20:5-44
-MERGED from [com.google.android.datatransport:transport-backend-cct:2.3.3] /home/al/.gradle/caches/transforms-3/89437ffca6f7ac137667e62106c85da2/transformed/jetified-transport-backend-cct-2.3.3/AndroidManifest.xml:19:5-21:41
-MERGED from [com.google.android.datatransport:transport-backend-cct:2.3.3] /home/al/.gradle/caches/transforms-3/89437ffca6f7ac137667e62106c85da2/transformed/jetified-transport-backend-cct-2.3.3/AndroidManifest.xml:19:5-21:41
-MERGED from [com.google.android.datatransport:transport-runtime:2.2.6] /home/al/.gradle/caches/transforms-3/1ca06be517e6c10500d24e1b48553c5d/transformed/jetified-transport-runtime-2.2.6/AndroidManifest.xml:18:5-20:41
-MERGED from [com.google.android.datatransport:transport-runtime:2.2.6] /home/al/.gradle/caches/transforms-3/1ca06be517e6c10500d24e1b48553c5d/transformed/jetified-transport-runtime-2.2.6/AndroidManifest.xml:18:5-20:41
-MERGED from [com.google.android.datatransport:transport-api:2.2.1] /home/al/.gradle/caches/transforms-3/953f05b39a8816e0bdcec908b796cadc/transformed/jetified-transport-api-2.2.1/AndroidManifest.xml:18:5-20:41
-MERGED from [com.google.android.datatransport:transport-api:2.2.1] /home/al/.gradle/caches/transforms-3/953f05b39a8816e0bdcec908b796cadc/transformed/jetified-transport-api-2.2.1/AndroidManifest.xml:18:5-20:41
 MERGED from [androidx.arch.core:core-runtime:2.2.0] /home/al/.gradle/caches/transforms-3/b59c0efb5250e2eadd8950c09b2981f7/transformed/core-runtime-2.2.0/AndroidManifest.xml:20:5-44
 MERGED from [androidx.arch.core:core-runtime:2.2.0] /home/al/.gradle/caches/transforms-3/b59c0efb5250e2eadd8950c09b2981f7/transformed/core-runtime-2.2.0/AndroidManifest.xml:20:5-44
 MERGED from [androidx.interpolator:interpolator:1.0.0] /home/al/.gradle/caches/transforms-3/7afe548649b6b49192f03832fb033bb1/transformed/interpolator-1.0.0/AndroidManifest.xml:20:5-44
@@ -569,6 +537,12 @@ MERGED from [androidx.tracing:tracing:1.0.0] /home/al/.gradle/caches/transforms-
 MERGED from [androidx.tracing:tracing:1.0.0] /home/al/.gradle/caches/transforms-3/955891291f43aa1c8cd7202c57759b61/transformed/jetified-tracing-1.0.0/AndroidManifest.xml:20:5-22:41
 MERGED from [androidx.exifinterface:exifinterface:1.3.2] /home/al/.gradle/caches/transforms-3/df2ad99fa71121eb83f681360bb9536e/transformed/exifinterface-1.3.2/AndroidManifest.xml:20:5-22:41
 MERGED from [androidx.exifinterface:exifinterface:1.3.2] /home/al/.gradle/caches/transforms-3/df2ad99fa71121eb83f681360bb9536e/transformed/exifinterface-1.3.2/AndroidManifest.xml:20:5-22:41
+MERGED from [com.google.android.datatransport:transport-backend-cct:2.3.3] /home/al/.gradle/caches/transforms-3/89437ffca6f7ac137667e62106c85da2/transformed/jetified-transport-backend-cct-2.3.3/AndroidManifest.xml:19:5-21:41
+MERGED from [com.google.android.datatransport:transport-backend-cct:2.3.3] /home/al/.gradle/caches/transforms-3/89437ffca6f7ac137667e62106c85da2/transformed/jetified-transport-backend-cct-2.3.3/AndroidManifest.xml:19:5-21:41
+MERGED from [com.google.android.datatransport:transport-runtime:2.2.6] /home/al/.gradle/caches/transforms-3/1ca06be517e6c10500d24e1b48553c5d/transformed/jetified-transport-runtime-2.2.6/AndroidManifest.xml:18:5-20:41
+MERGED from [com.google.android.datatransport:transport-runtime:2.2.6] /home/al/.gradle/caches/transforms-3/1ca06be517e6c10500d24e1b48553c5d/transformed/jetified-transport-runtime-2.2.6/AndroidManifest.xml:18:5-20:41
+MERGED from [com.google.android.datatransport:transport-api:2.2.1] /home/al/.gradle/caches/transforms-3/953f05b39a8816e0bdcec908b796cadc/transformed/jetified-transport-api-2.2.1/AndroidManifest.xml:18:5-20:41
+MERGED from [com.google.android.datatransport:transport-api:2.2.1] /home/al/.gradle/caches/transforms-3/953f05b39a8816e0bdcec908b796cadc/transformed/jetified-transport-api-2.2.1/AndroidManifest.xml:18:5-20:41
 MERGED from [com.google.firebase:firebase-components:16.1.0] /home/al/.gradle/caches/transforms-3/31646ab058e9c3cadbf8162c90365f4d/transformed/jetified-firebase-components-16.1.0/AndroidManifest.xml:19:5-21:41
 MERGED from [com.google.firebase:firebase-components:16.1.0] /home/al/.gradle/caches/transforms-3/31646ab058e9c3cadbf8162c90365f4d/transformed/jetified-firebase-components-16.1.0/AndroidManifest.xml:19:5-21:41
 MERGED from [com.google.firebase:firebase-encoders-json:17.1.0] /home/al/.gradle/caches/transforms-3/7992c021f60bcea0d7dc9e05cc1e1f2c/transformed/jetified-firebase-encoders-json-17.1.0/AndroidManifest.xml:19:5-21:41
@@ -836,11 +810,7 @@ ADDED from [androidx.lifecycle:lifecycle-process:2.6.2] /home/al/.gradle/caches/
 	android:name
 		ADDED from [androidx.lifecycle:lifecycle-process:2.6.2] /home/al/.gradle/caches/transforms-3/5f86507c1315c50ffcc0bb7d7d42f92b/transformed/jetified-lifecycle-process-2.6.2/AndroidManifest.xml:30:17-78
 service#com.google.mlkit.common.internal.MlKitComponentDiscoveryService
-ADDED from [com.google.mlkit:image-labeling:17.0.1] /home/al/.gradle/caches/transforms-3/adc0ad09edc6a6c7cb6f6e7d1ec8b538/transformed/jetified-image-labeling-17.0.1/AndroidManifest.xml:8:9-14:19
-MERGED from [com.google.android.gms:play-services-mlkit-barcode-scanning:18.3.0] /home/al/.gradle/caches/transforms-3/a363a3c069dbb1c5bfebb0bb14ff494f/transformed/jetified-play-services-mlkit-barcode-scanning-18.3.0/AndroidManifest.xml:9:9-15:19
-MERGED from [com.google.android.gms:play-services-mlkit-barcode-scanning:18.3.0] /home/al/.gradle/caches/transforms-3/a363a3c069dbb1c5bfebb0bb14ff494f/transformed/jetified-play-services-mlkit-barcode-scanning-18.3.0/AndroidManifest.xml:9:9-15:19
-MERGED from [com.google.mlkit:vision-internal-vkp:18.0.0] /home/al/.gradle/caches/transforms-3/6dc80a08f8a3dfa2ffe8927f553b4005/transformed/jetified-vision-internal-vkp-18.0.0/AndroidManifest.xml:8:9-14:19
-MERGED from [com.google.mlkit:vision-internal-vkp:18.0.0] /home/al/.gradle/caches/transforms-3/6dc80a08f8a3dfa2ffe8927f553b4005/transformed/jetified-vision-internal-vkp-18.0.0/AndroidManifest.xml:8:9-14:19
+ADDED from [com.google.android.gms:play-services-mlkit-barcode-scanning:18.3.0] /home/al/.gradle/caches/transforms-3/a363a3c069dbb1c5bfebb0bb14ff494f/transformed/jetified-play-services-mlkit-barcode-scanning-18.3.0/AndroidManifest.xml:9:9-15:19
 MERGED from [com.google.android.gms:play-services-mlkit-text-recognition-common:19.0.0] /home/al/.gradle/caches/transforms-3/85c47448a4e20da9bac9cbfc6d3dd7eb/transformed/jetified-play-services-mlkit-text-recognition-common-19.0.0/AndroidManifest.xml:9:9-15:19
 MERGED from [com.google.android.gms:play-services-mlkit-text-recognition-common:19.0.0] /home/al/.gradle/caches/transforms-3/85c47448a4e20da9bac9cbfc6d3dd7eb/transformed/jetified-play-services-mlkit-text-recognition-common-19.0.0/AndroidManifest.xml:9:9-15:19
 MERGED from [com.google.mlkit:vision-common:17.3.0] /home/al/.gradle/caches/transforms-3/93a1e9b1ea5ce4e9869766b548b91726/transformed/jetified-vision-common-17.3.0/AndroidManifest.xml:9:9-15:19
@@ -848,31 +818,19 @@ MERGED from [com.google.mlkit:vision-common:17.3.0] /home/al/.gradle/caches/tran
 MERGED from [com.google.mlkit:common:18.9.0] /home/al/.gradle/caches/transforms-3/3de1a64be53ca135bfc9a37167bb8b2d/transformed/jetified-common-18.9.0/AndroidManifest.xml:15:9-23:19
 MERGED from [com.google.mlkit:common:18.9.0] /home/al/.gradle/caches/transforms-3/3de1a64be53ca135bfc9a37167bb8b2d/transformed/jetified-common-18.9.0/AndroidManifest.xml:15:9-23:19
 	android:exported
-		ADDED from [com.google.mlkit:image-labeling:17.0.1] /home/al/.gradle/caches/transforms-3/adc0ad09edc6a6c7cb6f6e7d1ec8b538/transformed/jetified-image-labeling-17.0.1/AndroidManifest.xml:10:13-37
+		ADDED from [com.google.android.gms:play-services-mlkit-barcode-scanning:18.3.0] /home/al/.gradle/caches/transforms-3/a363a3c069dbb1c5bfebb0bb14ff494f/transformed/jetified-play-services-mlkit-barcode-scanning-18.3.0/AndroidManifest.xml:11:13-37
 	tools:targetApi
 		ADDED from [com.google.mlkit:common:18.9.0] /home/al/.gradle/caches/transforms-3/3de1a64be53ca135bfc9a37167bb8b2d/transformed/jetified-common-18.9.0/AndroidManifest.xml:19:13-32
 	android:directBootAware
 		ADDED from [com.google.mlkit:common:18.9.0] /home/al/.gradle/caches/transforms-3/3de1a64be53ca135bfc9a37167bb8b2d/transformed/jetified-common-18.9.0/AndroidManifest.xml:17:13-43
 	android:name
-		ADDED from [com.google.mlkit:image-labeling:17.0.1] /home/al/.gradle/caches/transforms-3/adc0ad09edc6a6c7cb6f6e7d1ec8b538/transformed/jetified-image-labeling-17.0.1/AndroidManifest.xml:9:13-91
-meta-data#com.google.firebase.components:com.google.mlkit.vision.label.defaults.internal.BundledLabelRegistrar
-ADDED from [com.google.mlkit:image-labeling:17.0.1] /home/al/.gradle/caches/transforms-3/adc0ad09edc6a6c7cb6f6e7d1ec8b538/transformed/jetified-image-labeling-17.0.1/AndroidManifest.xml:11:13-13:85
-	android:value
-		ADDED from [com.google.mlkit:image-labeling:17.0.1] /home/al/.gradle/caches/transforms-3/adc0ad09edc6a6c7cb6f6e7d1ec8b538/transformed/jetified-image-labeling-17.0.1/AndroidManifest.xml:13:17-82
-	android:name
-		ADDED from [com.google.mlkit:image-labeling:17.0.1] /home/al/.gradle/caches/transforms-3/adc0ad09edc6a6c7cb6f6e7d1ec8b538/transformed/jetified-image-labeling-17.0.1/AndroidManifest.xml:12:17-132
+		ADDED from [com.google.android.gms:play-services-mlkit-barcode-scanning:18.3.0] /home/al/.gradle/caches/transforms-3/a363a3c069dbb1c5bfebb0bb14ff494f/transformed/jetified-play-services-mlkit-barcode-scanning-18.3.0/AndroidManifest.xml:10:13-91
 meta-data#com.google.firebase.components:com.google.mlkit.vision.barcode.internal.BarcodeRegistrar
 ADDED from [com.google.android.gms:play-services-mlkit-barcode-scanning:18.3.0] /home/al/.gradle/caches/transforms-3/a363a3c069dbb1c5bfebb0bb14ff494f/transformed/jetified-play-services-mlkit-barcode-scanning-18.3.0/AndroidManifest.xml:12:13-14:85
 	android:value
 		ADDED from [com.google.android.gms:play-services-mlkit-barcode-scanning:18.3.0] /home/al/.gradle/caches/transforms-3/a363a3c069dbb1c5bfebb0bb14ff494f/transformed/jetified-play-services-mlkit-barcode-scanning-18.3.0/AndroidManifest.xml:14:17-82
 	android:name
 		ADDED from [com.google.android.gms:play-services-mlkit-barcode-scanning:18.3.0] /home/al/.gradle/caches/transforms-3/a363a3c069dbb1c5bfebb0bb14ff494f/transformed/jetified-play-services-mlkit-barcode-scanning-18.3.0/AndroidManifest.xml:13:17-120
-meta-data#com.google.firebase.components:com.google.mlkit.vision.vkp.VkpRegistrar
-ADDED from [com.google.mlkit:vision-internal-vkp:18.0.0] /home/al/.gradle/caches/transforms-3/6dc80a08f8a3dfa2ffe8927f553b4005/transformed/jetified-vision-internal-vkp-18.0.0/AndroidManifest.xml:11:13-13:85
-	android:value
-		ADDED from [com.google.mlkit:vision-internal-vkp:18.0.0] /home/al/.gradle/caches/transforms-3/6dc80a08f8a3dfa2ffe8927f553b4005/transformed/jetified-vision-internal-vkp-18.0.0/AndroidManifest.xml:13:17-82
-	android:name
-		ADDED from [com.google.mlkit:vision-internal-vkp:18.0.0] /home/al/.gradle/caches/transforms-3/6dc80a08f8a3dfa2ffe8927f553b4005/transformed/jetified-vision-internal-vkp-18.0.0/AndroidManifest.xml:12:17-103
 meta-data#com.google.firebase.components:com.google.mlkit.vision.text.internal.TextRegistrar
 ADDED from [com.google.android.gms:play-services-mlkit-text-recognition-common:19.0.0] /home/al/.gradle/caches/transforms-3/85c47448a4e20da9bac9cbfc6d3dd7eb/transformed/jetified-play-services-mlkit-text-recognition-common-19.0.0/AndroidManifest.xml:12:13-14:85
 	android:value
@@ -909,16 +867,6 @@ ADDED from [com.google.android.gms:play-services-base:18.1.0] /home/al/.gradle/c
 		ADDED from [com.google.android.gms:play-services-base:18.1.0] /home/al/.gradle/caches/transforms-3/c2c9a22ce195fef39377b3038a6585b8/transformed/jetified-play-services-base-18.1.0/AndroidManifest.xml:21:19-78
 	android:name
 		ADDED from [com.google.android.gms:play-services-base:18.1.0] /home/al/.gradle/caches/transforms-3/c2c9a22ce195fef39377b3038a6585b8/transformed/jetified-play-services-base-18.1.0/AndroidManifest.xml:20:19-85
-service#androidx.room.MultiInstanceInvalidationService
-ADDED from [androidx.room:room-runtime:2.6.1] /home/al/.gradle/caches/transforms-3/0d0b281686c3ff5d4689287c4fec24dc/transformed/room-runtime-2.6.1/AndroidManifest.xml:24:9-28:63
-	android:exported
-		ADDED from [androidx.room:room-runtime:2.6.1] /home/al/.gradle/caches/transforms-3/0d0b281686c3ff5d4689287c4fec24dc/transformed/room-runtime-2.6.1/AndroidManifest.xml:27:13-37
-	tools:ignore
-		ADDED from [androidx.room:room-runtime:2.6.1] /home/al/.gradle/caches/transforms-3/0d0b281686c3ff5d4689287c4fec24dc/transformed/room-runtime-2.6.1/AndroidManifest.xml:28:13-60
-	android:directBootAware
-		ADDED from [androidx.room:room-runtime:2.6.1] /home/al/.gradle/caches/transforms-3/0d0b281686c3ff5d4689287c4fec24dc/transformed/room-runtime-2.6.1/AndroidManifest.xml:26:13-43
-	android:name
-		ADDED from [androidx.room:room-runtime:2.6.1] /home/al/.gradle/caches/transforms-3/0d0b281686c3ff5d4689287c4fec24dc/transformed/room-runtime-2.6.1/AndroidManifest.xml:25:13-74
 meta-data#com.google.android.gms.version
 ADDED from [com.google.android.gms:play-services-basement:18.1.0] /home/al/.gradle/caches/transforms-3/d6a300bf573f3a80b33c297ee2cbc691/transformed/jetified-play-services-basement-18.1.0/AndroidManifest.xml:21:9-23:69
 	android:value
@@ -945,34 +893,16 @@ uses-permission#com.homestock.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
 ADDED from [androidx.core:core:1.12.0] /home/al/.gradle/caches/transforms-3/9aa40b39053669ba36f6f5717a3cd047/transformed/core-1.12.0/AndroidManifest.xml:26:5-97
 	android:name
 		ADDED from [androidx.core:core:1.12.0] /home/al/.gradle/caches/transforms-3/9aa40b39053669ba36f6f5717a3cd047/transformed/core-1.12.0/AndroidManifest.xml:26:22-94
-service#com.google.android.datatransport.runtime.backends.TransportBackendDiscovery
-ADDED from [com.google.android.datatransport:transport-backend-cct:2.3.3] /home/al/.gradle/caches/transforms-3/89437ffca6f7ac137667e62106c85da2/transformed/jetified-transport-backend-cct-2.3.3/AndroidManifest.xml:29:9-35:19
-MERGED from [com.google.android.datatransport:transport-runtime:2.2.6] /home/al/.gradle/caches/transforms-3/1ca06be517e6c10500d24e1b48553c5d/transformed/jetified-transport-runtime-2.2.6/AndroidManifest.xml:36:9-38:40
-MERGED from [com.google.android.datatransport:transport-runtime:2.2.6] /home/al/.gradle/caches/transforms-3/1ca06be517e6c10500d24e1b48553c5d/transformed/jetified-transport-runtime-2.2.6/AndroidManifest.xml:36:9-38:40
+service#androidx.room.MultiInstanceInvalidationService
+ADDED from [androidx.room:room-runtime:2.6.1] /home/al/.gradle/caches/transforms-3/0d0b281686c3ff5d4689287c4fec24dc/transformed/room-runtime-2.6.1/AndroidManifest.xml:24:9-28:63
 	android:exported
-		ADDED from [com.google.android.datatransport:transport-backend-cct:2.3.3] /home/al/.gradle/caches/transforms-3/89437ffca6f7ac137667e62106c85da2/transformed/jetified-transport-backend-cct-2.3.3/AndroidManifest.xml:31:13-37
+		ADDED from [androidx.room:room-runtime:2.6.1] /home/al/.gradle/caches/transforms-3/0d0b281686c3ff5d4689287c4fec24dc/transformed/room-runtime-2.6.1/AndroidManifest.xml:27:13-37
+	tools:ignore
+		ADDED from [androidx.room:room-runtime:2.6.1] /home/al/.gradle/caches/transforms-3/0d0b281686c3ff5d4689287c4fec24dc/transformed/room-runtime-2.6.1/AndroidManifest.xml:28:13-60
+	android:directBootAware
+		ADDED from [androidx.room:room-runtime:2.6.1] /home/al/.gradle/caches/transforms-3/0d0b281686c3ff5d4689287c4fec24dc/transformed/room-runtime-2.6.1/AndroidManifest.xml:26:13-43
 	android:name
-		ADDED from [com.google.android.datatransport:transport-backend-cct:2.3.3] /home/al/.gradle/caches/transforms-3/89437ffca6f7ac137667e62106c85da2/transformed/jetified-transport-backend-cct-2.3.3/AndroidManifest.xml:30:13-103
-meta-data#backend:com.google.android.datatransport.cct.CctBackendFactory
-ADDED from [com.google.android.datatransport:transport-backend-cct:2.3.3] /home/al/.gradle/caches/transforms-3/89437ffca6f7ac137667e62106c85da2/transformed/jetified-transport-backend-cct-2.3.3/AndroidManifest.xml:32:13-34:39
-	android:value
-		ADDED from [com.google.android.datatransport:transport-backend-cct:2.3.3] /home/al/.gradle/caches/transforms-3/89437ffca6f7ac137667e62106c85da2/transformed/jetified-transport-backend-cct-2.3.3/AndroidManifest.xml:34:17-36
-	android:name
-		ADDED from [com.google.android.datatransport:transport-backend-cct:2.3.3] /home/al/.gradle/caches/transforms-3/89437ffca6f7ac137667e62106c85da2/transformed/jetified-transport-backend-cct-2.3.3/AndroidManifest.xml:33:17-94
-service#com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService
-ADDED from [com.google.android.datatransport:transport-runtime:2.2.6] /home/al/.gradle/caches/transforms-3/1ca06be517e6c10500d24e1b48553c5d/transformed/jetified-transport-runtime-2.2.6/AndroidManifest.xml:26:9-30:19
-	android:exported
-		ADDED from [com.google.android.datatransport:transport-runtime:2.2.6] /home/al/.gradle/caches/transforms-3/1ca06be517e6c10500d24e1b48553c5d/transformed/jetified-transport-runtime-2.2.6/AndroidManifest.xml:28:13-37
-	android:permission
-		ADDED from [com.google.android.datatransport:transport-runtime:2.2.6] /home/al/.gradle/caches/transforms-3/1ca06be517e6c10500d24e1b48553c5d/transformed/jetified-transport-runtime-2.2.6/AndroidManifest.xml:29:13-69
-	android:name
-		ADDED from [com.google.android.datatransport:transport-runtime:2.2.6] /home/al/.gradle/caches/transforms-3/1ca06be517e6c10500d24e1b48553c5d/transformed/jetified-transport-runtime-2.2.6/AndroidManifest.xml:27:13-117
-receiver#com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver
-ADDED from [com.google.android.datatransport:transport-runtime:2.2.6] /home/al/.gradle/caches/transforms-3/1ca06be517e6c10500d24e1b48553c5d/transformed/jetified-transport-runtime-2.2.6/AndroidManifest.xml:32:9-34:40
-	android:exported
-		ADDED from [com.google.android.datatransport:transport-runtime:2.2.6] /home/al/.gradle/caches/transforms-3/1ca06be517e6c10500d24e1b48553c5d/transformed/jetified-transport-runtime-2.2.6/AndroidManifest.xml:34:13-37
-	android:name
-		ADDED from [com.google.android.datatransport:transport-runtime:2.2.6] /home/al/.gradle/caches/transforms-3/1ca06be517e6c10500d24e1b48553c5d/transformed/jetified-transport-runtime-2.2.6/AndroidManifest.xml:33:13-132
+		ADDED from [androidx.room:room-runtime:2.6.1] /home/al/.gradle/caches/transforms-3/0d0b281686c3ff5d4689287c4fec24dc/transformed/room-runtime-2.6.1/AndroidManifest.xml:25:13-74
 meta-data#androidx.profileinstaller.ProfileInstallerInitializer
 ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /home/al/.gradle/caches/transforms-3/1d47a84ecbc3ed0e0815c0da41216d9e/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:29:13-31:52
 	android:value
@@ -1015,3 +945,31 @@ action#androidx.profileinstaller.action.BENCHMARK_OPERATION
 ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /home/al/.gradle/caches/transforms-3/1d47a84ecbc3ed0e0815c0da41216d9e/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:50:17-95
 	android:name
 		ADDED from [androidx.profileinstaller:profileinstaller:1.3.0] /home/al/.gradle/caches/transforms-3/1d47a84ecbc3ed0e0815c0da41216d9e/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:50:25-92
+service#com.google.android.datatransport.runtime.backends.TransportBackendDiscovery
+ADDED from [com.google.android.datatransport:transport-backend-cct:2.3.3] /home/al/.gradle/caches/transforms-3/89437ffca6f7ac137667e62106c85da2/transformed/jetified-transport-backend-cct-2.3.3/AndroidManifest.xml:29:9-35:19
+MERGED from [com.google.android.datatransport:transport-runtime:2.2.6] /home/al/.gradle/caches/transforms-3/1ca06be517e6c10500d24e1b48553c5d/transformed/jetified-transport-runtime-2.2.6/AndroidManifest.xml:36:9-38:40
+MERGED from [com.google.android.datatransport:transport-runtime:2.2.6] /home/al/.gradle/caches/transforms-3/1ca06be517e6c10500d24e1b48553c5d/transformed/jetified-transport-runtime-2.2.6/AndroidManifest.xml:36:9-38:40
+	android:exported
+		ADDED from [com.google.android.datatransport:transport-backend-cct:2.3.3] /home/al/.gradle/caches/transforms-3/89437ffca6f7ac137667e62106c85da2/transformed/jetified-transport-backend-cct-2.3.3/AndroidManifest.xml:31:13-37
+	android:name
+		ADDED from [com.google.android.datatransport:transport-backend-cct:2.3.3] /home/al/.gradle/caches/transforms-3/89437ffca6f7ac137667e62106c85da2/transformed/jetified-transport-backend-cct-2.3.3/AndroidManifest.xml:30:13-103
+meta-data#backend:com.google.android.datatransport.cct.CctBackendFactory
+ADDED from [com.google.android.datatransport:transport-backend-cct:2.3.3] /home/al/.gradle/caches/transforms-3/89437ffca6f7ac137667e62106c85da2/transformed/jetified-transport-backend-cct-2.3.3/AndroidManifest.xml:32:13-34:39
+	android:value
+		ADDED from [com.google.android.datatransport:transport-backend-cct:2.3.3] /home/al/.gradle/caches/transforms-3/89437ffca6f7ac137667e62106c85da2/transformed/jetified-transport-backend-cct-2.3.3/AndroidManifest.xml:34:17-36
+	android:name
+		ADDED from [com.google.android.datatransport:transport-backend-cct:2.3.3] /home/al/.gradle/caches/transforms-3/89437ffca6f7ac137667e62106c85da2/transformed/jetified-transport-backend-cct-2.3.3/AndroidManifest.xml:33:17-94
+service#com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService
+ADDED from [com.google.android.datatransport:transport-runtime:2.2.6] /home/al/.gradle/caches/transforms-3/1ca06be517e6c10500d24e1b48553c5d/transformed/jetified-transport-runtime-2.2.6/AndroidManifest.xml:26:9-30:19
+	android:exported
+		ADDED from [com.google.android.datatransport:transport-runtime:2.2.6] /home/al/.gradle/caches/transforms-3/1ca06be517e6c10500d24e1b48553c5d/transformed/jetified-transport-runtime-2.2.6/AndroidManifest.xml:28:13-37
+	android:permission
+		ADDED from [com.google.android.datatransport:transport-runtime:2.2.6] /home/al/.gradle/caches/transforms-3/1ca06be517e6c10500d24e1b48553c5d/transformed/jetified-transport-runtime-2.2.6/AndroidManifest.xml:29:13-69
+	android:name
+		ADDED from [com.google.android.datatransport:transport-runtime:2.2.6] /home/al/.gradle/caches/transforms-3/1ca06be517e6c10500d24e1b48553c5d/transformed/jetified-transport-runtime-2.2.6/AndroidManifest.xml:27:13-117
+receiver#com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver
+ADDED from [com.google.android.datatransport:transport-runtime:2.2.6] /home/al/.gradle/caches/transforms-3/1ca06be517e6c10500d24e1b48553c5d/transformed/jetified-transport-runtime-2.2.6/AndroidManifest.xml:32:9-34:40
+	android:exported
+		ADDED from [com.google.android.datatransport:transport-runtime:2.2.6] /home/al/.gradle/caches/transforms-3/1ca06be517e6c10500d24e1b48553c5d/transformed/jetified-transport-runtime-2.2.6/AndroidManifest.xml:34:13-37
+	android:name
+		ADDED from [com.google.android.datatransport:transport-runtime:2.2.6] /home/al/.gradle/caches/transforms-3/1ca06be517e6c10500d24e1b48553c5d/transformed/jetified-transport-runtime-2.2.6/AndroidManifest.xml:33:13-132

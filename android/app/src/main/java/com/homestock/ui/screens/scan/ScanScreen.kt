@@ -147,7 +147,8 @@ class ScanViewModel @Inject constructor(
             brand = null,
             category = category,
             unit = guessUnit(category),
-            expiryDays = guessExpiryDays(category)
+            expiryDays = guessExpiryDays(category),
+            commonNames = null
         )
         _uiState.value = _uiState.value.copy(
             pendingNavigateToAdd = product,

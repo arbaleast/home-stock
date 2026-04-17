@@ -11,6 +11,7 @@ import com.homestock.ui.screens.category.CategoryViewModel_HiltModules;
 import com.homestock.ui.screens.forecast.ForecastViewModel_HiltModules;
 import com.homestock.ui.screens.history.HistoryViewModel_HiltModules;
 import com.homestock.ui.screens.inventory.InventoryViewModel_HiltModules;
+import com.homestock.ui.screens.ocrcapture.OcrCaptureViewModel_HiltModules;
 import com.homestock.ui.screens.scan.ScanViewModel_HiltModules;
 import com.homestock.ui.screens.settings.SettingsViewModel_HiltModules;
 import com.homestock.ui.screens.shopping.ShoppingListViewModel_HiltModules;
@@ -182,6 +183,7 @@ public final class HomeStockApp_HiltComponents {
           ActivityCBuilderModule.class,
           ViewModelCBuilderModule.class,
           InventoryViewModel_HiltModules.KeyModule.class,
+          OcrCaptureViewModel_HiltModules.KeyModule.class,
           ScanViewModel_HiltModules.KeyModule.class,
           SettingsViewModel_HiltModules.KeyModule.class,
           ShoppingListViewModel_HiltModules.KeyModule.class,
@@ -228,6 +230,7 @@ public final class HomeStockApp_HiltComponents {
           HiltWrapper_HiltViewModelFactory_ViewModelModule.class,
           HistoryViewModel_HiltModules.BindsModule.class,
           InventoryViewModel_HiltModules.BindsModule.class,
+          OcrCaptureViewModel_HiltModules.BindsModule.class,
           ScanViewModel_HiltModules.BindsModule.class,
           SettingsViewModel_HiltModules.BindsModule.class,
           ShoppingListViewModel_HiltModules.BindsModule.class,

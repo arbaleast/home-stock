@@ -47,6 +47,8 @@ import com.homestock.ui.screens.history.HistoryViewModel;
 import com.homestock.ui.screens.history.HistoryViewModel_HiltModules_KeyModule_ProvideFactory;
 import com.homestock.ui.screens.inventory.InventoryViewModel;
 import com.homestock.ui.screens.inventory.InventoryViewModel_HiltModules_KeyModule_ProvideFactory;
+import com.homestock.ui.screens.ocrcapture.OcrCaptureViewModel;
+import com.homestock.ui.screens.ocrcapture.OcrCaptureViewModel_HiltModules_KeyModule_ProvideFactory;
 import com.homestock.ui.screens.scan.ScanViewModel;
 import com.homestock.ui.screens.scan.ScanViewModel_HiltModules_KeyModule_ProvideFactory;
 import com.homestock.ui.screens.settings.SettingsViewModel;
@@ -467,7 +469,7 @@ public final class DaggerHomeStockApp_HiltComponents_SingletonC {
 
     @Override
     public Set<String> getViewModelKeys() {
-      return SetBuilder.<String>newSetBuilder(10).add(AddItemViewModel_HiltModules_KeyModule_ProvideFactory.provide()).add(BatchImportViewModel_HiltModules_KeyModule_ProvideFactory.provide()).add(CategoryViewModel_HiltModules_KeyModule_ProvideFactory.provide()).add(ForecastViewModel_HiltModules_KeyModule_ProvideFactory.provide()).add(HistoryViewModel_HiltModules_KeyModule_ProvideFactory.provide()).add(InventoryViewModel_HiltModules_KeyModule_ProvideFactory.provide()).add(ScanViewModel_HiltModules_KeyModule_ProvideFactory.provide()).add(SettingsViewModel_HiltModules_KeyModule_ProvideFactory.provide()).add(ShoppingListViewModel_HiltModules_KeyModule_ProvideFactory.provide()).add(StatsViewModel_HiltModules_KeyModule_ProvideFactory.provide()).build();
+      return SetBuilder.<String>newSetBuilder(11).add(AddItemViewModel_HiltModules_KeyModule_ProvideFactory.provide()).add(BatchImportViewModel_HiltModules_KeyModule_ProvideFactory.provide()).add(CategoryViewModel_HiltModules_KeyModule_ProvideFactory.provide()).add(ForecastViewModel_HiltModules_KeyModule_ProvideFactory.provide()).add(HistoryViewModel_HiltModules_KeyModule_ProvideFactory.provide()).add(InventoryViewModel_HiltModules_KeyModule_ProvideFactory.provide()).add(OcrCaptureViewModel_HiltModules_KeyModule_ProvideFactory.provide()).add(ScanViewModel_HiltModules_KeyModule_ProvideFactory.provide()).add(SettingsViewModel_HiltModules_KeyModule_ProvideFactory.provide()).add(ShoppingListViewModel_HiltModules_KeyModule_ProvideFactory.provide()).add(StatsViewModel_HiltModules_KeyModule_ProvideFactory.provide()).build();
     }
 
     @Override
@@ -512,6 +514,8 @@ public final class DaggerHomeStockApp_HiltComponents_SingletonC {
 
     private Provider<InventoryViewModel> inventoryViewModelProvider;
 
+    private Provider<OcrCaptureViewModel> ocrCaptureViewModelProvider;
+
     private Provider<ScanViewModel> scanViewModelProvider;
 
     private Provider<SettingsViewModel> settingsViewModelProvider;
@@ -539,15 +543,16 @@ public final class DaggerHomeStockApp_HiltComponents_SingletonC {
       this.forecastViewModelProvider = new SwitchingProvider<>(singletonCImpl, activityRetainedCImpl, viewModelCImpl, 3);
       this.historyViewModelProvider = new SwitchingProvider<>(singletonCImpl, activityRetainedCImpl, viewModelCImpl, 4);
       this.inventoryViewModelProvider = new SwitchingProvider<>(singletonCImpl, activityRetainedCImpl, viewModelCImpl, 5);
-      this.scanViewModelProvider = new SwitchingProvider<>(singletonCImpl, activityRetainedCImpl, viewModelCImpl, 6);
-      this.settingsViewModelProvider = new SwitchingProvider<>(singletonCImpl, activityRetainedCImpl, viewModelCImpl, 7);
-      this.shoppingListViewModelProvider = new SwitchingProvider<>(singletonCImpl, activityRetainedCImpl, viewModelCImpl, 8);
-      this.statsViewModelProvider = new SwitchingProvider<>(singletonCImpl, activityRetainedCImpl, viewModelCImpl, 9);
+      this.ocrCaptureViewModelProvider = new SwitchingProvider<>(singletonCImpl, activityRetainedCImpl, viewModelCImpl, 6);
+      this.scanViewModelProvider = new SwitchingProvider<>(singletonCImpl, activityRetainedCImpl, viewModelCImpl, 7);
+      this.settingsViewModelProvider = new SwitchingProvider<>(singletonCImpl, activityRetainedCImpl, viewModelCImpl, 8);
+      this.shoppingListViewModelProvider = new SwitchingProvider<>(singletonCImpl, activityRetainedCImpl, viewModelCImpl, 9);
+      this.statsViewModelProvider = new SwitchingProvider<>(singletonCImpl, activityRetainedCImpl, viewModelCImpl, 10);
     }
 
     @Override
     public Map<String, Provider<ViewModel>> getHiltViewModelMap() {
-      return MapBuilder.<String, Provider<ViewModel>>newMapBuilder(10).put("com.homestock.ui.screens.additem.AddItemViewModel", ((Provider) addItemViewModelProvider)).put("com.homestock.ui.screens.batchimport.BatchImportViewModel", ((Provider) batchImportViewModelProvider)).put("com.homestock.ui.screens.category.CategoryViewModel", ((Provider) categoryViewModelProvider)).put("com.homestock.ui.screens.forecast.ForecastViewModel", ((Provider) forecastViewModelProvider)).put("com.homestock.ui.screens.history.HistoryViewModel", ((Provider) historyViewModelProvider)).put("com.homestock.ui.screens.inventory.InventoryViewModel", ((Provider) inventoryViewModelProvider)).put("com.homestock.ui.screens.scan.ScanViewModel", ((Provider) scanViewModelProvider)).put("com.homestock.ui.screens.settings.SettingsViewModel", ((Provider) settingsViewModelProvider)).put("com.homestock.ui.screens.shopping.ShoppingListViewModel", ((Provider) shoppingListViewModelProvider)).put("com.homestock.ui.screens.stats.StatsViewModel", ((Provider) statsViewModelProvider)).build();
+      return MapBuilder.<String, Provider<ViewModel>>newMapBuilder(11).put("com.homestock.ui.screens.additem.AddItemViewModel", ((Provider) addItemViewModelProvider)).put("com.homestock.ui.screens.batchimport.BatchImportViewModel", ((Provider) batchImportViewModelProvider)).put("com.homestock.ui.screens.category.CategoryViewModel", ((Provider) categoryViewModelProvider)).put("com.homestock.ui.screens.forecast.ForecastViewModel", ((Provider) forecastViewModelProvider)).put("com.homestock.ui.screens.history.HistoryViewModel", ((Provider) historyViewModelProvider)).put("com.homestock.ui.screens.inventory.InventoryViewModel", ((Provider) inventoryViewModelProvider)).put("com.homestock.ui.screens.ocrcapture.OcrCaptureViewModel", ((Provider) ocrCaptureViewModelProvider)).put("com.homestock.ui.screens.scan.ScanViewModel", ((Provider) scanViewModelProvider)).put("com.homestock.ui.screens.settings.SettingsViewModel", ((Provider) settingsViewModelProvider)).put("com.homestock.ui.screens.shopping.ShoppingListViewModel", ((Provider) shoppingListViewModelProvider)).put("com.homestock.ui.screens.stats.StatsViewModel", ((Provider) statsViewModelProvider)).build();
     }
 
     @Override
@@ -594,16 +599,19 @@ public final class DaggerHomeStockApp_HiltComponents_SingletonC {
           case 5: // com.homestock.ui.screens.inventory.InventoryViewModel 
           return (T) new InventoryViewModel(singletonCImpl.provideRepositoryProvider.get());
 
-          case 6: // com.homestock.ui.screens.scan.ScanViewModel 
+          case 6: // com.homestock.ui.screens.ocrcapture.OcrCaptureViewModel 
+          return (T) new OcrCaptureViewModel(singletonCImpl.provideRepositoryProvider.get());
+
+          case 7: // com.homestock.ui.screens.scan.ScanViewModel 
           return (T) new ScanViewModel(singletonCImpl.provideRepositoryProvider.get());
 
-          case 7: // com.homestock.ui.screens.settings.SettingsViewModel 
+          case 8: // com.homestock.ui.screens.settings.SettingsViewModel 
           return (T) new SettingsViewModel(singletonCImpl.settingsRepositoryProvider.get());
 
-          case 8: // com.homestock.ui.screens.shopping.ShoppingListViewModel 
+          case 9: // com.homestock.ui.screens.shopping.ShoppingListViewModel 
           return (T) new ShoppingListViewModel(singletonCImpl.provideRepositoryProvider.get());
 
-          case 9: // com.homestock.ui.screens.stats.StatsViewModel 
+          case 10: // com.homestock.ui.screens.stats.StatsViewModel 
           return (T) new StatsViewModel(singletonCImpl.provideRepositoryProvider.get());
 
           default: throw new AssertionError(id);
