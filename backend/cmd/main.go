@@ -3,7 +3,7 @@ package main
 import (
 	"database/sql"
 	"fmt"
-	"log"
+	"log/slog"
 	"os"
 	"path/filepath"
 	"time"
@@ -13,6 +13,7 @@ import (
 
 	"home-stock/internal/backup"
 	"home-stock/internal/handler"
+	"home-stock/internal/logging"
 	"home-stock/internal/monitor"
 	"home-stock/internal/productdb"
 	"home-stock/internal/repository"
@@ -20,6 +21,12 @@ import (
 )
 
 func main() {
+	// Initialize structured JSON logger
+	logger := slog.New(slog.NewJSONHandler(os.Stdout, &slog.HandlerOptions{
+		Level: slog.LevelInfo,
+	}))
+	slog.SetDefault(logger)
+
 	dbPath := os.Getenv("DB_PATH")
 	if dbPath == "" {
 		dbPath = "./data/home-stock.db"
@@ -28,17 +35,20 @@ func main() {
 	// Ensure data dir exists
 	dir := filepath.Dir(dbPath)
 	if err := os.MkdirAll(dir, 0755); err != nil {
-		log.Fatalf("failed to create data dir: %v", err)
+		logger.Error("failed to create data dir", "error", err)
+		os.Exit(1)
 	}
 
 	db, err := sql.Open("sqlite3", dbPath+"?_journal_mode=WAL")
 	if err != nil {
-		log.Fatalf("failed to open db: %v", err)
+		logger.Error("failed to open db", "error", err)
+		os.Exit(1)
 	}
 	defer db.Close()
 
 	if err := initSchema(db); err != nil {
-		log.Fatalf("failed to init schema: %v", err)
+		logger.Error("failed to init schema", "error", err)
+		os.Exit(1)
 	}
 
 	repo := repository.New(db)
@@ -47,18 +57,21 @@ func main() {
 
 	// Load product knowledge base
 	if err := productdb.Load(); err != nil {
-		log.Printf("[productdb] WARNING: failed to load product DB: %v", err)
+		logger.Warn("failed to load product DB", "error", err)
 	} else {
-		log.Printf("[productdb] loaded %d products", len(productdb.DB.Products))
+		logger.Info("product DB loaded", "count", len(productdb.DB.Products))
 	}
 
 	// Start periodic health monitor (every 1 minute)
 	monitor.StartPeriodic(db, time.Minute)
 
 	// Start auto backup to NAS (daily at 3am)
-	go startAutoBackup(db)
+	go startAutoBackup(db, logger)
 
-	r := gin.Default()
+	gin.SetMode(gin.ReleaseMode)
+	r := gin.New()
+	r.Use(gin.Recovery())
+	r.Use(logging.RequestLogger(logger))
 	r.Use(corsMiddleware())
 
 	h.RegisterRoutes(r)
@@ -68,9 +81,10 @@ func main() {
 		port = "8080"
 	}
 
-	log.Printf("HomeStock server starting on :%s, db=%s", port, dbPath)
+	logger.Info("server starting", "port", port, "db_path", dbPath)
 	if err := r.Run(":" + port); err != nil {
-		log.Fatalf("server failed: %v", err)
+		logger.Error("server failed", "error", err)
+		os.Exit(1)
 	}
 }
 
@@ -161,7 +175,7 @@ const (
 	nasMount   = "/mnt/fnos_backups/homestock"
 )
 
-func startAutoBackup(db *sql.DB) {
+func startAutoBackup(db *sql.DB, logger *slog.Logger) {
 	// Ensure backup dir exists
 	os.MkdirAll(backupDir, 0755)
 	// Ensure NAS mount dir exists
@@ -175,29 +189,34 @@ func startAutoBackup(db *sql.DB) {
 			next = next.Add(24 * time.Hour)
 		}
 		wait := next.Sub(now)
-		log.Printf("[backup] next auto backup at %s (in %s)", next.Format("2006-01-02 15:04"), wait.Round(time.Second))
+		logger.Info("next auto backup scheduled", "at", next.Format("2006-01-02T15:04"), "in", wait.Round(time.Second).String())
 		time.Sleep(wait)
 
 		filename := fmt.Sprintf("home-stock-backup-%s.json", time.Now().Format("2006-01-02"))
 		path := filepath.Join(backupDir, filename)
 		result, err := backup.ExportToFile(db, path)
 		if err != nil {
-			log.Printf("[backup] FAILED to export: %v", err)
+			logger.Error("backup export failed", "error", err)
 			continue
 		}
-		log.Printf("[backup] saved: %s (categories=%d items=%d inventory=%d records=%d)",
-			path, result.CategoryCount, result.ItemCount, result.InventoryCount, result.RecordCount)
+		logger.Info("backup saved",
+			"path", path,
+			"categories", result.CategoryCount,
+			"items", result.ItemCount,
+			"inventory", result.InventoryCount,
+			"records", result.RecordCount,
+		)
 
 		// Sync to NAS
 		if _, err := os.Stat(nasMount); err == nil {
 			nasPath := filepath.Join(nasMount, filename)
 			if err := copyFile(path, nasPath); err != nil {
-				log.Printf("[backup] NAS sync FAILED: %v", err)
+				logger.Error("NAS sync failed", "error", err, "path", nasPath)
 			} else {
-				log.Printf("[backup] NAS sync OK: %s", nasPath)
+				logger.Info("NAS sync OK", "path", nasPath)
 			}
 		} else {
-			log.Printf("[backup] NAS not mounted at %s, skipping sync", nasMount)
+			logger.Warn("NAS not mounted, skipping sync", "mount", nasMount)
 		}
 	}
 }
