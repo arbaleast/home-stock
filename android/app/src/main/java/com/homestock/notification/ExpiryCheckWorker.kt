@@ -35,15 +35,27 @@ class ExpiryCheckWorker @AssistedInject constructor(
 
     private suspend fun fetchAndNotify() {
         try {
-            val resp = api.getExpiryAlerts(7)
-            if (resp.isSuccessful) {
-                val alerts = resp.body()?.alerts ?: emptyList()
+            // Check expiry alerts
+            val expiryResp = api.getExpiryAlerts(7)
+            if (expiryResp.isSuccessful) {
+                val alerts = expiryResp.body()?.alerts ?: emptyList()
                 val criticalAlerts = alerts.filter { it.status == "expired" || it.status == "critical" }
                 notificationHelper.showExpiryNotification(criticalAlerts)
             }
         } catch (_: Exception) {
-            // Network error, try local check
-            checkLocalExpiringItems()
+            // Network error
+        }
+
+        try {
+            // Check consumption forecast alerts
+            val forecastResp = api.getForecast(30)
+            if (forecastResp.isSuccessful) {
+                val forecasts = forecastResp.body()?.forecasts ?: emptyList()
+                val alertForecasts = forecasts.filter { it.status == "critical" || it.status == "warning" }
+                notificationHelper.showConsumptionNotification(alertForecasts)
+            }
+        } catch (_: Exception) {
+            // Forecast check failed, skip
         }
     }
 

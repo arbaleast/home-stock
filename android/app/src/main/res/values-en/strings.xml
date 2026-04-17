@@ -94,6 +94,9 @@
     <string name="forecast_daily_consume">Daily: %1$s</string>
     <string name="forecast_est_empty">Est. empty: %1$s</string>
     <string name="forecast_remaining">Left: %1$d</string>
+    <string name="notification_consumption_title_critical">🔴 %1$d items running out!</string>
+    <string name="notification_consumption_title_warning">🟠 %1$d items low stock</string>
+    <string name="notification_consumption_summary">%1$d items need attention</string>
     <!-- History -->
     <string name="history_start">Start</string>
     <string name="history_to">to</string>

@@ -94,6 +94,9 @@
     <string name="forecast_daily_consume">日均消耗: %1$s</string>
     <string name="forecast_est_empty">预计 %1$s 用完</string>
     <string name="forecast_remaining">剩余 %1$d</string>
+    <string name="notification_consumption_title_critical">🔴 %1$d 个物品即将用完！</string>
+    <string name="notification_consumption_title_warning">🟠 %1$d 个物品库存不足</string>
+    <string name="notification_consumption_summary">%1$d 个物品需要注意</string>
     <!-- History -->
     <string name="history_start">开始</string>
     <string name="history_to">至</string>
