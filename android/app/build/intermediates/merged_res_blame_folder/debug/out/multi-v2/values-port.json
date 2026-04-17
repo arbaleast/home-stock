@@ -1,0 +1,19 @@
+{
+    "logs": [
+        {
+            "outputFile": "com.homestock.app-mergeDebugResources-81:/values-port/values-port.xml",
+            "map": [
+                {
+                    "source": "/home/al/.gradle/caches/transforms-3/848c85ada24aa5fe81630f07a0a3ec5f/transformed/appcompat-1.6.1/res/values-port/values-port.xml",
+                    "from": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "55",
+                        "endColumns": "55",
+                        "endOffsets": "106"
+                    }
+                }
+            ]
+        }
+    ]
+}

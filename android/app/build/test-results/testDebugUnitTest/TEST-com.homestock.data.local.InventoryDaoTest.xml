@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.homestock.data.local.InventoryDaoTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-04-17T04:51:53" hostname="fnos" time="288.674">
+  <properties/>
+  <testcase name="getAllWithInventory_itemWithoutInventory_returnsZeroQuantity" classname="com.homestock.data.local.InventoryDaoTest" time="288.559"/>
+  <testcase name="getAllWithInventory_itemWithInventory_returnsCorrectQuantity" classname="com.homestock.data.local.InventoryDaoTest" time="0.038"/>
+  <testcase name="getLowStock_onlyReturnsItemsAtOrBelowThreshold" classname="com.homestock.data.local.InventoryDaoTest" time="0.044"/>
+  <testcase name="getByCategory_returnsOnlyItemsInCategory" classname="com.homestock.data.local.InventoryDaoTest" time="0.033"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

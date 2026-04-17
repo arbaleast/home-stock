@@ -1,0 +1,20 @@
+{
+    "logs": [
+        {
+            "outputFile": "com.homestock.app-mergeDebugResources-81:/values-watch-v21/values-watch-v21.xml",
+            "map": [
+                {
+                    "source": "/home/al/.gradle/caches/transforms-3/848c85ada24aa5fe81630f07a0a3ec5f/transformed/appcompat-1.6.1/res/values-watch-v21/values-watch-v21.xml",
+                    "from": {
+                        "startLines": "2,6,10",
+                        "startColumns": "4,4,4",
+                        "startOffsets": "55,271,499",
+                        "endLines": "5,9,13",
+                        "endColumns": "12,12,12",
+                        "endOffsets": "266,494,724"
+                    }
+                }
+            ]
+        }
+    ]
+}
