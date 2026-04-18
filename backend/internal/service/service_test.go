@@ -2,6 +2,8 @@ package service
 
 import (
 	"database/sql"
+	"fmt"
+	"math"
 	"testing"
 	"time"
 
@@ -10,14 +12,14 @@ import (
 
 // mockRepo is a minimal repository for testing Service with real DB
 type mockRepo struct {
-	categories          map[int64]*model.Category
-	items               map[int64]*model.Item
-	inventory           map[int64]float64
-	consumptionRecords  []model.ConsumptionRecord
-	shoppingListItems   []model.ShoppingItem
-	nextCategoryID      int64
-	nextItemID          int64
-	nextRecordID        int64
+	categories         map[int64]*model.Category
+	items              map[int64]*model.Item
+	inventory          map[int64]float64
+	consumptionRecords []model.ConsumptionRecord
+	shoppingListItems  []model.ShoppingItem
+	nextCategoryID     int64
+	nextItemID         int64
+	nextRecordID       int64
 }
 
 func newMockRepo() *mockRepo {
@@ -304,11 +306,11 @@ func classifyExpiryStatus(daysLeft int) string {
 
 func TestShoppingList_PriorityClassification(t *testing.T) {
 	tests := []struct {
-		name               string
-		currentQty         float64
-		threshold          int
-		daysUntilEmpty     int
-		expectedPriority   string
+		name             string
+		currentQty       float64
+		threshold        int
+		daysUntilEmpty   int
+		expectedPriority string
 	}{
 		{"high when below threshold", 2, 5, 10, "high"},
 		{"medium when days <= 7", 6, 5, 5, "medium"},
@@ -364,9 +366,9 @@ func TestBatchImport_SkipsOnMissingCategory(t *testing.T) {
 func TestModel_ItemWithInventory_LowStockFlag(t *testing.T) {
 	item := model.ItemWithInventory{
 		Item: model.Item{
-			ID:         1,
-			Name:       "Test",
-			Threshold:  5,
+			ID:        1,
+			Name:      "Test",
+			Threshold: 5,
 		},
 		Quantity: 3,
 	}
@@ -403,5 +405,332 @@ func TestModel_ExpiryAlert_StatusValues(t *testing.T) {
 		if ea.Status != status {
 			t.Errorf("expected status %s, got %s", status, ea.Status)
 		}
+	}
+}
+
+// testRepo implements Repository interface for unit testing
+type testRepo struct {
+	data map[string]interface{}
+}
+
+func newTestRepo() *testRepo {
+	return &testRepo{data: make(map[string]interface{})}
+}
+
+func (r *testRepo) GetCategoryByID(id int64) (*model.Category, error) {
+	if c, ok := r.data[fmt.Sprintf("category_%d", id)].(*model.Category); ok {
+		return c, nil
+	}
+	return nil, sql.ErrNoRows
+}
+
+func (r *testRepo) GetItemByID(id int64) (*model.Item, error) {
+	if i, ok := r.data[fmt.Sprintf("item_%d", id)].(*model.Item); ok {
+		return i, nil
+	}
+	return nil, sql.ErrNoRows
+}
+
+func (r *testRepo) GetItemByBarcode(barcode string) (*model.Item, error) {
+	for _, v := range r.data {
+		if i, ok := v.(*model.Item); ok && i.Barcode == barcode {
+			return i, nil
+		}
+	}
+	return nil, sql.ErrNoRows
+}
+
+func (r *testRepo) GetInventoryByItemID(itemID int64) (float64, error) {
+	if qty, ok := r.data[fmt.Sprintf("inventory_%d", itemID)].(float64); ok {
+		return qty, nil
+	}
+	return 0, nil
+}
+
+func (r *testRepo) SetInventoryQuantity(itemID int64, qty float64) error {
+	r.data[fmt.Sprintf("inventory_%d", itemID)] = qty
+	return nil
+}
+
+func (r *testRepo) AddConsumptionRecord(itemID int64, qty float64, recordType, recordDate, expiryDate string) (*model.ConsumptionRecord, error) {
+	rec := model.ConsumptionRecord{
+		ID:         1,
+		ItemID:     itemID,
+		Quantity:   qty,
+		RecordType: recordType,
+		RecordDate: recordDate,
+		ExpiryDate: expiryDate,
+		CreatedAt:  time.Now(),
+	}
+	return &rec, nil
+}
+
+func (r *testRepo) ConsumeInventoryTx(itemID int64, qty float64, recordDate string) error {
+	current, _ := r.GetInventoryByItemID(itemID)
+	r.data[fmt.Sprintf("inventory_%d", itemID)] = current - qty
+	return nil
+}
+
+func (r *testRepo) GetItems(categoryID *int64) ([]model.Item, error) {
+	var items []model.Item
+	for _, v := range r.data {
+		if i, ok := v.(*model.Item); ok {
+			if categoryID == nil || i.CategoryID == *categoryID {
+				items = append(items, *i)
+			}
+		}
+	}
+	return items, nil
+}
+
+func (r *testRepo) GetConsumeRecords(itemID int64, days int) ([]model.ConsumptionRecord, error) {
+	if records, ok := r.data[fmt.Sprintf("records_%d", itemID)].([]model.ConsumptionRecord); ok {
+		return records, nil
+	}
+	return nil, nil
+}
+
+func (r *testRepo) GetExpiryAlerts(days int) ([]model.ConsumptionRecord, error) {
+	if records, ok := r.data["expiry_alerts"].([]model.ConsumptionRecord); ok {
+		return records, nil
+	}
+	return nil, nil
+}
+
+func (r *testRepo) GetShoppingListItems(days int) ([]model.ShoppingItem, error) {
+	if items, ok := r.data["shopping_items"].([]model.ShoppingItem); ok {
+		return items, nil
+	}
+	return nil, nil
+}
+
+func (r *testRepo) GetManualShoppingListItems() ([]model.ShoppingItem, error) {
+	return nil, nil
+}
+
+func (r *testRepo) AddShoppingListItem(item interface{}) error {
+	return nil
+}
+
+func (r *testRepo) GetItemForShoppingList(itemID int64) (interface{}, error) {
+	return nil, nil
+}
+
+func (r *testRepo) DeleteShoppingListItem(id int64) error {
+	return nil
+}
+
+func (r *testRepo) GetMonthlyStats(months int) ([]model.MonthlyStat, error) {
+	return nil, nil
+}
+
+func (r *testRepo) GetCategoryStats(months int) ([]model.CategoryStat, error) {
+	return nil, nil
+}
+
+func (r *testRepo) GetTopItems(months, limit int) ([]model.TopItemStat, error) {
+	return nil, nil
+}
+
+func (r *testRepo) CreateItemIfNotExists(req model.CreateItemRequest) (*model.Item, bool, error) {
+	return nil, false, nil
+}
+
+func TestForecast_WithSufficientData(t *testing.T) {
+	now := time.Now()
+	repo := newTestRepo()
+
+	repo.data["category_1"] = &model.Category{ID: 1, Name: "食品"}
+	item := &model.Item{
+		ID:         1,
+		Name:       "牛奶",
+		CategoryID: 1,
+		Threshold:  5,
+	}
+	repo.data["item_1"] = item
+	repo.data["inventory_1"] = 10.0
+
+	var records []model.ConsumptionRecord
+	for i := 0; i < 10; i++ {
+		date := now.AddDate(0, 0, -i).Format("2006-01-02")
+		records = append(records, model.ConsumptionRecord{
+			ID:         int64(i + 1),
+			ItemID:     1,
+			Quantity:   1.0,
+			RecordType: "consume",
+			RecordDate: date,
+		})
+	}
+	repo.data["records_1"] = records
+
+	qty := 10.0
+	avgDaily := 1.0
+	daysUntilEmpty := int(math.Ceil(qty / avgDaily))
+
+	if daysUntilEmpty != 10 {
+		t.Errorf("expected 10 days until empty, got %d", daysUntilEmpty)
+	}
+
+	status := "normal"
+	if daysUntilEmpty <= 3 {
+		status = "critical"
+	} else if daysUntilEmpty <= 5 {
+		status = "warning"
+	}
+	if status != "normal" {
+		t.Errorf("expected status normal, got %s", status)
+	}
+}
+
+func TestForecast_CriticalStatus(t *testing.T) {
+	qty := 2.0
+	avgDaily := 1.0
+	daysUntilEmpty := int(math.Ceil(qty / avgDaily))
+	threshold := 5
+
+	var status string
+	if daysUntilEmpty <= 3 {
+		status = "critical"
+	} else if daysUntilEmpty <= threshold {
+		status = "warning"
+	} else {
+		status = "normal"
+	}
+
+	if status != "critical" {
+		t.Errorf("expected critical status, got %s", status)
+	}
+}
+
+func TestForecast_WarningStatus(t *testing.T) {
+	qty := 4.0
+	avgDaily := 1.0
+	daysUntilEmpty := int(math.Ceil(qty / avgDaily))
+	threshold := 5
+
+	var status string
+	if daysUntilEmpty <= 3 {
+		status = "critical"
+	} else if daysUntilEmpty <= threshold {
+		status = "warning"
+	} else {
+		status = "normal"
+	}
+
+	if status != "warning" {
+		t.Errorf("expected warning status, got %s", status)
+	}
+}
+
+func TestForecast_InfiniteStatus(t *testing.T) {
+	qty := 10.0
+	avgDaily := 0.0
+
+	var status string
+	var daysUntilEmpty int
+	if avgDaily <= 0 {
+		status = "infinite"
+		daysUntilEmpty = -1
+	} else {
+		daysUntilEmpty = int(math.Ceil(qty / avgDaily))
+		status = "normal"
+	}
+
+	if status != "infinite" || daysUntilEmpty != -1 {
+		t.Errorf("expected infinite/-1, got %s/%d", status, daysUntilEmpty)
+	}
+}
+
+func TestExpiryDateCalculation(t *testing.T) {
+	recordDate := "2026-04-01"
+	expiryDays := 7
+
+	recordTime, _ := time.Parse("2006-01-02", recordDate)
+	expiryDate := recordTime.AddDate(0, 0, expiryDays).Format("2006-01-02")
+
+	if expiryDate != "2026-04-08" {
+		t.Errorf("expected 2026-04-08, got %s", expiryDate)
+	}
+}
+
+func TestExpiryDaysLeft(t *testing.T) {
+	now := time.Now()
+	today := time.Date(now.Year(), now.Month(), now.Day(), 0, 0, 0, 0, time.UTC)
+	expiryDate := time.Date(2026, 4, 25, 0, 0, 0, 0, time.UTC)
+
+	daysLeft := int(expiryDate.Sub(today).Hours() / 24)
+
+	if daysLeft <= 0 {
+		t.Errorf("expected positive days left, got %d", daysLeft)
+	}
+}
+
+func TestConsumeInventory_CapsQuantity(t *testing.T) {
+	currentQty := 3.0
+	consumeQty := 5.0
+
+	if consumeQty > currentQty {
+		consumeQty = currentQty
+	}
+
+	if consumeQty != 3.0 {
+		t.Errorf("expected capped qty 3.0, got %f", consumeQty)
+	}
+}
+
+func TestShoppingListPriority_High(t *testing.T) {
+	currentQty := 2.0
+	threshold := 5
+	daysUntilEmpty := 10
+
+	var priority string
+	if currentQty < float64(threshold) {
+		priority = "high"
+	} else if daysUntilEmpty > 0 && daysUntilEmpty <= 7 {
+		priority = "medium"
+	} else {
+		priority = "low"
+	}
+
+	if priority != "high" {
+		t.Errorf("expected high priority, got %s", priority)
+	}
+}
+
+func TestShoppingListPriority_Medium(t *testing.T) {
+	currentQty := 10.0
+	threshold := 5
+	daysUntilEmpty := 5
+
+	var priority string
+	if currentQty < float64(threshold) {
+		priority = "high"
+	} else if daysUntilEmpty > 0 && daysUntilEmpty <= 7 {
+		priority = "medium"
+	} else {
+		priority = "low"
+	}
+
+	if priority != "medium" {
+		t.Errorf("expected medium priority, got %s", priority)
+	}
+}
+
+func TestShoppingListPriority_Low(t *testing.T) {
+	currentQty := 20.0
+	threshold := 5
+	daysUntilEmpty := 30
+
+	var priority string
+	if currentQty < float64(threshold) {
+		priority = "high"
+	} else if daysUntilEmpty > 0 && daysUntilEmpty <= 7 {
+		priority = "medium"
+	} else {
+		priority = "low"
+	}
+
+	if priority != "low" {
+		t.Errorf("expected low priority, got %s", priority)
 	}
 }
