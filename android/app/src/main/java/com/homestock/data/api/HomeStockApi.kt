@@ -97,4 +97,20 @@ interface HomeStockApi {
     // Product knowledge base lookup
     @GET("products/lookup")
     suspend fun lookupProduct(@Query("barcode") barcode: String): Response<ProductLookupResult>
+
+    // Health check
+    @GET("health")
+    suspend fun healthCheck(): Response<HealthInfo>
 }
+
+data class HealthInfo(
+    val ts: String?,
+    val status: String?,
+    val db_ok: Boolean?,
+    val response_time_ms: Long?,
+    val version: String?,
+    val uptime: String?,
+    val go_version: String?,
+    val goroutines: Int?,
+    val mem_alloc_mb: Long?
+)

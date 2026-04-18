@@ -116,4 +116,11 @@
     <string name="inventory_low_stock">低库存</string>
     <string name="inventory_low_stock_count">有 %1$d 个商品库存不足</string>
     <string name="refresh">刷新</string>
+    <!-- Update -->
+    <string name="settings_check_update">检查更新</string>
+    <string name="settings_checking">检查中...</string>
+    <string name="update_available">发现新版本</string>
+    <string name="update_message">最新版本: %1$s，当前版本: %2$s</string>
+    <string name="update_download">下载更新</string>
+    <string name="update_later">稍后</string>
 </resources>

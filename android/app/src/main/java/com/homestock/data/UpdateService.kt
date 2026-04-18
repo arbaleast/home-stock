@@ -97,7 +97,7 @@ class UpdateService @Inject constructor(
                 val healthInfo = response.body()
                 if (healthInfo != null) {
                     val currentVersion = versionChecker.getAppVersion()
-                    val serverVersion = healthInfo.version
+                    val serverVersion = healthInfo.version ?: return@withContext UpdateCheckResult.Error("No version in response")
                     val hasUpdate = isNewerVersion(serverVersion, currentVersion)
                     val info = UpdateInfo(
                         hasUpdate = hasUpdate,
