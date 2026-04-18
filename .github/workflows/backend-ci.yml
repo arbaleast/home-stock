@@ -3,8 +3,17 @@ name: Backend CI
 on:
   push:
     branches: [master]
+    paths:
+      - 'backend/**'
+      - '.github/workflows/backend-ci.yml'
   pull_request:
     branches: [master]
+    paths:
+      - 'backend/**'
+      - '.github/workflows/backend-ci.yml'
+  schedule:
+    # Weekly every Sunday at 03:00 UTC
+    - cron: '0 3 * * 0'
 
 jobs:
   test:
@@ -54,3 +63,103 @@ jobs:
             echo "$fmt_output"
             exit 1
           fi
+
+  benchmark:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.21'
+
+      - name: Cache Go modules
+        uses: actions/cache@v4
+        with:
+          path: ~/go/pkg/mod
+          key: ${{ runner.os }}-go-${{ hashFiles('**/go.sum') }}
+          restore-keys: |
+            ${{ runner.os }}-go-
+
+      - name: Download dependencies
+        run: cd backend && go mod download
+
+      - name: Run benchmarks
+        id: bench
+        run: |
+          cd backend
+          # Run benchmarks and capture output (-count=3 for stable median)
+          OUTPUT=$(go test -run=^$ -bench=. -benchmem -count=3 ./internal/service/ 2>&1)
+          echo "$OUTPUT"
+          # Parse and save results to JSON
+          echo "$OUTPUT" | python3 scripts/bench.py parse --output benchmark_results.json
+          echo "bench_file=benchmark_results.json" >> $GITHUB_OUTPUT
+
+      - name: Download previous benchmark results
+        id: download
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # Download latest benchmark artifact from the last successful workflow run
+          # using GitHub API to find the latest artifact named benchmark-results
+          ARTIFACT_ID=$(gh api \
+            -H "Accept: application/vnd.github+json" \
+            /repos/${{ github.repository }}/actions/artifacts \
+            --jq '.artifacts[] | select(.name == "benchmark-results" and .expired == false) | .id' \
+            --paginate \
+            | head -1)
+
+          if [ -n "$ARTIFACT_ID" ]; then
+            echo "Downloading previous artifact: $ARTIFACT_ID"
+            gh api \
+              -H "Accept: application/vnd.github+json" \
+              "/repos/${{ github.repository }}/actions/artifacts/$ARTIFACT_ID/zip" \
+              --binary \
+              -o previous_bench.zip
+            unzip -o previous_bench.zip -d previous_bench
+            if [ -f "previous_bench/benchmark_results.json" ]; then
+              cp previous_bench/benchmark_results.json backend/benchmark_previous.json
+              echo "has_previous=true" >> $GITHUB_OUTPUT
+            else
+              echo "has_previous=false" >> $GITHUB_OUTPUT
+            fi
+          else
+            echo "has_previous=false" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Compare benchmarks
+        id: compare
+        if: steps.download.outputs.has_previous == 'true'
+        run: |
+          python3 backend/scripts/bench.py compare \
+            --current backend/benchmark_results.json \
+            --previous backend/benchmark_previous.json \
+            --threshold 0.20 \
+            --output benchmark_comparison.json
+          echo "regression=$?" >> $GITHUB_OUTPUT
+
+      - name: No previous data
+        if: steps.download.outputs.has_previous == 'false'
+        run: |
+          echo "No previous benchmark results found. This is the first run."
+          echo "regression=0" >> $GITHUB_OUTPUT
+
+      - name: Alert on regression
+        if: steps.compare.outputs.regression == '1'
+        run: |
+          echo "::error::Performance regression detected in benchmark results!"
+          echo "Check the benchmark comparison report above for details."
+          exit 1
+
+      - name: Upload benchmark results
+        uses: actions/upload-artifact@v4
+        with:
+          name: benchmark-results
+          path: |
+            backend/benchmark_results.json
+            backend/benchmark_comparison.json
+          retention-days: 90
+          overwrite: true
