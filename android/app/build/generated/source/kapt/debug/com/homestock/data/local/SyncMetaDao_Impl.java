@@ -14,7 +14,6 @@ import androidx.room.util.DBUtil;
 import androidx.sqlite.db.SupportSQLiteStatement;
 import java.lang.Class;
 import java.lang.Exception;
-import java.lang.Long;
 import java.lang.Object;
 import java.lang.Override;
 import java.lang.String;
@@ -41,7 +40,7 @@ public final class SyncMetaDao_Impl implements SyncMetaDao {
       @Override
       @NonNull
       protected String createQuery() {
-        return "INSERT OR REPLACE INTO `sync_meta` (`key`,`lastSyncAt`,`syncCursor`,`conflictMode`) VALUES (?,?,?,?)";
+        return "INSERT OR REPLACE INTO `sync_meta` (`key`,`lastSyncAt`) VALUES (?,?)";
       }
 
       @Override
@@ -56,12 +55,6 @@ public final class SyncMetaDao_Impl implements SyncMetaDao {
           statement.bindNull(2);
         } else {
           statement.bindString(2, entity.getLastSyncAt());
-        }
-        statement.bindLong(3, entity.getSyncCursor());
-        if (entity.getConflictMode() == null) {
-          statement.bindNull(4);
-        } else {
-          statement.bindString(4, entity.getConflictMode());
         }
       }
     };
@@ -135,8 +128,6 @@ public final class SyncMetaDao_Impl implements SyncMetaDao {
         try {
           final int _cursorIndexOfKey = CursorUtil.getColumnIndexOrThrow(_cursor, "key");
           final int _cursorIndexOfLastSyncAt = CursorUtil.getColumnIndexOrThrow(_cursor, "lastSyncAt");
-          final int _cursorIndexOfSyncCursor = CursorUtil.getColumnIndexOrThrow(_cursor, "syncCursor");
-          final int _cursorIndexOfConflictMode = CursorUtil.getColumnIndexOrThrow(_cursor, "conflictMode");
           final SyncMetaEntity _result;
           if (_cursor.moveToFirst()) {
             final String _tmpKey;
@@ -151,87 +142,7 @@ public final class SyncMetaDao_Impl implements SyncMetaDao {
             } else {
               _tmpLastSyncAt = _cursor.getString(_cursorIndexOfLastSyncAt);
             }
-            final long _tmpSyncCursor;
-            _tmpSyncCursor = _cursor.getLong(_cursorIndexOfSyncCursor);
-            final String _tmpConflictMode;
-            if (_cursor.isNull(_cursorIndexOfConflictMode)) {
-              _tmpConflictMode = null;
-            } else {
-              _tmpConflictMode = _cursor.getString(_cursorIndexOfConflictMode);
-            }
-            _result = new SyncMetaEntity(_tmpKey,_tmpLastSyncAt,_tmpSyncCursor,_tmpConflictMode);
-          } else {
-            _result = null;
-          }
-          return _result;
-        } finally {
-          _cursor.close();
-          _statement.release();
-        }
-      }
-    }, $completion);
-  }
-
-  @Override
-  public Object getSyncCursor(final String key, final Continuation<? super Long> $completion) {
-    final String _sql = "SELECT syncCursor FROM sync_meta WHERE `key` = ?";
-    final RoomSQLiteQuery _statement = RoomSQLiteQuery.acquire(_sql, 1);
-    int _argIndex = 1;
-    if (key == null) {
-      _statement.bindNull(_argIndex);
-    } else {
-      _statement.bindString(_argIndex, key);
-    }
-    final CancellationSignal _cancellationSignal = DBUtil.createCancellationSignal();
-    return CoroutinesRoom.execute(__db, false, _cancellationSignal, new Callable<Long>() {
-      @Override
-      @Nullable
-      public Long call() throws Exception {
-        final Cursor _cursor = DBUtil.query(__db, _statement, false, null);
-        try {
-          final Long _result;
-          if (_cursor.moveToFirst()) {
-            if (_cursor.isNull(0)) {
-              _result = null;
-            } else {
-              _result = _cursor.getLong(0);
-            }
-          } else {
-            _result = null;
-          }
-          return _result;
-        } finally {
-          _cursor.close();
-          _statement.release();
-        }
-      }
-    }, $completion);
-  }
-
-  @Override
-  public Object getConflictMode(final String key, final Continuation<? super String> $completion) {
-    final String _sql = "SELECT conflictMode FROM sync_meta WHERE `key` = ?";
-    final RoomSQLiteQuery _statement = RoomSQLiteQuery.acquire(_sql, 1);
-    int _argIndex = 1;
-    if (key == null) {
-      _statement.bindNull(_argIndex);
-    } else {
-      _statement.bindString(_argIndex, key);
-    }
-    final CancellationSignal _cancellationSignal = DBUtil.createCancellationSignal();
-    return CoroutinesRoom.execute(__db, false, _cancellationSignal, new Callable<String>() {
-      @Override
-      @Nullable
-      public String call() throws Exception {
-        final Cursor _cursor = DBUtil.query(__db, _statement, false, null);
-        try {
-          final String _result;
-          if (_cursor.moveToFirst()) {
-            if (_cursor.isNull(0)) {
-              _result = null;
-            } else {
-              _result = _cursor.getString(0);
-            }
+            _result = new SyncMetaEntity(_tmpKey,_tmpLastSyncAt);
           } else {
             _result = null;
           }

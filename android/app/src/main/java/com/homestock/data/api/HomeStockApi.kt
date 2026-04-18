@@ -1,6 +1,5 @@
 package com.homestock.data.api
 
-import com.homestock.data.model.HealthInfo
 import com.homestock.data.model.*
 import retrofit2.Response
 import retrofit2.http.*
@@ -55,15 +54,6 @@ interface HomeStockApi {
     @POST("inventory/consume")
     suspend fun consumeInventory(@Body req: ConsumeRequest): Response<OkResponse>
 
-    // Delta sync: fetch only records modified since `since` (unix ms)
-    // Returns server_time as new cursor + any conflicts detected server-side
-    @GET("sync/delta")
-    suspend fun deltaSync(@Query("since") since: Long): Response<DeltaSyncResponse>
-
-    // Resolve a manual conflict
-    @POST("sync/conflicts/resolve")
-    suspend fun resolveConflict(@Body req: ConflictResolveRequest): Response<OkResponse>
-
     // Forecast
     @GET("forecast")
     suspend fun getForecast(@Query("days") days: Int = 30): Response<ForecastResponse>
@@ -104,15 +94,7 @@ interface HomeStockApi {
     @GET("shopping-list")
     suspend fun getShoppingList(@Query("days") days: Int = 30): Response<ShoppingListResponse>
 
-    // Barcode external lookup (queries 91shops + Open Food Facts when local DB has no match)
-    @GET("barcode/lookup")
-    suspend fun lookupBarcode(@Query("barcode") barcode: String): Response<ProductLookupResult>
-
     // Product knowledge base lookup
     @GET("products/lookup")
     suspend fun lookupProduct(@Query("barcode") barcode: String): Response<ProductLookupResult>
-
-    // Health check (returns server version for update detection)
-    @GET("health")
-    suspend fun healthCheck(): Response<HealthInfo>
 }

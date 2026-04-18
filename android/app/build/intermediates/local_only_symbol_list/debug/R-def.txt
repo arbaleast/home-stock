@@ -85,9 +85,6 @@ string nav_scan
 string nav_settings
 string nav_shopping_list
 string nav_stats
-string notification_consumption_summary
-string notification_consumption_title_critical
-string notification_consumption_title_warning
 string refresh
 string result_import
 string result_skip
@@ -105,8 +102,6 @@ string screen_shopping_list
 string screen_stats
 string settings_batch_import
 string settings_batch_import_desc
-string settings_check_update
-string settings_checking
 string settings_language
 string settings_server_url
 string settings_shopping_list
@@ -125,10 +120,6 @@ string stats_category
 string stats_consumed
 string stats_monthly
 string stats_top
-string update_available
-string update_download
-string update_later
-string update_message
 string view
 style Theme.HomeStock
 xml stock_widget_info

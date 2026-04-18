@@ -16,8 +16,6 @@ import androidx.lifecycle.ViewModel;
 import androidx.work.ListenableWorker;
 import androidx.work.WorkerParameters;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
-import com.homestock.data.UpdateService;
-import com.homestock.data.VersionChecker;
 import com.homestock.data.api.HomeStockApi;
 import com.homestock.data.local.AppDatabase;
 import com.homestock.data.repository.HomeStockRepository;
@@ -493,7 +491,6 @@ public final class DaggerHomeStockApp_HiltComponents_SingletonC {
     private MainActivity injectMainActivity2(MainActivity instance) {
       MainActivity_MembersInjector.injectSettingsRepository(instance, singletonCImpl.settingsRepositoryProvider.get());
       MainActivity_MembersInjector.injectHomeStockRepository(instance, singletonCImpl.provideRepositoryProvider.get());
-      MainActivity_MembersInjector.injectUpdateService(instance, singletonCImpl.updateServiceProvider.get());
       return instance;
     }
   }
@@ -609,7 +606,7 @@ public final class DaggerHomeStockApp_HiltComponents_SingletonC {
           return (T) new ScanViewModel(singletonCImpl.provideRepositoryProvider.get());
 
           case 8: // com.homestock.ui.screens.settings.SettingsViewModel 
-          return (T) new SettingsViewModel(singletonCImpl.settingsRepositoryProvider.get(), singletonCImpl.updateServiceProvider.get());
+          return (T) new SettingsViewModel(singletonCImpl.settingsRepositoryProvider.get());
 
           case 9: // com.homestock.ui.screens.shopping.ShoppingListViewModel 
           return (T) new ShoppingListViewModel(singletonCImpl.provideRepositoryProvider.get());
@@ -719,10 +716,6 @@ public final class DaggerHomeStockApp_HiltComponents_SingletonC {
 
     private Provider<HomeStockRepository> provideRepositoryProvider;
 
-    private Provider<VersionChecker> versionCheckerProvider;
-
-    private Provider<UpdateService> updateServiceProvider;
-
     private SingletonCImpl(ApplicationContextModule applicationContextModuleParam) {
       this.applicationContextModule = applicationContextModuleParam;
       initialize(applicationContextModuleParam);
@@ -751,8 +744,6 @@ public final class DaggerHomeStockApp_HiltComponents_SingletonC {
       this.settingsRepositoryProvider = DoubleCheck.provider(new SwitchingProvider<SettingsRepository>(singletonCImpl, 8));
       this.provideSyncManagerProvider = DoubleCheck.provider(new SwitchingProvider<SyncManager>(singletonCImpl, 10));
       this.provideRepositoryProvider = DoubleCheck.provider(new SwitchingProvider<HomeStockRepository>(singletonCImpl, 9));
-      this.versionCheckerProvider = DoubleCheck.provider(new SwitchingProvider<VersionChecker>(singletonCImpl, 12));
-      this.updateServiceProvider = DoubleCheck.provider(new SwitchingProvider<UpdateService>(singletonCImpl, 11));
     }
 
     @Override
@@ -843,12 +834,6 @@ public final class DaggerHomeStockApp_HiltComponents_SingletonC {
 
           case 10: // com.homestock.data.sync.SyncManager 
           return (T) DatabaseModule_ProvideSyncManagerFactory.provideSyncManager(ApplicationContextModule_ProvideContextFactory.provideContext(singletonCImpl.applicationContextModule), singletonCImpl.provideHomeStockApiProvider.get(), singletonCImpl.provideDatabaseProvider.get(), singletonCImpl.provideWidgetUpdaterProvider.get());
-
-          case 11: // com.homestock.data.UpdateService 
-          return (T) new UpdateService(singletonCImpl.versionCheckerProvider.get(), singletonCImpl.provideHomeStockApiProvider.get());
-
-          case 12: // com.homestock.data.VersionChecker 
-          return (T) new VersionChecker(ApplicationContextModule_ProvideContextFactory.provideContext(singletonCImpl.applicationContextModule));
 
           default: throw new AssertionError(id);
         }

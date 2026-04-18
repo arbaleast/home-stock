@@ -1,6 +1,5 @@
 package com.homestock.ui.screens.settings;
 
-import com.homestock.data.UpdateService;
 import com.homestock.data.repository.SettingsRepository;
 import dagger.internal.DaggerGenerated;
 import dagger.internal.Factory;
@@ -25,27 +24,21 @@ import javax.inject.Provider;
 public final class SettingsViewModel_Factory implements Factory<SettingsViewModel> {
   private final Provider<SettingsRepository> settingsRepositoryProvider;
 
-  private final Provider<UpdateService> updateServiceProvider;
-
-  public SettingsViewModel_Factory(Provider<SettingsRepository> settingsRepositoryProvider,
-      Provider<UpdateService> updateServiceProvider) {
+  public SettingsViewModel_Factory(Provider<SettingsRepository> settingsRepositoryProvider) {
     this.settingsRepositoryProvider = settingsRepositoryProvider;
-    this.updateServiceProvider = updateServiceProvider;
   }
 
   @Override
   public SettingsViewModel get() {
-    return newInstance(settingsRepositoryProvider.get(), updateServiceProvider.get());
+    return newInstance(settingsRepositoryProvider.get());
   }
 
   public static SettingsViewModel_Factory create(
-      Provider<SettingsRepository> settingsRepositoryProvider,
-      Provider<UpdateService> updateServiceProvider) {
-    return new SettingsViewModel_Factory(settingsRepositoryProvider, updateServiceProvider);
+      Provider<SettingsRepository> settingsRepositoryProvider) {
+    return new SettingsViewModel_Factory(settingsRepositoryProvider);
   }
 
-  public static SettingsViewModel newInstance(SettingsRepository settingsRepository,
-      UpdateService updateService) {
-    return new SettingsViewModel(settingsRepository, updateService);
+  public static SettingsViewModel newInstance(SettingsRepository settingsRepository) {
+    return new SettingsViewModel(settingsRepository);
   }
 }

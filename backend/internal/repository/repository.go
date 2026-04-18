@@ -44,13 +44,12 @@ func (r *Repository) GetCategories() ([]model.Category, error) {
 }
 
 func (r *Repository) CreateCategory(name string) (*model.Category, error) {
-	now := time.Now()
-	res, err := r.db.Exec("INSERT INTO categories (name, created_at, version) VALUES (?, ?, ?)", name, now, now.UnixMilli())
+	res, err := r.db.Exec("INSERT INTO categories (name, created_at) VALUES (?, ?)", name, time.Now())
 	if err != nil {
 		return nil, err
 	}
 	id, _ := res.LastInsertId()
-	return &model.Category{ID: id, Name: name, CreatedAt: now, Version: now.UnixMilli()}, nil
+	return &model.Category{ID: id, Name: name, CreatedAt: time.Now()}, nil
 }
 
 func (r *Repository) DeleteCategory(id int64) error {
@@ -59,7 +58,7 @@ func (r *Repository) DeleteCategory(id int64) error {
 }
 
 func (r *Repository) UpdateCategory(id int64, name string) (*model.Category, error) {
-	_, err := r.db.Exec("UPDATE categories SET name = ?, version = ? WHERE id = ?", name, time.Now().UnixMilli(), id)
+	_, err := r.db.Exec("UPDATE categories SET name = ? WHERE id = ?", name, id)
 	if err != nil {
 		return nil, err
 	}
@@ -140,15 +139,15 @@ func (r *Repository) CreateItem(req model.CreateItemRequest) (*model.Item, error
 	defer tx.Rollback()
 
 	res, err := tx.Exec(
-		"INSERT INTO items (barcode, name, brand, category_id, unit, threshold, expiry_days, created_at, updated_at, version) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
-		req.Barcode, req.Name, req.Brand, req.CategoryID, req.Unit, req.Threshold, req.ExpiryDays, now, now, now.UnixMilli(),
+		"INSERT INTO items (barcode, name, brand, category_id, unit, threshold, expiry_days, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+		req.Barcode, req.Name, req.Brand, req.CategoryID, req.Unit, req.Threshold, req.ExpiryDays, now, now,
 	)
 	if err != nil {
 		return nil, err
 	}
 	id, _ := res.LastInsertId()
-	// Also create inventory record with 0 quantity and version
-	_, err = tx.Exec("INSERT INTO inventory (item_id, quantity, updated_at, version) VALUES (?, 0, ?, ?)", id, now, now.UnixMilli())
+	// Also create inventory record with 0 quantity
+	_, err = tx.Exec("INSERT INTO inventory (item_id, quantity, updated_at) VALUES (?, 0, ?)", id, now)
 	if err != nil {
 		return nil, err
 	}
@@ -186,8 +185,8 @@ func (r *Repository) UpdateItem(id int64, req model.UpdateItemRequest) error {
 		req.ExpiryDays = item.ExpiryDays
 	}
 	_, err = r.db.Exec(
-		"UPDATE items SET name=?, brand=?, category_id=?, unit=?, threshold=?, expiry_days=?, updated_at=?, version=? WHERE id=?",
-		req.Name, req.Brand, req.CategoryID, req.Unit, req.Threshold, req.ExpiryDays, time.Now(), time.Now().UnixMilli(), id,
+		"UPDATE items SET name=?, brand=?, category_id=?, unit=?, threshold=?, expiry_days=?, updated_at=? WHERE id=?",
+		req.Name, req.Brand, req.CategoryID, req.Unit, req.Threshold, req.ExpiryDays, time.Now(), id,
 	)
 	return err
 }
@@ -222,8 +221,8 @@ func (r *Repository) GetInventoryByItemID(itemID int64) (float64, error) {
 
 func (r *Repository) SetInventoryQuantity(itemID int64, qty float64) error {
 	_, err := r.db.Exec(
-		"UPDATE inventory SET quantity = ?, updated_at = ?, version = ? WHERE item_id = ?",
-		qty, time.Now(), time.Now().UnixMilli(), itemID,
+		"UPDATE inventory SET quantity = ?, updated_at = ? WHERE item_id = ?",
+		qty, time.Now(), itemID,
 	)
 	return err
 }
@@ -466,8 +465,8 @@ func (r *Repository) ConsumeInventoryTx(itemID int64, consumeQty float64, record
 		remaining -= deduct
 	}
 
-	// Update inventory with version bump
-	if _, err := tx.Exec("UPDATE inventory SET quantity = MAX(0, quantity - ?), updated_at = ?, version = ? WHERE item_id = ?", consumeQty, time.Now(), time.Now().UnixMilli(), itemID); err != nil {
+	// Update inventory
+	if _, err := tx.Exec("UPDATE inventory SET quantity = MAX(0, quantity - ?), updated_at = ? WHERE item_id = ?", consumeQty, time.Now(), itemID); err != nil {
 		return err
 	}
 
@@ -736,155 +735,4 @@ type ItemForShoppingList struct {
 	Threshold       int
 	CurrentQty      float64
 	AvgDailyConsume float64
-}
-
-// --- Delta sync: returns records modified since `since` unix-ms ---
-
-func (r *Repository) DeltaSync(since int64) (*model.DeltaSyncResponse, error) {
-	now := time.Now().UnixMilli()
-
-	// Categories modified since `since`
-	catRows, err := r.db.Query("SELECT id, name, created_at, version FROM categories WHERE version > ?", since)
-	if err != nil {
-		return nil, err
-	}
-	defer catRows.Close()
-	var categories []model.CategoryDelta
-	for catRows.Next() {
-		var c model.CategoryDelta
-		var createdAt time.Time
-		if err := catRows.Scan(&c.ID, &c.Name, &createdAt, &c.Version); err != nil {
-			return nil, err
-		}
-		c.CreatedAt = createdAt.Format("2006-01-02T15:04:05Z")
-		categories = append(categories, c)
-	}
-
-	// Items modified since `since`
-	itemRows, err := r.db.Query("SELECT id, barcode, name, brand, category_id, unit, threshold, expiry_days, created_at, updated_at, version FROM items WHERE version > ?", since)
-	if err != nil {
-		return nil, err
-	}
-	defer itemRows.Close()
-	var items []model.ItemDelta
-	for itemRows.Next() {
-		var i model.ItemDelta
-		var brand sql.NullString
-		var createdAt, updatedAt time.Time
-		if err := itemRows.Scan(&i.ID, &i.Barcode, &i.Name, &brand, &i.CategoryID, &i.Unit, &i.Threshold, &i.ExpiryDays, &createdAt, &updatedAt, &i.Version); err != nil {
-			return nil, err
-		}
-		i.Brand = brand.String
-		i.CreatedAt = createdAt.Format("2006-01-02T15:04:05Z")
-		i.UpdatedAt = updatedAt.Format("2006-01-02T15:04:05Z")
-		items = append(items, i)
-	}
-
-	// Inventory modified since `since`
-	invRows, err := r.db.Query("SELECT id, item_id, quantity, updated_at, version FROM inventory WHERE version > ?", since)
-	if err != nil {
-		return nil, err
-	}
-	defer invRows.Close()
-	var inventory []model.InventoryDelta
-	for invRows.Next() {
-		var inv model.InventoryDelta
-		var updatedAt time.Time
-		if err := invRows.Scan(&inv.ID, &inv.ItemID, &inv.Quantity, &updatedAt, &inv.Version); err != nil {
-			return nil, err
-		}
-		inv.UpdatedAt = updatedAt.Format("2006-01-02T15:04:05Z")
-		inventory = append(inventory, inv)
-	}
-
-	if categories == nil {
-		categories = []model.CategoryDelta{}
-	}
-	if items == nil {
-		items = []model.ItemDelta{}
-	}
-	if inventory == nil {
-		inventory = []model.InventoryDelta{}
-	}
-
-	return &model.DeltaSyncResponse{
-		ServerTime: now,
-		Categories: categories,
-		Items:      items,
-		Inventory:  inventory,
-	}, nil
-}
-
-func (r *Repository) GetItemVersion(itemID int64) (int64, error) {
-	var version int64
-	err := r.db.QueryRow("SELECT COALESCE(version, 0) FROM items WHERE id = ?", itemID).Scan(&version)
-	return version, err
-}
-
-func (r *Repository) GetInventoryVersion(itemID int64) (int64, error) {
-	var version int64
-	err := r.db.QueryRow("SELECT COALESCE(version, 0) FROM inventory WHERE item_id = ?", itemID).Scan(&version)
-	return version, err
-}
-
-func (r *Repository) SetItemVersion(itemID int64, version int64) error {
-	_, err := r.db.Exec("UPDATE items SET version = ? WHERE id = ?", version, itemID)
-	return err
-}
-
-func (r *Repository) SetInventoryVersion(itemID int64, version int64) error {
-	_, err := r.db.Exec("UPDATE inventory SET version = ? WHERE item_id = ?", version, itemID)
-	return err
-}
-
-func (r *Repository) ResolveConflict(req model.ConflictResolveRequest) error {
-	switch req.EntityType {
-	case "item":
-		return nil
-	case "inventory":
-		return nil
-	default:
-		return nil
-	}
-}
-
-func (r *Repository) CreateUser(username, passwordHash string) (*model.User, error) {
-	now := time.Now()
-	res, err := r.db.Exec(
-		"INSERT INTO users (username, password, created_at) VALUES (?, ?, ?)",
-		username, passwordHash, now,
-	)
-	if err != nil {
-		return nil, err
-	}
-	id, _ := res.LastInsertId()
-	return &model.User{ID: id, Username: username, CreatedAt: now}, nil
-}
-
-func (r *Repository) GetUserByUsername(username string) (*model.User, error) {
-	var u model.User
-	var createdAt time.Time
-	err := r.db.QueryRow(
-		"SELECT id, username, password, created_at FROM users WHERE username = ?",
-		username,
-	).Scan(&u.ID, &u.Username, &u.Password, &createdAt)
-	if err != nil {
-		return nil, err
-	}
-	u.CreatedAt = createdAt
-	return &u, nil
-}
-
-func (r *Repository) GetUserByID(id int64) (*model.User, error) {
-	var u model.User
-	var createdAt time.Time
-	err := r.db.QueryRow(
-		"SELECT id, username, created_at FROM users WHERE id = ?",
-		id,
-	).Scan(&u.ID, &u.Username, &createdAt)
-	if err != nil {
-		return nil, err
-	}
-	u.CreatedAt = createdAt
-	return &u, nil
 }

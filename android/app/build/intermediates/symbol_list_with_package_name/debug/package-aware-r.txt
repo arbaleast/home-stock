@@ -3996,9 +3996,6 @@ string nav_shopping_list
 string nav_stats
 string navigation_menu
 string not_selected
-string notification_consumption_summary
-string notification_consumption_title_critical
-string notification_consumption_title_warning
 string off
 string on
 string password_toggle_content_description
@@ -4031,8 +4028,6 @@ string searchview_navigation_content_description
 string selected
 string settings_batch_import
 string settings_batch_import_desc
-string settings_check_update
-string settings_checking
 string settings_language
 string settings_server_url
 string settings_shopping_list
@@ -4073,10 +4068,6 @@ string time_picker_period_toggle_description
 string time_picker_pm
 string tooltip_long_press_label
 string tooltip_pane_description
-string update_available
-string update_download
-string update_later
-string update_message
 string view
 style AlertDialog_AppCompat
 style AlertDialog_AppCompat_Light

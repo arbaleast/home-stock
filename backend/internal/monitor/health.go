@@ -25,7 +25,6 @@ const LogPath = "/tmp/homestock-health.log"
 const Version = "1.0.0"
 
 var startTime = time.Now()
-var stopCh chan struct{}
 
 func Check(db *sql.DB) *HealthStatus {
 	checkStart := time.Now()
@@ -70,24 +69,14 @@ func LogCheck(db *sql.DB) {
 
 // StartPeriodic starts a goroutine that logs health every interval
 func StartPeriodic(db *sql.DB, interval time.Duration) {
-	stopCh = make(chan struct{})
 	go func() {
 		ticker := time.NewTicker(interval)
 		defer ticker.Stop()
+		// Run immediately
 		LogCheck(db)
 		for {
-			select {
-			case <-stopCh:
-				return
-			case <-ticker.C:
-				LogCheck(db)
-			}
+			<-ticker.C
+			LogCheck(db)
 		}
 	}()
-}
-
-func Stop() {
-	if stopCh != nil {
-		close(stopCh)
-	}
 }
