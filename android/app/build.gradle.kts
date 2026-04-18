@@ -95,11 +95,7 @@ dependencies {
     implementation("com.google.mlkit:barcode-scanning:17.2.0")
 
     // ML Kit Image Labeling (for non-barcode item identification)
-    // Using TensorFlow Lite with ImageNet MobileNet model instead of ML Kit
-    // to avoid ML Kit vision-common version conflicts
-    // implementation("org.tensorflow:tensorflow-lite:2.14.0")
-    // implementation("org.tensorflow:tensorflow-lite-support:0.4.4")
-    // implementation("org.tensorflow:tensorflow-lite-metadata:0.4.4")
+    implementation("com.google.mlkit:image-labeling:17.0.8")
 
     // ML Kit Text Recognition (OCR for Chinese)
     implementation("com.google.mlkit:text-recognition:16.0.0")
