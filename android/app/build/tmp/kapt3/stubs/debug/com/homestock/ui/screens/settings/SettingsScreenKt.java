@@ -2,6 +2,8 @@ package com.homestock.ui.screens.settings;
 
 import androidx.appcompat.app.AppCompatDelegate;
 import androidx.core.os.LocaleListCompat;
+import android.content.Intent;
+import android.net.Uri;
 import androidx.compose.foundation.layout.*;
 import androidx.compose.material.icons.Icons;
 import androidx.compose.material3.*;
@@ -10,6 +12,8 @@ import androidx.compose.ui.Alignment;
 import androidx.compose.ui.Modifier;
 import com.homestock.R;
 import androidx.lifecycle.ViewModel;
+import com.homestock.data.UpdateCheckResult;
+import com.homestock.data.UpdateService;
 import com.homestock.data.repository.SettingsRepository;
 import dagger.hilt.android.lifecycle.HiltViewModel;
 import kotlinx.coroutines.flow.StateFlow;

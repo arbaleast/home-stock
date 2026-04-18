@@ -63,6 +63,9 @@
     <string name="nav_settings">Settings</string>
     <string name="nav_shopping_list">Shopping</string>
     <string name="nav_stats">Stats</string>
+    <string name="notification_consumption_summary">%1$d items need attention</string>
+    <string name="notification_consumption_title_critical">🔴 %1$d items running out!</string>
+    <string name="notification_consumption_title_warning">🟠 %1$d items low stock</string>
     <string name="refresh">Refresh</string>
     <string name="result_import">Import Result</string>
     <string name="result_skip">Skipped: %1$d</string>
@@ -80,6 +83,8 @@
     <string name="screen_stats">Stats Panel</string>
     <string name="settings_batch_import">Batch Import</string>
     <string name="settings_batch_import_desc">Batch add items</string>
+    <string name="settings_check_update">Check for Updates</string>
+    <string name="settings_checking">Checking...</string>
     <string name="settings_language">Language</string>
     <string name="settings_server_url">Server URL</string>
     <string name="settings_shopping_list">Shopping List</string>
@@ -98,5 +103,9 @@
     <string name="stats_consumed">Consumed</string>
     <string name="stats_monthly">Monthly</string>
     <string name="stats_top">Top Items</string>
+    <string name="update_available">Update Available</string>
+    <string name="update_download">Download</string>
+    <string name="update_later">Later</string>
+    <string name="update_message">Latest: %1$s\nCurrent: %2$s\n\nDownload now?</string>
     <string name="view">View</string>
 </resources>

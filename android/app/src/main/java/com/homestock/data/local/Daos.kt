@@ -28,6 +28,10 @@ interface CategoryDao {
 
     @Query("UPDATE categories SET name = :name WHERE id = :id")
     suspend fun updateName(id: Long, name: String)
+
+    // --- Sync support: version-based conflict detection ---
+    @Query("SELECT * FROM categories WHERE version > :cursor ORDER BY version ASC")
+    suspend fun getModifiedSince(cursor: Long): List<CategoryEntity>
 }
 
 @Dao
@@ -64,12 +68,18 @@ interface ItemDao {
 
     @Query("UPDATE items SET expiryDays = :expiryDays WHERE id = :itemId")
     suspend fun updateExpiryDays(itemId: Long, expiryDays: Int)
+
+    // --- Sync support: version-based conflict detection ---
+    // Returns items modified locally since a given cursor
+    @Query("SELECT * FROM items WHERE version > :cursor ORDER BY version ASC")
+    suspend fun getModifiedSince(cursor: Long): List<ItemEntity>
 }
 
 @Dao
 interface InventoryDao {
     @Query("SELECT i.*, COALESCE(inv.quantity, 0) as quantity, c.name as categoryName, " +
-            "CASE WHEN COALESCE(inv.quantity, 0) <= i.threshold THEN 1 ELSE 0 END as lowStock " +
+            "CASE WHEN COALESCE(inv.quantity, 0) <= i.threshold THEN 1 ELSE 0 END as lowStock, " +
+            "COALESCE(inv.version, 0) as inventoryVersion " +
             "FROM items i " +
             "LEFT JOIN inventory inv ON i.id = inv.itemId " +
             "LEFT JOIN categories c ON i.categoryId = c.id " +
@@ -77,7 +87,8 @@ interface InventoryDao {
     fun getAllWithInventory(): Flow<List<ItemWithInventoryEntity>>
 
     @Query("SELECT i.*, COALESCE(inv.quantity, 0) as quantity, c.name as categoryName, " +
-            "CASE WHEN COALESCE(inv.quantity, 0) <= i.threshold THEN 1 ELSE 0 END as lowStock " +
+            "CASE WHEN COALESCE(inv.quantity, 0) <= i.threshold THEN 1 ELSE 0 END as lowStock, " +
+            "COALESCE(inv.version, 0) as inventoryVersion " +
             "FROM items i " +
             "LEFT JOIN inventory inv ON i.id = inv.itemId " +
             "LEFT JOIN categories c ON i.categoryId = c.id " +
@@ -86,7 +97,8 @@ interface InventoryDao {
     fun getByCategory(categoryId: Long): Flow<List<ItemWithInventoryEntity>>
 
     @Query("SELECT i.*, COALESCE(inv.quantity, 0) as quantity, c.name as categoryName, " +
-            "CASE WHEN COALESCE(inv.quantity, 0) <= i.threshold THEN 1 ELSE 0 END as lowStock " +
+            "CASE WHEN COALESCE(inv.quantity, 0) <= i.threshold THEN 1 ELSE 0 END as lowStock, " +
+            "COALESCE(inv.version, 0) as inventoryVersion " +
             "FROM items i " +
             "LEFT JOIN inventory inv ON i.id = inv.itemId " +
             "LEFT JOIN categories c ON i.categoryId = c.id " +
@@ -105,6 +117,15 @@ interface InventoryDao {
 
     @Query("DELETE FROM inventory")
     suspend fun deleteAll()
+
+    // --- Sync support: version-based conflict detection ---
+    // Returns items modified locally after the given server cursor
+    @Query("SELECT * FROM inventory WHERE itemId = :itemId AND version > :sinceVersion LIMIT 1")
+    suspend fun getByItemIdSince(itemId: Long, sinceVersion: Long): InventoryEntity?
+
+    // Returns all locally-modified records since cursor (for push delta)
+    @Query("SELECT * FROM inventory WHERE version > :cursor ORDER BY version ASC")
+    suspend fun getModifiedSince(cursor: Long): List<InventoryEntity>
 }
 
 @Dao
@@ -132,6 +153,14 @@ interface ConsumptionRecordDao {
 
     @Query("DELETE FROM consumption_records")
     suspend fun deleteAll()
+
+    // --- Sync support: get pending records with version info ---
+    @Query("SELECT * FROM consumption_records WHERE pendingSync = 1 ORDER BY localVersion ASC")
+    suspend fun getPendingSyncOrdered(): List<ConsumptionRecordEntity>
+
+    // --- Sync support: mark synced and record server version ---
+    @Query("UPDATE consumption_records SET pendingSync = 0, serverVersion = :serverVersion WHERE id = :id")
+    suspend fun markSyncedWithVersion(id: Long, serverVersion: Long)
 }
 
 @Dao
@@ -144,4 +173,11 @@ interface SyncMetaDao {
 
     @Query("DELETE FROM sync_meta")
     suspend fun deleteAll()
+
+    // --- Sync support ---
+    @Query("SELECT syncCursor FROM sync_meta WHERE `key` = :key")
+    suspend fun getSyncCursor(key: String): Long?
+
+    @Query("SELECT conflictMode FROM sync_meta WHERE `key` = :key")
+    suspend fun getConflictMode(key: String): String?
 }

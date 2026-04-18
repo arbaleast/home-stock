@@ -1,38 +1,34 @@
 [
     {
-        "merged": "/home/al/.gradle/daemon/8.4/com.homestock.app-merged_res-83:/drawable_ic_launcher_foreground.xml.flat",
-        "source": "/home/al/.gradle/daemon/8.4/com.homestock.app-main-85:/drawable/ic_launcher_foreground.xml"
+        "merged": "com.homestock.app-merged_res-83:/drawable_ic_launcher_foreground.xml.flat",
+        "source": "com.homestock.app-main-85:/drawable/ic_launcher_foreground.xml"
     },
     {
-        "merged": "/home/al/.gradle/daemon/8.4/com.homestock.app-merged_res-83:/mipmap-anydpi-v26_ic_launcher.xml.flat",
-        "source": "/home/al/.gradle/daemon/8.4/com.homestock.app-main-85:/mipmap-anydpi-v26/ic_launcher.xml"
+        "merged": "com.homestock.app-merged_res-83:/drawable_ic_widget_background.xml.flat",
+        "source": "com.homestock.app-main-85:/drawable/ic_widget_background.xml"
     },
     {
-        "merged": "/home/al/.gradle/daemon/8.4/com.homestock.app-merged_res-83:/mipmap-anydpi-v26_ic_launcher_round.xml.flat",
-        "source": "/home/al/.gradle/daemon/8.4/com.homestock.app-main-85:/mipmap-anydpi-v26/ic_launcher_round.xml"
+        "merged": "com.homestock.app-merged_res-83:/mipmap-anydpi-v26_ic_launcher_round.xml.flat",
+        "source": "com.homestock.app-main-85:/mipmap-anydpi-v26/ic_launcher_round.xml"
     },
     {
-        "merged": "/home/al/.gradle/daemon/8.4/com.homestock.app-merged_res-83:/layout_widget_stock.xml.flat",
-        "source": "/home/al/.gradle/daemon/8.4/com.homestock.app-main-85:/layout/widget_stock.xml"
+        "merged": "com.homestock.app-merged_res-83:/xml_stock_widget_info.xml.flat",
+        "source": "com.homestock.app-main-85:/xml/stock_widget_info.xml"
     },
     {
         "merged": "com.homestock.app-merged_res-83:/layout_widget_stock.xml.flat",
         "source": "com.homestock.app-main-85:/layout/widget_stock.xml"
     },
     {
-        "merged": "/home/al/.gradle/daemon/8.4/com.homestock.app-merged_res-83:/drawable_ic_widget_background.xml.flat",
-        "source": "/home/al/.gradle/daemon/8.4/com.homestock.app-main-85:/drawable/ic_widget_background.xml"
+        "merged": "com.homestock.app-merged_res-83:/mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "com.homestock.app-main-85:/mipmap-anydpi-v26/ic_launcher.xml"
     },
     {
-        "merged": "/home/al/.gradle/daemon/8.4/com.homestock.app-merged_res-83:/drawable_ic_notification.xml.flat",
-        "source": "/home/al/.gradle/daemon/8.4/com.homestock.app-main-85:/drawable/ic_notification.xml"
+        "merged": "com.homestock.app-merged_res-83:/layout_widget_item.xml.flat",
+        "source": "com.homestock.app-main-85:/layout/widget_item.xml"
     },
     {
-        "merged": "/home/al/.gradle/daemon/8.4/com.homestock.app-merged_res-83:/layout_widget_item.xml.flat",
-        "source": "/home/al/.gradle/daemon/8.4/com.homestock.app-main-85:/layout/widget_item.xml"
-    },
-    {
-        "merged": "/home/al/.gradle/daemon/8.4/com.homestock.app-merged_res-83:/xml_stock_widget_info.xml.flat",
-        "source": "/home/al/.gradle/daemon/8.4/com.homestock.app-main-85:/xml/stock_widget_info.xml"
+        "merged": "com.homestock.app-merged_res-83:/drawable_ic_notification.xml.flat",
+        "source": "com.homestock.app-main-85:/drawable/ic_notification.xml"
     }
 ]

@@ -4,58 +4,7 @@
             "outputFile": "com.homestock.app-mergeDebugResources-81:/values-si/values-si.xml",
             "map": [
                 {
-                    "source": "/home/al/.gradle/caches/transforms-3/d6a300bf573f3a80b33c297ee2cbc691/transformed/jetified-play-services-basement-18.1.0/res/values-si/values.xml",
-                    "from": {
-                        "startLines": "4",
-                        "startColumns": "0",
-                        "startOffsets": "195",
-                        "endColumns": "134",
-                        "endOffsets": "329"
-                    },
-                    "to": {
-                        "startLines": "63",
-                        "startColumns": "4",
-                        "startOffsets": "6148",
-                        "endColumns": "138",
-                        "endOffsets": "6282"
-                    }
-                },
-                {
-                    "source": "/home/al/.gradle/caches/transforms-3/9aa40b39053669ba36f6f5717a3cd047/transformed/core-1.12.0/res/values-si/values-si.xml",
-                    "from": {
-                        "startLines": "2,3,4,5,6,7,8,9",
-                        "startColumns": "4,4,4,4,4,4,4,4",
-                        "startOffsets": "55,157,260,365,470,569,673,787",
-                        "endColumns": "101,102,104,104,98,103,113,100",
-                        "endOffsets": "152,255,360,465,564,668,782,883"
-                    },
-                    "to": {
-                        "startLines": "42,43,44,45,46,47,48,181",
-                        "startColumns": "4,4,4,4,4,4,4,4",
-                        "startOffsets": "3887,3989,4092,4197,4302,4401,4505,16897",
-                        "endColumns": "101,102,104,104,98,103,113,100",
-                        "endOffsets": "3984,4087,4192,4297,4396,4500,4614,16993"
-                    }
-                },
-                {
-                    "source": "/home/al/.gradle/caches/transforms-3/cb4a99a604b72f6d624bf993a18d61c8/transformed/jetified-ui-release/res/values-si/values-si.xml",
-                    "from": {
-                        "startLines": "2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18",
-                        "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",
-                        "startOffsets": "105,194,277,376,475,557,642,733,819,899,976,1051,1130,1212,1285,1366,1433",
-                        "endColumns": "88,82,98,98,81,84,90,85,79,76,74,78,81,72,80,66,117",
-                        "endOffsets": "189,272,371,470,552,637,728,814,894,971,1046,1125,1207,1280,1361,1428,1546"
-                    },
-                    "to": {
-                        "startLines": "52,53,104,105,107,112,113,170,171,172,173,175,176,179,183,184,185",
-                        "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",
-                        "startOffsets": "4919,5008,10800,10899,11070,11452,11537,16016,16102,16182,16259,16414,16493,16739,17088,17169,17236",
-                        "endColumns": "88,82,98,98,81,84,90,85,79,76,74,78,81,72,80,66,117",
-                        "endOffsets": "5003,5086,10894,10993,11147,11532,11623,16097,16177,16254,16329,16488,16570,16807,17164,17231,17349"
-                    }
-                },
-                {
-                    "source": "/home/al/.gradle/caches/transforms-3/44bd948606bc4784244bf1a4ea416bc8/transformed/jetified-material3-1.1.2/res/values-si/values-si.xml",
+                    "source": "/home/al/.gradle/caches/transforms-3/2b1d32ef57c1544338158658c2fdd567/transformed/jetified-material3-1.1.2/res/values-si/values-si.xml",
                     "from": {
                         "startLines": "2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56",
                         "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",
@@ -72,7 +21,24 @@
                     }
                 },
                 {
-                    "source": "/home/al/.gradle/caches/transforms-3/848c85ada24aa5fe81630f07a0a3ec5f/transformed/appcompat-1.6.1/res/values-si/values-si.xml",
+                    "source": "/home/al/.gradle/caches/transforms-3/6221a6307c0917dab456da3a4d07f4bf/transformed/jetified-play-services-basement-18.1.0/res/values-si/values.xml",
+                    "from": {
+                        "startLines": "4",
+                        "startColumns": "0",
+                        "startOffsets": "195",
+                        "endColumns": "134",
+                        "endOffsets": "329"
+                    },
+                    "to": {
+                        "startLines": "63",
+                        "startColumns": "4",
+                        "startOffsets": "6148",
+                        "endColumns": "138",
+                        "endOffsets": "6282"
+                    }
+                },
+                {
+                    "source": "/home/al/.gradle/caches/transforms-3/78f960e99d3281663e860d781c9e97ce/transformed/appcompat-1.6.1/res/values-si/values-si.xml",
                     "from": {
                         "startLines": "2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29",
                         "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",
@@ -89,7 +55,7 @@
                     }
                 },
                 {
-                    "source": "/home/al/.gradle/caches/transforms-3/de341c0b92b534fef0bd87deb58d38d6/transformed/material-1.10.0/res/values-si/values-si.xml",
+                    "source": "/home/al/.gradle/caches/transforms-3/d85e60a308969c7d12a76c8c2c16d46f/transformed/material-1.10.0/res/values-si/values-si.xml",
                     "from": {
                         "startLines": "2,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73",
                         "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",
@@ -108,7 +74,41 @@
                     }
                 },
                 {
-                    "source": "/home/al/.gradle/caches/transforms-3/c2c9a22ce195fef39377b3038a6585b8/transformed/jetified-play-services-base-18.1.0/res/values-si/values.xml",
+                    "source": "/home/al/.gradle/caches/transforms-3/e6b70f0111c3c00a2bfee73ca8b1e2e6/transformed/core-1.12.0/res/values-si/values-si.xml",
+                    "from": {
+                        "startLines": "2,3,4,5,6,7,8,9",
+                        "startColumns": "4,4,4,4,4,4,4,4",
+                        "startOffsets": "55,157,260,365,470,569,673,787",
+                        "endColumns": "101,102,104,104,98,103,113,100",
+                        "endOffsets": "152,255,360,465,564,668,782,883"
+                    },
+                    "to": {
+                        "startLines": "42,43,44,45,46,47,48,181",
+                        "startColumns": "4,4,4,4,4,4,4,4",
+                        "startOffsets": "3887,3989,4092,4197,4302,4401,4505,16897",
+                        "endColumns": "101,102,104,104,98,103,113,100",
+                        "endOffsets": "3984,4087,4192,4297,4396,4500,4614,16993"
+                    }
+                },
+                {
+                    "source": "/home/al/.gradle/caches/transforms-3/77e631834734ca1d9b6b18689d4de289/transformed/jetified-ui-release/res/values-si/values-si.xml",
+                    "from": {
+                        "startLines": "2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18",
+                        "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",
+                        "startOffsets": "105,194,277,376,475,557,642,733,819,899,976,1051,1130,1212,1285,1366,1433",
+                        "endColumns": "88,82,98,98,81,84,90,85,79,76,74,78,81,72,80,66,117",
+                        "endOffsets": "189,272,371,470,552,637,728,814,894,971,1046,1125,1207,1280,1361,1428,1546"
+                    },
+                    "to": {
+                        "startLines": "52,53,104,105,107,112,113,170,171,172,173,175,176,179,183,184,185",
+                        "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",
+                        "startOffsets": "4919,5008,10800,10899,11070,11452,11537,16016,16102,16182,16259,16414,16493,16739,17088,17169,17236",
+                        "endColumns": "88,82,98,98,81,84,90,85,79,76,74,78,81,72,80,66,117",
+                        "endOffsets": "5003,5086,10894,10993,11147,11532,11623,16097,16177,16254,16329,16488,16570,16807,17164,17231,17349"
+                    }
+                },
+                {
+                    "source": "/home/al/.gradle/caches/transforms-3/b1438483d3144772e56b4b467e8f93d4/transformed/jetified-play-services-base-18.1.0/res/values-si/values.xml",
                     "from": {
                         "startLines": "4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20",
                         "startColumns": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",

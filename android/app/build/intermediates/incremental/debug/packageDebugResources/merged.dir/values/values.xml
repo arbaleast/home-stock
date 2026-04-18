@@ -72,6 +72,9 @@
     <string name="nav_settings">设置</string>
     <string name="nav_shopping_list">采购</string>
     <string name="nav_stats">统计</string>
+    <string name="notification_consumption_summary">%1$d 个物品需要注意</string>
+    <string name="notification_consumption_title_critical">🔴 %1$d 个物品即将用完！</string>
+    <string name="notification_consumption_title_warning">🟠 %1$d 个物品库存不足</string>
     <string name="refresh">刷新</string>
     <string name="result_import">导入结果</string>
     <string name="result_skip">跳过: %1$d</string>
@@ -89,6 +92,8 @@
     <string name="screen_stats">统计面板</string>
     <string name="settings_batch_import">批量导入</string>
     <string name="settings_batch_import_desc">批量新增商品</string>
+    <string name="settings_check_update">检查更新</string>
+    <string name="settings_checking">检查中...</string>
     <string name="settings_language">语言</string>
     <string name="settings_server_url">服务器地址</string>
     <string name="settings_shopping_list">采购清单</string>
@@ -107,6 +112,10 @@
     <string name="stats_consumed">消耗</string>
     <string name="stats_monthly">月度</string>
     <string name="stats_top">TOP</string>
+    <string name="update_available">发现新版本</string>
+    <string name="update_download">下载更新</string>
+    <string name="update_later">稍后提醒</string>
+    <string name="update_message">最新版本: %1$s\n当前版本: %2$s\n\n是否前往下载?</string>
     <string name="view">查看</string>
     <style name="Theme.HomeStock" parent="Theme.MaterialComponents.DayNight.NoActionBar"/>
 </resources>

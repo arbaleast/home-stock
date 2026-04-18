@@ -23,6 +23,10 @@ android {
     }
 
     buildTypes {
+        debug {
+            isDebuggable = true
+            isTestCoverageEnabled = project.hasProperty("coverage")
+        }
         release {
             isMinifyEnabled = false
             proguardFiles(

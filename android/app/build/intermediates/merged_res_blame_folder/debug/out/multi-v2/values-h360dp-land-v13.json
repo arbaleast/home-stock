@@ -4,7 +4,7 @@
             "outputFile": "com.homestock.app-mergeDebugResources-81:/values-h360dp-land-v13/values-h360dp-land-v13.xml",
             "map": [
                 {
-                    "source": "/home/al/.gradle/caches/transforms-3/de341c0b92b534fef0bd87deb58d38d6/transformed/material-1.10.0/res/values-h360dp-land-v13/values-h360dp-land-v13.xml",
+                    "source": "/home/al/.gradle/caches/transforms-3/d85e60a308969c7d12a76c8c2c16d46f/transformed/material-1.10.0/res/values-h360dp-land-v13/values-h360dp-land-v13.xml",
                     "from": {
                         "startLines": "2,3,4,5,6,7,8,9,10",
                         "startColumns": "4,4,4,4,4,4,4,4,4",

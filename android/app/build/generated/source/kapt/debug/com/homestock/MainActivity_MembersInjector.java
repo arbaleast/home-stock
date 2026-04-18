@@ -1,5 +1,6 @@
 package com.homestock;
 
+import com.homestock.data.UpdateService;
 import com.homestock.data.repository.HomeStockRepository;
 import com.homestock.data.repository.SettingsRepository;
 import dagger.MembersInjector;
@@ -26,22 +27,28 @@ public final class MainActivity_MembersInjector implements MembersInjector<MainA
 
   private final Provider<HomeStockRepository> homeStockRepositoryProvider;
 
+  private final Provider<UpdateService> updateServiceProvider;
+
   public MainActivity_MembersInjector(Provider<SettingsRepository> settingsRepositoryProvider,
-      Provider<HomeStockRepository> homeStockRepositoryProvider) {
+      Provider<HomeStockRepository> homeStockRepositoryProvider,
+      Provider<UpdateService> updateServiceProvider) {
     this.settingsRepositoryProvider = settingsRepositoryProvider;
     this.homeStockRepositoryProvider = homeStockRepositoryProvider;
+    this.updateServiceProvider = updateServiceProvider;
   }
 
   public static MembersInjector<MainActivity> create(
       Provider<SettingsRepository> settingsRepositoryProvider,
-      Provider<HomeStockRepository> homeStockRepositoryProvider) {
-    return new MainActivity_MembersInjector(settingsRepositoryProvider, homeStockRepositoryProvider);
+      Provider<HomeStockRepository> homeStockRepositoryProvider,
+      Provider<UpdateService> updateServiceProvider) {
+    return new MainActivity_MembersInjector(settingsRepositoryProvider, homeStockRepositoryProvider, updateServiceProvider);
   }
 
   @Override
   public void injectMembers(MainActivity instance) {
     injectSettingsRepository(instance, settingsRepositoryProvider.get());
     injectHomeStockRepository(instance, homeStockRepositoryProvider.get());
+    injectUpdateService(instance, updateServiceProvider.get());
   }
 
   @InjectedFieldSignature("com.homestock.MainActivity.settingsRepository")
@@ -54,5 +61,10 @@ public final class MainActivity_MembersInjector implements MembersInjector<MainA
   public static void injectHomeStockRepository(MainActivity instance,
       HomeStockRepository homeStockRepository) {
     instance.homeStockRepository = homeStockRepository;
+  }
+
+  @InjectedFieldSignature("com.homestock.MainActivity.updateService")
+  public static void injectUpdateService(MainActivity instance, UpdateService updateService) {
+    instance.updateService = updateService;
   }
 }

@@ -2,10 +2,18 @@ package model
 
 import "time"
 
+type User struct {
+	ID        int64     `json:"id"`
+	Username  string    `json:"username"`
+	Password  string    `json:"-"` // never expose
+	CreatedAt time.Time `json:"created_at"`
+}
+
 type Category struct {
 	ID        int64     `json:"id"`
 	Name      string    `json:"name"`
 	CreatedAt time.Time `json:"created_at"`
+	Version   int64     `json:"version"` // unix-ms timestamp of last modification
 }
 
 type Item struct {
@@ -19,13 +27,16 @@ type Item struct {
 	ExpiryDays int       `json:"expiry_days"`
 	CreatedAt  time.Time `json:"created_at"`
 	UpdatedAt  time.Time `json:"updated_at"`
+	Version    int64     `json:"version"` // unix-ms timestamp of last modification
 }
 
 type ItemWithInventory struct {
 	Item
-	CategoryName string  `json:"category_name"`
-	Quantity     float64 `json:"quantity"`
-	LowStock     bool    `json:"low_stock"`
+	CategoryName     string  `json:"category_name"`
+	Quantity         float64 `json:"quantity"`
+	LowStock         bool    `json:"low_stock"`
+	Version          int64   `json:"version"`
+	InventoryVersion int64   `json:"inventory_version"`
 }
 
 type Inventory struct {
@@ -33,6 +44,7 @@ type Inventory struct {
 	ItemID    int64     `json:"item_id"`
 	Quantity  float64   `json:"quantity"`
 	UpdatedAt time.Time `json:"updated_at"`
+	Version   int64     `json:"version"` // unix-ms timestamp of last modification
 }
 
 type ConsumptionRecord struct {
@@ -216,4 +228,78 @@ type AddShoppingListItemRequest struct {
 	CurrentQty     float64 `json:"current_qty"`
 	RecommendedQty float64 `json:"recommended_qty"`
 	Notes          string  `json:"notes"`
+}
+
+// --- Delta sync models ---
+
+// DeltaSyncResponse returns only records modified since `since` (unix ms).
+type DeltaSyncResponse struct {
+	ServerTime int64            `json:"server_time"` // new cursor to persist
+	Categories []CategoryDelta  `json:"categories"`
+	Items      []ItemDelta      `json:"items"`
+	Inventory  []InventoryDelta `json:"inventory"`
+	Conflicts  []ConflictRecord `json:"conflicts,omitempty"`
+}
+
+type CategoryDelta struct {
+	ID        int64  `json:"id"`
+	Name      string `json:"name"`
+	CreatedAt string `json:"created_at"`
+	Version   int64  `json:"version"` // unix-ms
+}
+
+type ItemDelta struct {
+	ID         int64  `json:"id"`
+	Barcode    string `json:"barcode"`
+	Name       string `json:"name"`
+	Brand      string `json:"brand,omitempty"`
+	CategoryID int64  `json:"category_id"`
+	Unit       string `json:"unit"`
+	Threshold  int    `json:"threshold"`
+	ExpiryDays int    `json:"expiry_days"`
+	CreatedAt  string `json:"created_at"`
+	UpdatedAt  string `json:"updated_at"`
+	Version    int64  `json:"version"` // unix-ms
+}
+
+type InventoryDelta struct {
+	ID        int64   `json:"id"`
+	ItemID    int64   `json:"item_id"`
+	Quantity  float64 `json:"quantity"`
+	UpdatedAt string  `json:"updated_at"`
+	Version   int64   `json:"version"` // unix-ms
+}
+
+type ConflictRecord struct {
+	EntityType    string `json:"entity_type"` // "category" | "item" | "inventory"
+	EntityID      int64  `json:"entity_id"`
+	LocalVersion  int64  `json:"local_version"`
+	RemoteVersion int64  `json:"remote_version"`
+	Resolution    string `json:"resolution"` // "remote_wins" | "local_wins" | "conflict"
+}
+
+type ConflictResolveRequest struct {
+	EntityType string `json:"entity_type" binding:"required"`
+	EntityID   int64  `json:"entity_id" binding:"required"`
+	Resolution string `json:"resolution" binding:"required"` // "accept_local" | "accept_remote"
+}
+
+type RegisterRequest struct {
+	Username string `json:"username" binding:"required,min=3,max=50"`
+	Password string `json:"password" binding:"required,min=6"`
+}
+
+type LoginRequest struct {
+	Username string `json:"username" binding:"required"`
+	Password string `json:"password" binding:"required"`
+}
+
+type AuthResponse struct {
+	Token     string `json:"token"`
+	ExpiresAt int64  `json:"expires_at"`
+}
+
+type RefreshResponse struct {
+	Token     string `json:"token"`
+	ExpiresAt int64  `json:"expires_at"`
 }

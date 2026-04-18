@@ -83,6 +83,15 @@ class HomeStockRepository @Inject constructor(
     // Sync
     suspend fun sync(): SyncState = syncManager.fullSync()
 
+    suspend fun incrementalSync(): SyncState = syncManager.incrementalSync()
+
+    suspend fun resolveConflict(conflict: SyncConflict, acceptLocal: Boolean): Result<Unit> =
+        syncManager.resolveConflictLocally(conflict, acceptLocal)
+
+    suspend fun setConflictModeLWW(lww: Boolean) = syncManager.setConflictMode(lww)
+
+    suspend fun getConflictMode(): String = syncManager.getConflictMode()
+
     suspend fun isOnline(): Boolean = syncManager.isOnline()
 
     suspend fun getLastSyncTime(): String? = syncManager.getLastSyncTime()
@@ -110,4 +119,8 @@ class HomeStockRepository @Inject constructor(
     // Product knowledge base lookup (online-only, null if not found or offline)
     suspend fun lookupProduct(barcode: String): ProductLookupResult? =
         syncManager.lookupProduct(barcode)
+
+    // External barcode lookup via /barcode/lookup (91shops + Open Food Facts)
+    suspend fun lookupBarcode(barcode: String): ProductLookupResult? =
+        syncManager.lookupBarcode(barcode)
 }

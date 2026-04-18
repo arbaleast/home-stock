@@ -44,7 +44,7 @@ public final class InventoryDao_Impl implements InventoryDao {
       @Override
       @NonNull
       protected String createQuery() {
-        return "INSERT OR REPLACE INTO `inventory` (`id`,`itemId`,`quantity`,`updatedAt`) VALUES (nullif(?, 0),?,?,?)";
+        return "INSERT OR REPLACE INTO `inventory` (`id`,`itemId`,`quantity`,`updatedAt`,`version`) VALUES (nullif(?, 0),?,?,?,?)";
       }
 
       @Override
@@ -58,6 +58,7 @@ public final class InventoryDao_Impl implements InventoryDao {
         } else {
           statement.bindString(4, entity.getUpdatedAt());
         }
+        statement.bindLong(5, entity.getVersion());
       }
     };
     this.__preparedStmtOfDeleteByItemId = new SharedSQLiteStatement(__db) {
@@ -147,7 +148,7 @@ public final class InventoryDao_Impl implements InventoryDao {
 
   @Override
   public Flow<List<ItemWithInventoryEntity>> getAllWithInventory() {
-    final String _sql = "SELECT i.*, COALESCE(inv.quantity, 0) as quantity, c.name as categoryName, CASE WHEN COALESCE(inv.quantity, 0) <= i.threshold THEN 1 ELSE 0 END as lowStock FROM items i LEFT JOIN inventory inv ON i.id = inv.itemId LEFT JOIN categories c ON i.categoryId = c.id ORDER BY i.name ASC";
+    final String _sql = "SELECT i.*, COALESCE(inv.quantity, 0) as quantity, c.name as categoryName, CASE WHEN COALESCE(inv.quantity, 0) <= i.threshold THEN 1 ELSE 0 END as lowStock, COALESCE(inv.version, 0) as inventoryVersion FROM items i LEFT JOIN inventory inv ON i.id = inv.itemId LEFT JOIN categories c ON i.categoryId = c.id ORDER BY i.name ASC";
     final RoomSQLiteQuery _statement = RoomSQLiteQuery.acquire(_sql, 0);
     return CoroutinesRoom.createFlow(__db, false, new String[] {"items", "inventory",
         "categories"}, new Callable<List<ItemWithInventoryEntity>>() {
@@ -166,9 +167,11 @@ public final class InventoryDao_Impl implements InventoryDao {
           final int _cursorIndexOfExpiryDays = CursorUtil.getColumnIndexOrThrow(_cursor, "expiryDays");
           final int _cursorIndexOfCreatedAt = CursorUtil.getColumnIndexOrThrow(_cursor, "createdAt");
           final int _cursorIndexOfUpdatedAt = CursorUtil.getColumnIndexOrThrow(_cursor, "updatedAt");
+          final int _cursorIndexOfVersion = CursorUtil.getColumnIndexOrThrow(_cursor, "version");
           final int _cursorIndexOfQuantity = CursorUtil.getColumnIndexOrThrow(_cursor, "quantity");
           final int _cursorIndexOfCategoryName = CursorUtil.getColumnIndexOrThrow(_cursor, "categoryName");
           final int _cursorIndexOfLowStock = CursorUtil.getColumnIndexOrThrow(_cursor, "lowStock");
+          final int _cursorIndexOfInventoryVersion = CursorUtil.getColumnIndexOrThrow(_cursor, "inventoryVersion");
           final List<ItemWithInventoryEntity> _result = new ArrayList<ItemWithInventoryEntity>(_cursor.getCount());
           while (_cursor.moveToNext()) {
             final ItemWithInventoryEntity _item;
@@ -184,6 +187,8 @@ public final class InventoryDao_Impl implements InventoryDao {
             final int _tmp;
             _tmp = _cursor.getInt(_cursorIndexOfLowStock);
             _tmpLowStock = _tmp != 0;
+            final long _tmpInventoryVersion;
+            _tmpInventoryVersion = _cursor.getLong(_cursorIndexOfInventoryVersion);
             final ItemEntity _tmpItem;
             final long _tmpId;
             _tmpId = _cursor.getLong(_cursorIndexOfId);
@@ -229,8 +234,10 @@ public final class InventoryDao_Impl implements InventoryDao {
             } else {
               _tmpUpdatedAt = _cursor.getString(_cursorIndexOfUpdatedAt);
             }
-            _tmpItem = new ItemEntity(_tmpId,_tmpBarcode,_tmpName,_tmpBrand,_tmpCategoryId,_tmpUnit,_tmpThreshold,_tmpExpiryDays,_tmpCreatedAt,_tmpUpdatedAt);
-            _item = new ItemWithInventoryEntity(_tmpItem,_tmpQuantity,_tmpCategoryName,_tmpLowStock);
+            final long _tmpVersion;
+            _tmpVersion = _cursor.getLong(_cursorIndexOfVersion);
+            _tmpItem = new ItemEntity(_tmpId,_tmpBarcode,_tmpName,_tmpBrand,_tmpCategoryId,_tmpUnit,_tmpThreshold,_tmpExpiryDays,_tmpCreatedAt,_tmpUpdatedAt,_tmpVersion);
+            _item = new ItemWithInventoryEntity(_tmpItem,_tmpQuantity,_tmpCategoryName,_tmpLowStock,_tmpInventoryVersion);
             _result.add(_item);
           }
           return _result;
@@ -248,7 +255,7 @@ public final class InventoryDao_Impl implements InventoryDao {
 
   @Override
   public Flow<List<ItemWithInventoryEntity>> getByCategory(final long categoryId) {
-    final String _sql = "SELECT i.*, COALESCE(inv.quantity, 0) as quantity, c.name as categoryName, CASE WHEN COALESCE(inv.quantity, 0) <= i.threshold THEN 1 ELSE 0 END as lowStock FROM items i LEFT JOIN inventory inv ON i.id = inv.itemId LEFT JOIN categories c ON i.categoryId = c.id WHERE i.categoryId = ? ORDER BY i.name ASC";
+    final String _sql = "SELECT i.*, COALESCE(inv.quantity, 0) as quantity, c.name as categoryName, CASE WHEN COALESCE(inv.quantity, 0) <= i.threshold THEN 1 ELSE 0 END as lowStock, COALESCE(inv.version, 0) as inventoryVersion FROM items i LEFT JOIN inventory inv ON i.id = inv.itemId LEFT JOIN categories c ON i.categoryId = c.id WHERE i.categoryId = ? ORDER BY i.name ASC";
     final RoomSQLiteQuery _statement = RoomSQLiteQuery.acquire(_sql, 1);
     int _argIndex = 1;
     _statement.bindLong(_argIndex, categoryId);
@@ -269,9 +276,11 @@ public final class InventoryDao_Impl implements InventoryDao {
           final int _cursorIndexOfExpiryDays = CursorUtil.getColumnIndexOrThrow(_cursor, "expiryDays");
           final int _cursorIndexOfCreatedAt = CursorUtil.getColumnIndexOrThrow(_cursor, "createdAt");
           final int _cursorIndexOfUpdatedAt = CursorUtil.getColumnIndexOrThrow(_cursor, "updatedAt");
+          final int _cursorIndexOfVersion = CursorUtil.getColumnIndexOrThrow(_cursor, "version");
           final int _cursorIndexOfQuantity = CursorUtil.getColumnIndexOrThrow(_cursor, "quantity");
           final int _cursorIndexOfCategoryName = CursorUtil.getColumnIndexOrThrow(_cursor, "categoryName");
           final int _cursorIndexOfLowStock = CursorUtil.getColumnIndexOrThrow(_cursor, "lowStock");
+          final int _cursorIndexOfInventoryVersion = CursorUtil.getColumnIndexOrThrow(_cursor, "inventoryVersion");
           final List<ItemWithInventoryEntity> _result = new ArrayList<ItemWithInventoryEntity>(_cursor.getCount());
           while (_cursor.moveToNext()) {
             final ItemWithInventoryEntity _item;
@@ -287,6 +296,8 @@ public final class InventoryDao_Impl implements InventoryDao {
             final int _tmp;
             _tmp = _cursor.getInt(_cursorIndexOfLowStock);
             _tmpLowStock = _tmp != 0;
+            final long _tmpInventoryVersion;
+            _tmpInventoryVersion = _cursor.getLong(_cursorIndexOfInventoryVersion);
             final ItemEntity _tmpItem;
             final long _tmpId;
             _tmpId = _cursor.getLong(_cursorIndexOfId);
@@ -332,8 +343,10 @@ public final class InventoryDao_Impl implements InventoryDao {
             } else {
               _tmpUpdatedAt = _cursor.getString(_cursorIndexOfUpdatedAt);
             }
-            _tmpItem = new ItemEntity(_tmpId,_tmpBarcode,_tmpName,_tmpBrand,_tmpCategoryId,_tmpUnit,_tmpThreshold,_tmpExpiryDays,_tmpCreatedAt,_tmpUpdatedAt);
-            _item = new ItemWithInventoryEntity(_tmpItem,_tmpQuantity,_tmpCategoryName,_tmpLowStock);
+            final long _tmpVersion;
+            _tmpVersion = _cursor.getLong(_cursorIndexOfVersion);
+            _tmpItem = new ItemEntity(_tmpId,_tmpBarcode,_tmpName,_tmpBrand,_tmpCategoryId,_tmpUnit,_tmpThreshold,_tmpExpiryDays,_tmpCreatedAt,_tmpUpdatedAt,_tmpVersion);
+            _item = new ItemWithInventoryEntity(_tmpItem,_tmpQuantity,_tmpCategoryName,_tmpLowStock,_tmpInventoryVersion);
             _result.add(_item);
           }
           return _result;
@@ -351,7 +364,7 @@ public final class InventoryDao_Impl implements InventoryDao {
 
   @Override
   public Flow<List<ItemWithInventoryEntity>> getLowStock() {
-    final String _sql = "SELECT i.*, COALESCE(inv.quantity, 0) as quantity, c.name as categoryName, CASE WHEN COALESCE(inv.quantity, 0) <= i.threshold THEN 1 ELSE 0 END as lowStock FROM items i LEFT JOIN inventory inv ON i.id = inv.itemId LEFT JOIN categories c ON i.categoryId = c.id WHERE COALESCE(inv.quantity, 0) <= i.threshold ORDER BY i.name ASC";
+    final String _sql = "SELECT i.*, COALESCE(inv.quantity, 0) as quantity, c.name as categoryName, CASE WHEN COALESCE(inv.quantity, 0) <= i.threshold THEN 1 ELSE 0 END as lowStock, COALESCE(inv.version, 0) as inventoryVersion FROM items i LEFT JOIN inventory inv ON i.id = inv.itemId LEFT JOIN categories c ON i.categoryId = c.id WHERE COALESCE(inv.quantity, 0) <= i.threshold ORDER BY i.name ASC";
     final RoomSQLiteQuery _statement = RoomSQLiteQuery.acquire(_sql, 0);
     return CoroutinesRoom.createFlow(__db, false, new String[] {"items", "inventory",
         "categories"}, new Callable<List<ItemWithInventoryEntity>>() {
@@ -370,9 +383,11 @@ public final class InventoryDao_Impl implements InventoryDao {
           final int _cursorIndexOfExpiryDays = CursorUtil.getColumnIndexOrThrow(_cursor, "expiryDays");
           final int _cursorIndexOfCreatedAt = CursorUtil.getColumnIndexOrThrow(_cursor, "createdAt");
           final int _cursorIndexOfUpdatedAt = CursorUtil.getColumnIndexOrThrow(_cursor, "updatedAt");
+          final int _cursorIndexOfVersion = CursorUtil.getColumnIndexOrThrow(_cursor, "version");
           final int _cursorIndexOfQuantity = CursorUtil.getColumnIndexOrThrow(_cursor, "quantity");
           final int _cursorIndexOfCategoryName = CursorUtil.getColumnIndexOrThrow(_cursor, "categoryName");
           final int _cursorIndexOfLowStock = CursorUtil.getColumnIndexOrThrow(_cursor, "lowStock");
+          final int _cursorIndexOfInventoryVersion = CursorUtil.getColumnIndexOrThrow(_cursor, "inventoryVersion");
           final List<ItemWithInventoryEntity> _result = new ArrayList<ItemWithInventoryEntity>(_cursor.getCount());
           while (_cursor.moveToNext()) {
             final ItemWithInventoryEntity _item;
@@ -388,6 +403,8 @@ public final class InventoryDao_Impl implements InventoryDao {
             final int _tmp;
             _tmp = _cursor.getInt(_cursorIndexOfLowStock);
             _tmpLowStock = _tmp != 0;
+            final long _tmpInventoryVersion;
+            _tmpInventoryVersion = _cursor.getLong(_cursorIndexOfInventoryVersion);
             final ItemEntity _tmpItem;
             final long _tmpId;
             _tmpId = _cursor.getLong(_cursorIndexOfId);
@@ -433,8 +450,10 @@ public final class InventoryDao_Impl implements InventoryDao {
             } else {
               _tmpUpdatedAt = _cursor.getString(_cursorIndexOfUpdatedAt);
             }
-            _tmpItem = new ItemEntity(_tmpId,_tmpBarcode,_tmpName,_tmpBrand,_tmpCategoryId,_tmpUnit,_tmpThreshold,_tmpExpiryDays,_tmpCreatedAt,_tmpUpdatedAt);
-            _item = new ItemWithInventoryEntity(_tmpItem,_tmpQuantity,_tmpCategoryName,_tmpLowStock);
+            final long _tmpVersion;
+            _tmpVersion = _cursor.getLong(_cursorIndexOfVersion);
+            _tmpItem = new ItemEntity(_tmpId,_tmpBarcode,_tmpName,_tmpBrand,_tmpCategoryId,_tmpUnit,_tmpThreshold,_tmpExpiryDays,_tmpCreatedAt,_tmpUpdatedAt,_tmpVersion);
+            _item = new ItemWithInventoryEntity(_tmpItem,_tmpQuantity,_tmpCategoryName,_tmpLowStock,_tmpInventoryVersion);
             _result.add(_item);
           }
           return _result;
@@ -468,6 +487,7 @@ public final class InventoryDao_Impl implements InventoryDao {
           final int _cursorIndexOfItemId = CursorUtil.getColumnIndexOrThrow(_cursor, "itemId");
           final int _cursorIndexOfQuantity = CursorUtil.getColumnIndexOrThrow(_cursor, "quantity");
           final int _cursorIndexOfUpdatedAt = CursorUtil.getColumnIndexOrThrow(_cursor, "updatedAt");
+          final int _cursorIndexOfVersion = CursorUtil.getColumnIndexOrThrow(_cursor, "version");
           final InventoryEntity _result;
           if (_cursor.moveToFirst()) {
             final long _tmpId;
@@ -482,9 +502,109 @@ public final class InventoryDao_Impl implements InventoryDao {
             } else {
               _tmpUpdatedAt = _cursor.getString(_cursorIndexOfUpdatedAt);
             }
-            _result = new InventoryEntity(_tmpId,_tmpItemId,_tmpQuantity,_tmpUpdatedAt);
+            final long _tmpVersion;
+            _tmpVersion = _cursor.getLong(_cursorIndexOfVersion);
+            _result = new InventoryEntity(_tmpId,_tmpItemId,_tmpQuantity,_tmpUpdatedAt,_tmpVersion);
           } else {
             _result = null;
+          }
+          return _result;
+        } finally {
+          _cursor.close();
+          _statement.release();
+        }
+      }
+    }, $completion);
+  }
+
+  @Override
+  public Object getByItemIdSince(final long itemId, final long sinceVersion,
+      final Continuation<? super InventoryEntity> $completion) {
+    final String _sql = "SELECT * FROM inventory WHERE itemId = ? AND version > ? LIMIT 1";
+    final RoomSQLiteQuery _statement = RoomSQLiteQuery.acquire(_sql, 2);
+    int _argIndex = 1;
+    _statement.bindLong(_argIndex, itemId);
+    _argIndex = 2;
+    _statement.bindLong(_argIndex, sinceVersion);
+    final CancellationSignal _cancellationSignal = DBUtil.createCancellationSignal();
+    return CoroutinesRoom.execute(__db, false, _cancellationSignal, new Callable<InventoryEntity>() {
+      @Override
+      @Nullable
+      public InventoryEntity call() throws Exception {
+        final Cursor _cursor = DBUtil.query(__db, _statement, false, null);
+        try {
+          final int _cursorIndexOfId = CursorUtil.getColumnIndexOrThrow(_cursor, "id");
+          final int _cursorIndexOfItemId = CursorUtil.getColumnIndexOrThrow(_cursor, "itemId");
+          final int _cursorIndexOfQuantity = CursorUtil.getColumnIndexOrThrow(_cursor, "quantity");
+          final int _cursorIndexOfUpdatedAt = CursorUtil.getColumnIndexOrThrow(_cursor, "updatedAt");
+          final int _cursorIndexOfVersion = CursorUtil.getColumnIndexOrThrow(_cursor, "version");
+          final InventoryEntity _result;
+          if (_cursor.moveToFirst()) {
+            final long _tmpId;
+            _tmpId = _cursor.getLong(_cursorIndexOfId);
+            final long _tmpItemId;
+            _tmpItemId = _cursor.getLong(_cursorIndexOfItemId);
+            final double _tmpQuantity;
+            _tmpQuantity = _cursor.getDouble(_cursorIndexOfQuantity);
+            final String _tmpUpdatedAt;
+            if (_cursor.isNull(_cursorIndexOfUpdatedAt)) {
+              _tmpUpdatedAt = null;
+            } else {
+              _tmpUpdatedAt = _cursor.getString(_cursorIndexOfUpdatedAt);
+            }
+            final long _tmpVersion;
+            _tmpVersion = _cursor.getLong(_cursorIndexOfVersion);
+            _result = new InventoryEntity(_tmpId,_tmpItemId,_tmpQuantity,_tmpUpdatedAt,_tmpVersion);
+          } else {
+            _result = null;
+          }
+          return _result;
+        } finally {
+          _cursor.close();
+          _statement.release();
+        }
+      }
+    }, $completion);
+  }
+
+  @Override
+  public Object getModifiedSince(final long cursor,
+      final Continuation<? super List<InventoryEntity>> $completion) {
+    final String _sql = "SELECT * FROM inventory WHERE version > ? ORDER BY version ASC";
+    final RoomSQLiteQuery _statement = RoomSQLiteQuery.acquire(_sql, 1);
+    int _argIndex = 1;
+    _statement.bindLong(_argIndex, cursor);
+    final CancellationSignal _cancellationSignal = DBUtil.createCancellationSignal();
+    return CoroutinesRoom.execute(__db, false, _cancellationSignal, new Callable<List<InventoryEntity>>() {
+      @Override
+      @NonNull
+      public List<InventoryEntity> call() throws Exception {
+        final Cursor _cursor = DBUtil.query(__db, _statement, false, null);
+        try {
+          final int _cursorIndexOfId = CursorUtil.getColumnIndexOrThrow(_cursor, "id");
+          final int _cursorIndexOfItemId = CursorUtil.getColumnIndexOrThrow(_cursor, "itemId");
+          final int _cursorIndexOfQuantity = CursorUtil.getColumnIndexOrThrow(_cursor, "quantity");
+          final int _cursorIndexOfUpdatedAt = CursorUtil.getColumnIndexOrThrow(_cursor, "updatedAt");
+          final int _cursorIndexOfVersion = CursorUtil.getColumnIndexOrThrow(_cursor, "version");
+          final List<InventoryEntity> _result = new ArrayList<InventoryEntity>(_cursor.getCount());
+          while (_cursor.moveToNext()) {
+            final InventoryEntity _item;
+            final long _tmpId;
+            _tmpId = _cursor.getLong(_cursorIndexOfId);
+            final long _tmpItemId;
+            _tmpItemId = _cursor.getLong(_cursorIndexOfItemId);
+            final double _tmpQuantity;
+            _tmpQuantity = _cursor.getDouble(_cursorIndexOfQuantity);
+            final String _tmpUpdatedAt;
+            if (_cursor.isNull(_cursorIndexOfUpdatedAt)) {
+              _tmpUpdatedAt = null;
+            } else {
+              _tmpUpdatedAt = _cursor.getString(_cursorIndexOfUpdatedAt);
+            }
+            final long _tmpVersion;
+            _tmpVersion = _cursor.getLong(_cursorIndexOfVersion);
+            _item = new InventoryEntity(_tmpId,_tmpItemId,_tmpQuantity,_tmpUpdatedAt,_tmpVersion);
+            _result.add(_item);
           }
           return _result;
         } finally {

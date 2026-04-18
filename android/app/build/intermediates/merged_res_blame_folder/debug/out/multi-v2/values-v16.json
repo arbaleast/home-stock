@@ -4,7 +4,7 @@
             "outputFile": "com.homestock.app-mergeDebugResources-81:/values-v16/values-v16.xml",
             "map": [
                 {
-                    "source": "/home/al/.gradle/caches/transforms-3/848c85ada24aa5fe81630f07a0a3ec5f/transformed/appcompat-1.6.1/res/values-v16/values-v16.xml",
+                    "source": "/home/al/.gradle/caches/transforms-3/78f960e99d3281663e860d781c9e97ce/transformed/appcompat-1.6.1/res/values-v16/values-v16.xml",
                     "from": {
                         "startLines": "2",
                         "startColumns": "4",
@@ -23,7 +23,7 @@
                     }
                 },
                 {
-                    "source": "/home/al/.gradle/caches/transforms-3/9aa40b39053669ba36f6f5717a3cd047/transformed/core-1.12.0/res/values-v16/values-v16.xml",
+                    "source": "/home/al/.gradle/caches/transforms-3/e6b70f0111c3c00a2bfee73ca8b1e2e6/transformed/core-1.12.0/res/values-v16/values-v16.xml",
                     "from": {
                         "startLines": "2",
                         "startColumns": "4",

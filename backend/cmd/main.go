@@ -1,16 +1,21 @@
 package main
 
 import (
+	"context"
 	"database/sql"
 	"fmt"
 	"log/slog"
+	"net/http"
 	"os"
+	"os/signal"
 	"path/filepath"
+	"syscall"
 	"time"
 
 	"github.com/gin-gonic/gin"
 	_ "github.com/mattn/go-sqlite3"
 
+	"home-stock/internal/auth"
 	"home-stock/internal/backup"
 	"home-stock/internal/handler"
 	"home-stock/internal/logging"
@@ -32,12 +37,12 @@ func main() {
 		dbPath = "./data/home-stock.db"
 	}
 
-	// Ensure data dir exists
-	dir := filepath.Dir(dbPath)
-	if err := os.MkdirAll(dir, 0755); err != nil {
-		logger.Error("failed to create data dir", "error", err)
-		os.Exit(1)
+	jwtSecret := os.Getenv("JWT_SECRET")
+	if jwtSecret == "" {
+		logger.Warn("JWT_SECRET not set, using default (change in production)")
+		jwtSecret = "change-me-in-production"
 	}
+	auth.Init(jwtSecret)
 
 	db, err := sql.Open("sqlite3", dbPath+"?_journal_mode=WAL")
 	if err != nil {
@@ -66,7 +71,8 @@ func main() {
 	monitor.StartPeriodic(db, time.Minute)
 
 	// Start auto backup to NAS (daily at 3am)
-	go startAutoBackup(db, logger)
+	backupDone := make(chan struct{}, 1)
+	go startAutoBackup(db, logger, backupDone)
 
 	gin.SetMode(gin.ReleaseMode)
 	r := gin.New()
@@ -81,11 +87,47 @@ func main() {
 		port = "8080"
 	}
 
-	logger.Info("server starting", "port", port, "db_path", dbPath)
-	if err := r.Run(":" + port); err != nil {
-		logger.Error("server failed", "error", err)
-		os.Exit(1)
+	// Create HTTP server with graceful shutdown support
+	srv := &http.Server{
+		Addr:    ":" + port,
+		Handler: r,
 	}
+
+	// Start server in goroutine
+	go func() {
+		logger.Info("server starting", "port", port, "db_path", dbPath)
+		if err := srv.ListenAndServe(); err != nil && err != http.ErrServerClosed {
+			logger.Error("server failed", "error", err)
+			os.Exit(1)
+		}
+	}()
+
+	// Wait for interrupt signal
+	quit := make(chan os.Signal, 1)
+	signal.Notify(quit, syscall.SIGINT, syscall.SIGTERM)
+	<-quit
+	logger.Info("shutting down server...")
+
+	// Stop receiving new requests, wait for ongoing requests (max 30s)
+	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+	defer cancel()
+	if err := srv.Shutdown(ctx); err != nil {
+		logger.Error("server forced to shutdown", "error", err)
+	}
+
+	// Stop background goroutines
+	monitor.Stop()
+	backupDone <- struct{}{}
+
+	// Close database connection
+	logger.Info("closing database...")
+	if err := db.Close(); err != nil {
+		logger.Error("failed to close db", "error", err)
+	} else {
+		logger.Info("database closed")
+	}
+
+	logger.Info("server exited")
 }
 
 func corsMiddleware() gin.HandlerFunc {
@@ -106,6 +148,12 @@ func initSchema(db *sql.DB) error {
 	_, _ = db.Exec("ALTER TABLE items ADD COLUMN expiry_days INTEGER NOT NULL DEFAULT 0")
 	// Migration: add expiry_date to consumption_records if not exists
 	_, _ = db.Exec("ALTER TABLE consumption_records ADD COLUMN expiry_date DATE")
+	// Migration: add version column to categories (for delta-sync conflict detection)
+	_, _ = db.Exec("ALTER TABLE categories ADD COLUMN version INTEGER NOT NULL DEFAULT 0")
+	// Migration: add version column to items
+	_, _ = db.Exec("ALTER TABLE items ADD COLUMN version INTEGER NOT NULL DEFAULT 0")
+	// Migration: add version column to inventory
+	_, _ = db.Exec("ALTER TABLE inventory ADD COLUMN version INTEGER NOT NULL DEFAULT 0")
 	// Migration: add shopping_list_items table
 	_, _ = db.Exec(`CREATE TABLE IF NOT EXISTS shopping_list_items (
 		id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -119,6 +167,13 @@ func initSchema(db *sql.DB) error {
 		notes TEXT DEFAULT '',
 		created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
 		FOREIGN KEY (item_id) REFERENCES items(id) ON DELETE SET NULL
+	)`)
+
+	_, _ = db.Exec(`CREATE TABLE IF NOT EXISTS users (
+		id INTEGER PRIMARY KEY AUTOINCREMENT,
+		username TEXT UNIQUE NOT NULL,
+		password TEXT NOT NULL,
+		created_at DATETIME DEFAULT CURRENT_TIMESTAMP
 	)`)
 
 	schema := `
@@ -175,22 +230,26 @@ const (
 	nasMount  = "/mnt/fnos_backups/homestock"
 )
 
-func startAutoBackup(db *sql.DB, logger *slog.Logger) {
-	// Ensure backup dir exists
+func startAutoBackup(db *sql.DB, logger *slog.Logger, done chan struct{}) {
+	defer func() { done <- struct{}{} }()
 	os.MkdirAll(backupDir, 0755)
-	// Ensure NAS mount dir exists
 	os.MkdirAll(filepath.Dir(nasMount), 0755)
 
 	for {
 		now := time.Now()
-		// Next 3am
 		next := time.Date(now.Year(), now.Month(), now.Day(), 3, 0, 0, 0, now.Location())
 		if now.After(next) {
 			next = next.Add(24 * time.Hour)
 		}
 		wait := next.Sub(now)
 		logger.Info("next auto backup scheduled", "at", next.Format("2006-01-02T15:04"), "in", wait.Round(time.Second).String())
-		time.Sleep(wait)
+
+		select {
+		case <-done:
+			logger.Info("auto backup stopped")
+			return
+		case <-time.After(wait):
+		}
 
 		filename := fmt.Sprintf("home-stock-backup-%s.json", time.Now().Format("2006-01-02"))
 		path := filepath.Join(backupDir, filename)

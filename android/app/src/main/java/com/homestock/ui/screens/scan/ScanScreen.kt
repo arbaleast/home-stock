@@ -114,7 +114,7 @@ class ScanViewModel @Inject constructor(
                         currentQty = currentQty ?: 0.0, error = null
                     )
                 } else {
-                    val productResult = repository.lookupProduct(barcode)
+                    val productResult = repository.lookupBarcode(barcode)
                     _uiState.value = _uiState.value.copy(
                         isLoading = false, item = null,
                         suggestedProduct = productResult,

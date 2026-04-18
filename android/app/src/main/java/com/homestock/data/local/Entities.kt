@@ -6,7 +6,9 @@ import androidx.room.*
 data class CategoryEntity(
     @PrimaryKey val id: Long,
     val name: String,
-    val createdAt: String
+    val createdAt: String,
+    // Sync: version vector for conflict detection (server unix ms when last modified)
+    val version: Long = 0L
 )
 
 @Entity(tableName = "items")
@@ -20,7 +22,9 @@ data class ItemEntity(
     val threshold: Int,
     val expiryDays: Int = 0,
     val createdAt: String,
-    val updatedAt: String
+    val updatedAt: String,
+    // Sync: version vector for conflict detection (server unix ms when last modified)
+    val version: Long = 0L
 )
 
 @Entity(tableName = "inventory",
@@ -31,7 +35,9 @@ data class InventoryEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
     val itemId: Long,
     val quantity: Double,
-    val updatedAt: String
+    val updatedAt: String,
+    // Sync: version vector for conflict detection (server unix ms when last modified)
+    val version: Long = 0L
 )
 
 @Entity(tableName = "consumption_records",
@@ -47,7 +53,11 @@ data class ConsumptionRecordEntity(
     val expiryDate: String?,
     val createdAt: String,
     // Pending sync flag: 0=synced, 1=pending upload
-    val pendingSync: Int = 0
+    val pendingSync: Int = 0,
+    // Sync: local version counter, incremented each local change (for conflict detection)
+    val localVersion: Long = 1L,
+    // Sync: server-assigned version after successful sync (0 = not yet synced to server)
+    val serverVersion: Long = 0L
 )
 
 // Lightweight view for inventory list
@@ -55,7 +65,9 @@ data class ItemWithInventoryEntity(
     @Embedded val item: ItemEntity,
     val quantity: Double,
     val categoryName: String,
-    val lowStock: Boolean
+    val lowStock: Boolean,
+    // Inventory version for conflict detection
+    val inventoryVersion: Long = 0L
 )
 
 fun CategoryEntity.toModel() = com.homestock.data.model.Category(
@@ -67,7 +79,11 @@ fun CategoryEntity.toModel() = com.homestock.data.model.Category(
 @Entity(tableName = "sync_meta")
 data class SyncMetaEntity(
     @PrimaryKey val key: String,
-    val lastSyncAt: String
+    val lastSyncAt: String,
+    // Sync cursor: server unix ms timestamp — on next sync we request changes since this value
+    val syncCursor: Long = 0L,
+    // Conflict resolution mode: "lww" (last-write-wins) or "manual"
+    val conflictMode: String = "lww"
 )
 
 fun ItemWithInventoryEntity.toModel() = com.homestock.data.model.ItemWithInventory(
@@ -82,5 +98,7 @@ fun ItemWithInventoryEntity.toModel() = com.homestock.data.model.ItemWithInvento
     updatedAt = item.updatedAt,
     categoryName = categoryName,
     quantity = quantity,
-    lowStock = lowStock
+    lowStock = lowStock,
+    version = item.version,
+    inventoryVersion = inventoryVersion
 )

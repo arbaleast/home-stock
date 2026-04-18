@@ -5,7 +5,8 @@ import com.google.gson.annotations.SerializedName
 data class Category(
     val id: Long,
     val name: String,
-    @SerializedName("created_at") val createdAt: String
+    @SerializedName("created_at") val createdAt: String,
+    val version: Long = 0
 )
 
 data class CreateCategoryRequest(
@@ -25,7 +26,9 @@ data class Item(
     val unit: String,
     val threshold: Int,
     @SerializedName("created_at") val createdAt: String,
-    @SerializedName("updated_at") val updatedAt: String
+    @SerializedName("updated_at") val updatedAt: String,
+    val version: Long = 0,
+    val expiryDays: Int = 0
 )
 
 data class ItemWithInventory(
@@ -40,7 +43,10 @@ data class ItemWithInventory(
     @SerializedName("updated_at") val updatedAt: String,
     @SerializedName("category_name") val categoryName: String,
     val quantity: Double,
-    @SerializedName("low_stock") val lowStock: Boolean
+    @SerializedName("low_stock") val lowStock: Boolean,
+    // Sync: server version timestamp for conflict detection
+    val version: Long = 0L,
+    @SerializedName("inventory_version") val inventoryVersion: Long = 0L
 )
 
 data class CreateItemRequest(
@@ -221,5 +227,87 @@ data class ProductLookupResult(
     val unit: String,
     @SerializedName("expiry_days") val expiryDays: Int,
     @SerializedName("common_names") val commonNames: List<String>?
+)
+
+// --- Sync conflict models ---
+
+// Conflict resolution strategy
+enum class ConflictStrategy { LWW, MANUAL }
+
+// Represents a detected sync conflict
+data class SyncConflict(
+    val entityType: String,   // "category" | "item" | "inventory"
+    val entityId: Long,
+    val localValue: String,   // JSON of local state
+    val remoteValue: String,  // JSON of remote state
+    val localVersion: Long,   // local version timestamp
+    val remoteVersion: Long,  // server version timestamp
+    val detectedAt: Long = System.currentTimeMillis()
+)
+
+// Delta-sync response: only records changed since `since` cursor
+data class DeltaSyncResponse(
+    @SerializedName("server_time") val serverTime: Long,          // new cursor to persist
+    @SerializedName("categories") val categories: List<CategoryDelta>,
+    @SerializedName("items") val items: List<ItemDelta>,
+    @SerializedName("inventory") val inventory: List<InventoryDelta>,
+    @SerializedName("conflicts") val conflicts: List<ConflictRecord>?
+)
+
+data class CategoryDelta(
+    val id: Long,
+    val name: String,
+    @SerializedName("created_at") val createdAt: String,
+    val version: Long  // server unix-ms timestamp of last modification
+)
+
+data class ItemDelta(
+    val id: Long,
+    val barcode: String,
+    val name: String,
+    val brand: String?,
+    @SerializedName("category_id") val categoryId: Long,
+    val unit: String,
+    val threshold: Int,
+    @SerializedName("expiry_days") val expiryDays: Int,
+    @SerializedName("created_at") val createdAt: String,
+    @SerializedName("updated_at") val updatedAt: String,
+    val version: Long
+)
+
+data class InventoryDelta(
+    val id: Long,
+    @SerializedName("item_id") val itemId: Long,
+    val quantity: Double,
+    @SerializedName("updated_at") val updatedAt: String,
+    val version: Long
+)
+
+data class ConflictRecord(
+    @SerializedName("entity_type") val entityType: String,  // "category" | "item" | "inventory"
+    @SerializedName("entity_id") val entityId: Long,
+    @SerializedName("local_version") val localVersion: Long,
+    @SerializedName("remote_version") val remoteVersion: Long,
+    val resolution: String  // "remote_wins" | "local_wins" | "conflict"
+)
+
+// Request to resolve a conflict manually
+data class ConflictResolveRequest(
+    @SerializedName("entity_type") val entityType: String,
+    @SerializedName("entity_id") val entityId: Long,
+    val resolution: String  // "accept_local" | "accept_remote"
+)
+
+// Health check response (from /health endpoint)
+data class HealthInfo(
+    val ts: String,
+    val status: String,
+    @SerializedName("db_ok") val dbOk: Boolean,
+    @SerializedName("response_time_ms") val responseTimeMs: Long,
+    val version: String,
+    val uptime: String,
+    @SerializedName("go_version") val goVersion: String,
+    @SerializedName("goroutines") val goroutines: Int,
+    @SerializedName("mem_alloc_mb") val memAllocMb: Long
 )
 

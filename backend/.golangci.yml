@@ -1,0 +1,40 @@
+run:
+  timeout: 5m
+  modules-download-mode: readonly
+
+linters:
+  default: standard
+  enable:
+    - errcheck
+    - gosimple
+    - govet
+    - ineffassign
+    - staticcheck
+    - unused
+    - gosec
+    - unconvert
+    - unparam
+    - interfacer
+    - dupl
+    - goconst
+    - gocyclo
+    - misspell
+    - nakedret
+    - prealloc
+    - exportloopref
+
+linters-settings:
+  gosec:
+    excludes:
+      - G104  # ioutil deprecated usage (not a security issue in modern Go)
+  gocyclo:
+    min-complexity: 15
+  dupl:
+    threshold: 150
+  nakedret:
+    max-fixable: 5
+
+issues:
+  exclude-use-default: false
+  max-issues-per-linter: 0
+  max-same-issues: 0

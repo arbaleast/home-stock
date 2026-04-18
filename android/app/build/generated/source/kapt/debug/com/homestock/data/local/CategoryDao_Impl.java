@@ -48,7 +48,7 @@ public final class CategoryDao_Impl implements CategoryDao {
       @Override
       @NonNull
       protected String createQuery() {
-        return "INSERT OR REPLACE INTO `categories` (`id`,`name`,`createdAt`) VALUES (?,?,?)";
+        return "INSERT OR REPLACE INTO `categories` (`id`,`name`,`createdAt`,`version`) VALUES (?,?,?,?)";
       }
 
       @Override
@@ -65,6 +65,7 @@ public final class CategoryDao_Impl implements CategoryDao {
         } else {
           statement.bindString(3, entity.getCreatedAt());
         }
+        statement.bindLong(4, entity.getVersion());
       }
     };
     this.__deletionAdapterOfCategoryEntity = new EntityDeletionOrUpdateAdapter<CategoryEntity>(__db) {
@@ -256,6 +257,7 @@ public final class CategoryDao_Impl implements CategoryDao {
           final int _cursorIndexOfId = CursorUtil.getColumnIndexOrThrow(_cursor, "id");
           final int _cursorIndexOfName = CursorUtil.getColumnIndexOrThrow(_cursor, "name");
           final int _cursorIndexOfCreatedAt = CursorUtil.getColumnIndexOrThrow(_cursor, "createdAt");
+          final int _cursorIndexOfVersion = CursorUtil.getColumnIndexOrThrow(_cursor, "version");
           final List<CategoryEntity> _result = new ArrayList<CategoryEntity>(_cursor.getCount());
           while (_cursor.moveToNext()) {
             final CategoryEntity _item;
@@ -273,7 +275,9 @@ public final class CategoryDao_Impl implements CategoryDao {
             } else {
               _tmpCreatedAt = _cursor.getString(_cursorIndexOfCreatedAt);
             }
-            _item = new CategoryEntity(_tmpId,_tmpName,_tmpCreatedAt);
+            final long _tmpVersion;
+            _tmpVersion = _cursor.getLong(_cursorIndexOfVersion);
+            _item = new CategoryEntity(_tmpId,_tmpName,_tmpCreatedAt,_tmpVersion);
             _result.add(_item);
           }
           return _result;
@@ -303,6 +307,7 @@ public final class CategoryDao_Impl implements CategoryDao {
           final int _cursorIndexOfId = CursorUtil.getColumnIndexOrThrow(_cursor, "id");
           final int _cursorIndexOfName = CursorUtil.getColumnIndexOrThrow(_cursor, "name");
           final int _cursorIndexOfCreatedAt = CursorUtil.getColumnIndexOrThrow(_cursor, "createdAt");
+          final int _cursorIndexOfVersion = CursorUtil.getColumnIndexOrThrow(_cursor, "version");
           final List<CategoryEntity> _result = new ArrayList<CategoryEntity>(_cursor.getCount());
           while (_cursor.moveToNext()) {
             final CategoryEntity _item;
@@ -320,7 +325,58 @@ public final class CategoryDao_Impl implements CategoryDao {
             } else {
               _tmpCreatedAt = _cursor.getString(_cursorIndexOfCreatedAt);
             }
-            _item = new CategoryEntity(_tmpId,_tmpName,_tmpCreatedAt);
+            final long _tmpVersion;
+            _tmpVersion = _cursor.getLong(_cursorIndexOfVersion);
+            _item = new CategoryEntity(_tmpId,_tmpName,_tmpCreatedAt,_tmpVersion);
+            _result.add(_item);
+          }
+          return _result;
+        } finally {
+          _cursor.close();
+          _statement.release();
+        }
+      }
+    }, $completion);
+  }
+
+  @Override
+  public Object getModifiedSince(final long cursor,
+      final Continuation<? super List<CategoryEntity>> $completion) {
+    final String _sql = "SELECT * FROM categories WHERE version > ? ORDER BY version ASC";
+    final RoomSQLiteQuery _statement = RoomSQLiteQuery.acquire(_sql, 1);
+    int _argIndex = 1;
+    _statement.bindLong(_argIndex, cursor);
+    final CancellationSignal _cancellationSignal = DBUtil.createCancellationSignal();
+    return CoroutinesRoom.execute(__db, false, _cancellationSignal, new Callable<List<CategoryEntity>>() {
+      @Override
+      @NonNull
+      public List<CategoryEntity> call() throws Exception {
+        final Cursor _cursor = DBUtil.query(__db, _statement, false, null);
+        try {
+          final int _cursorIndexOfId = CursorUtil.getColumnIndexOrThrow(_cursor, "id");
+          final int _cursorIndexOfName = CursorUtil.getColumnIndexOrThrow(_cursor, "name");
+          final int _cursorIndexOfCreatedAt = CursorUtil.getColumnIndexOrThrow(_cursor, "createdAt");
+          final int _cursorIndexOfVersion = CursorUtil.getColumnIndexOrThrow(_cursor, "version");
+          final List<CategoryEntity> _result = new ArrayList<CategoryEntity>(_cursor.getCount());
+          while (_cursor.moveToNext()) {
+            final CategoryEntity _item;
+            final long _tmpId;
+            _tmpId = _cursor.getLong(_cursorIndexOfId);
+            final String _tmpName;
+            if (_cursor.isNull(_cursorIndexOfName)) {
+              _tmpName = null;
+            } else {
+              _tmpName = _cursor.getString(_cursorIndexOfName);
+            }
+            final String _tmpCreatedAt;
+            if (_cursor.isNull(_cursorIndexOfCreatedAt)) {
+              _tmpCreatedAt = null;
+            } else {
+              _tmpCreatedAt = _cursor.getString(_cursorIndexOfCreatedAt);
+            }
+            final long _tmpVersion;
+            _tmpVersion = _cursor.getLong(_cursorIndexOfVersion);
+            _item = new CategoryEntity(_tmpId,_tmpName,_tmpCreatedAt,_tmpVersion);
             _result.add(_item);
           }
           return _result;

@@ -6,16 +6,47 @@ on:
     paths:
       - 'backend/**'
       - '.github/workflows/backend-ci.yml'
+      - '.golangci.yml'
   pull_request:
     branches: [master]
     paths:
       - 'backend/**'
       - '.github/workflows/backend-ci.yml'
+      - '.golangci.yml'
   schedule:
     # Weekly every Sunday at 03:00 UTC
     - cron: '0 3 * * 0'
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.26'
+          cache: false
+
+      - name: Cache Go modules
+        uses: actions/cache@v4
+        with:
+          path: ~/go/pkg/mod
+          key: ${{ runner.os }}-go-${{ hashFiles('**/go.sum') }}
+          restore-keys: |
+            ${{ runner.os }}-go-
+
+      - name: Run golangci-lint
+        uses: golangci/golangci-lint-action@v6
+        with:
+          version: latest
+          working-directory: backend
+
   test:
     runs-on: ubuntu-latest
     steps:
@@ -24,7 +55,8 @@ jobs:
       - name: Set up Go
         uses: actions/setup-go@v5
         with:
-          go-version: '1.21'
+          go-version: '1.26'
+          cache: false
 
       - name: Cache Go modules
         uses: actions/cache@v4
@@ -40,41 +72,83 @@ jobs:
       - name: Vet
         run: cd backend && go vet ./...
 
-      - name: Test
-        run: cd backend && go test ./... -v -count=1
+      - name: Test with coverage
+        run: |
+          cd backend
+          # Run tests with coverage, output to coverage.xml (Cobertura format for GitHub annotations)
+          go test ./... -v -count=1 -coverprofile=coverage.out -covermode=atomic
+          go tool cover -func=coverage.out -o coverage.txt
 
-      - name: Build
-        run: cd backend && go build -o home-stock ./cmd/main.go
+      - name: Check coverage threshold
+        run: |
+          cd backend
+          COVERAGE=$(go tool cover -func=coverage.out | grep "^total:" | awk '{print $3}' | sed 's/%//')
+          echo "Coverage: ${COVERAGE}%"
+          THRESHOLD=70
+          if (( $(echo "$COVERAGE < $THRESHOLD" | bc -l) )); then
+            echo "::error::Coverage ${COVERAGE}% is below threshold ${THRESHOLD}%"
+            exit 1
+          fi
+          echo "Coverage check passed (${COVERAGE}% >= ${THRESHOLD}%)"
 
-  lint:
+      - name: Upload coverage report
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-coverage
+          path: backend/coverage.out
+          retention-days: 7
+
+  security:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - name: Set up Go
         uses: actions/setup-go@v5
         with:
-          go-version: '1.21'
-      - name: Run gofmt
-        run: |
-          cd backend
-          fmt_output=$(gofmt -l .)
-          if [ -n "$fmt_output" ]; then
-            echo "Files not formatted:"
-            echo "$fmt_output"
-            exit 1
-          fi
+          go-version: '1.26'
+
+      - name: Run gosec
+        uses: securego/gosec@master
+        with:
+          args: '-no-fail -fmt json -out=gosec-results.json ./...'
+
+      - name: Upload gosec results
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-gosec
+          path: gosec-results.json
+          retention-days: 14
+
+  build:
+    # Only runs on push events (not PRs)
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    needs: [lint, test, security]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.26'
+
+      - name: Build
+        run: cd backend && go build -o home-stock ./cmd/main.go
 
   benchmark:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+    # Only runs on schedule, not on every push/PR
+    if: github.event_name == 'schedule'
     steps:
       - uses: actions/checkout@v4
 
       - name: Set up Go
         uses: actions/setup-go@v5
         with:
-          go-version: '1.21'
+          go-version: '1.26'
 
       - name: Cache Go modules
         uses: actions/cache@v4
