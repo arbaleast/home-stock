@@ -2,10 +2,15 @@ package com.homestock.ui.screens.settings
 
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.os.LocaleListCompat
+import android.content.Intent
+import android.net.Uri
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Category
+import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.Language
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.BarChart
@@ -15,12 +20,15 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.homestock.R
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.homestock.data.UpdateCheckResult
+import com.homestock.data.UpdateService
 import com.homestock.data.repository.SettingsRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -32,12 +40,21 @@ import javax.inject.Inject
 data class SettingsUiState(
     val serverUrl: String = SettingsRepository.DEFAULT_URL,
     val language: String = SettingsRepository.LANG_ZH,
-    val showUrlDialog: Boolean = false
+    val showUrlDialog: Boolean = false,
+    val appVersion: String = "",
+    val isCheckingUpdate: Boolean = false,
+    val showUpdateDialog: Boolean = false,
+    val updateAvailable: Boolean = false,
+    val latestVersion: String = "",
+    val releaseNotes: String = "",
+    val releaseUrl: String = "",
+    val updateError: String = ""
 )
 
 @HiltViewModel
 class SettingsViewModel @Inject constructor(
-    private val settingsRepository: SettingsRepository
+    private val settingsRepository: SettingsRepository,
+    private val updateService: UpdateService
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(SettingsUiState())
@@ -54,6 +71,7 @@ class SettingsViewModel @Inject constructor(
                 _uiState.value = _uiState.value.copy(language = lang)
             }
         }
+        checkForUpdate()
     }
 
     fun showUrlDialog() {
@@ -75,6 +93,34 @@ class SettingsViewModel @Inject constructor(
         viewModelScope.launch {
             settingsRepository.setLanguage(lang)
         }
+    }
+
+    fun checkForUpdate() {
+        viewModelScope.launch {
+            _uiState.value = _uiState.value.copy(isCheckingUpdate = true, updateError = "")
+            when (val result = updateService.checkForBackendUpdate()) {
+                is UpdateCheckResult.Success -> {
+                    _uiState.value = _uiState.value.copy(
+                        isCheckingUpdate = false,
+                        showUpdateDialog = result.updateInfo.hasUpdate,
+                        updateAvailable = result.updateInfo.hasUpdate,
+                        latestVersion = result.updateInfo.latestVersion,
+                        releaseNotes = result.updateInfo.releaseNotes,
+                        releaseUrl = result.updateInfo.releaseUrl
+                    )
+                }
+                is UpdateCheckResult.Error -> {
+                    _uiState.value = _uiState.value.copy(
+                        isCheckingUpdate = false,
+                        updateError = result.message
+                    )
+                }
+            }
+        }
+    }
+
+    fun hideUpdateDialog() {
+        _uiState.value = _uiState.value.copy(showUpdateDialog = false)
     }
 }
 
@@ -198,12 +244,32 @@ fun SettingsScreen(
                     onNavigateToBatchImport()
                 }
             )
+
+            Divider()
+
+            ListItem(
+                headlineContent = { Text(stringResource(R.string.settings_check_update)) },
+                supportingContent = { Text("${uiState.appVersion}. ${if (uiState.isCheckingUpdate) stringResource(R.string.settings_checking) else ""}") },
+                leadingContent = {
+                    if (uiState.isCheckingUpdate) {
+                        CircularProgressIndicator(
+                            modifier = Modifier.size(24.dp),
+                            strokeWidth = 2.dp
+                        )
+                    } else {
+                        Icon(Icons.Default.Download, contentDescription = null)
+                    }
+                },
+                modifier = Modifier.clickable {
+                    viewModel.checkForUpdate()
+                }
+            )
         }
 
         Spacer(modifier = Modifier.weight(1f))
 
         Text(
-            text = "HomeStock v0.1.0",
+            text = "HomeStock v${uiState.appVersion}",
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier
@@ -234,6 +300,44 @@ fun SettingsScreen(
             dismissButton = {
                 TextButton(onClick = { viewModel.hideUrlDialog() }) {
                     Text("Cancel")
+                }
+            }
+        )
+    }
+
+    if (uiState.showUpdateDialog) {
+        val context = LocalContext.current
+        AlertDialog(
+            onDismissRequest = { viewModel.hideUpdateDialog() },
+            title = { Text(stringResource(R.string.update_available)) },
+            text = {
+                Column(
+                    modifier = Modifier.verticalScroll(rememberScrollState())
+                ) {
+                    Text(
+                        stringResource(R.string.update_message, uiState.latestVersion, uiState.appVersion)
+                    )
+                    if (uiState.releaseNotes.isNotBlank()) {
+                        Spacer(modifier = Modifier.height(12.dp))
+                        Text(
+                            text = uiState.releaseNotes.take(500),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    val intent = Intent(Intent.ACTION_VIEW, Uri.parse(uiState.releaseUrl))
+                    context.startActivity(intent)
+                }) {
+                    Text(stringResource(R.string.update_download))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { viewModel.hideUpdateDialog() }) {
+                    Text(stringResource(R.string.update_later))
                 }
             }
         )

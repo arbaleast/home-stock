@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.ui.Modifier
+import com.homestock.data.UpdateService
 import com.homestock.data.repository.HomeStockRepository
 import com.homestock.data.repository.SettingsRepository
 import com.homestock.ui.navigation.HomeStockNavHost
@@ -29,6 +30,9 @@ class MainActivity : AppCompatActivity() {
     @Inject
     lateinit var homeStockRepository: HomeStockRepository
 
+    @Inject
+    lateinit var updateService: UpdateService
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
@@ -39,6 +43,15 @@ class MainActivity : AppCompatActivity() {
         CoroutineScope(Dispatchers.IO).launch {
             val result = homeStockRepository.sync()
             android.util.Log.d("HomeStock", "Sync result: $result")
+        }
+
+        // Auto check for updates on startup (silent - user can view in Settings)
+        CoroutineScope(Dispatchers.IO).launch {
+            try {
+                updateService.checkForBackendUpdate()
+            } catch (e: Exception) {
+                android.util.Log.d("HomeStock", "Update check failed: ${e.message}")
+            }
         }
 
         setContent {
