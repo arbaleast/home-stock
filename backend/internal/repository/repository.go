@@ -714,16 +714,16 @@ func (r *Repository) GetItemForShoppingList(itemID int64) (*ItemForShoppingList,
 }
 
 type ManualShoppingItem struct {
-	ID              int64
-	ItemID          int64
-	Name            string
-	Unit            string
-	CategoryName    string
-	CurrentQty      float64
-	RecommendedQty  float64
-	IsPurchased     bool
-	Notes           string
-	CreatedAt       string
+	ID             int64
+	ItemID         int64
+	Name           string
+	Unit           string
+	CategoryName   string
+	CurrentQty     float64
+	RecommendedQty float64
+	IsPurchased    bool
+	Notes          string
+	CreatedAt      string
 }
 
 type ItemForShoppingList struct {

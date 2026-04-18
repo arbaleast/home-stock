@@ -10,15 +10,15 @@ import (
 )
 
 type HealthStatus struct {
-	Ts          string  `json:"ts"`
-	Status      string  `json:"status"`
-	DBOK        bool    `json:"db_ok"`
-	ResponseMs int64   `json:"response_time_ms"`
-	Version     string  `json:"version"`
-	Uptime      string  `json:"uptime"`
-	GoVersion   string  `json:"go_version"`
+	Ts           string `json:"ts"`
+	Status       string `json:"status"`
+	DBOK         bool   `json:"db_ok"`
+	ResponseMs   int64  `json:"response_time_ms"`
+	Version      string `json:"version"`
+	Uptime       string `json:"uptime"`
+	GoVersion    string `json:"go_version"`
 	NumGoroutine int    `json:"goroutines"`
-	MemAllocMB  uint64  `json:"mem_alloc_mb"`
+	MemAllocMB   uint64 `json:"mem_alloc_mb"`
 }
 
 const LogPath = "/tmp/homestock-health.log"
@@ -29,11 +29,11 @@ var startTime = time.Now()
 func Check(db *sql.DB) *HealthStatus {
 	checkStart := time.Now()
 	s := &HealthStatus{
-		Ts:       time.Now().Format("2006-01-02T15:04:05Z07:00"),
-		Status:   "ok",
-		DBOK:     true,
-		Version:  Version,
-		Uptime:   time.Since(startTime).Round(time.Second).String(),
+		Ts:        time.Now().Format("2006-01-02T15:04:05Z07:00"),
+		Status:    "ok",
+		DBOK:      true,
+		Version:   Version,
+		Uptime:    time.Since(startTime).Round(time.Second).String(),
 		GoVersion: runtime.Version(),
 	}
 

@@ -171,8 +171,8 @@ func initSchema(db *sql.DB) error {
 }
 
 const (
-	backupDir  = "/vol1/1000/backups/homestock"
-	nasMount   = "/mnt/fnos_backups/homestock"
+	backupDir = "/vol1/1000/backups/homestock"
+	nasMount  = "/mnt/fnos_backups/homestock"
 )
 
 func startAutoBackup(db *sql.DB, logger *slog.Logger) {

@@ -36,23 +36,23 @@ type Inventory struct {
 }
 
 type ConsumptionRecord struct {
-	ID          int64     `json:"id"`
-	ItemID      int64     `json:"item_id"`
-	ItemName    string    `json:"item_name"`
-	Quantity    float64   `json:"quantity"`
-	RecordType  string    `json:"record_type"` // "purchase" or "consume"
-	RecordDate  string    `json:"record_date"`
-	ExpiryDate  string    `json:"expiry_date,omitempty"`
-	CreatedAt   time.Time `json:"created_at"`
+	ID         int64     `json:"id"`
+	ItemID     int64     `json:"item_id"`
+	ItemName   string    `json:"item_name"`
+	Quantity   float64   `json:"quantity"`
+	RecordType string    `json:"record_type"` // "purchase" or "consume"
+	RecordDate string    `json:"record_date"`
+	ExpiryDate string    `json:"expiry_date,omitempty"`
+	CreatedAt  time.Time `json:"created_at"`
 }
 
 // Request/Response types
 
 type AddInventoryRequest struct {
-	Barcode     string `json:"barcode" binding:"required"`
-	Quantity    int    `json:"quantity" binding:"required,gt=0"`
-	RecordDate  string `json:"record_date" binding:"required"`
-	ExpiryDate  string `json:"expiry_date"` // optional override; if omitted, calculated from item.expiry_days
+	Barcode    string `json:"barcode" binding:"required"`
+	Quantity   int    `json:"quantity" binding:"required,gt=0"`
+	RecordDate string `json:"record_date" binding:"required"`
+	ExpiryDate string `json:"expiry_date"` // optional override; if omitted, calculated from item.expiry_days
 }
 
 // AddInventoryByItemRequest is like AddInventoryRequest but uses itemId instead of barcode.
@@ -113,15 +113,15 @@ type ForecastResponse struct {
 }
 
 type ExpiryAlert struct {
-	ItemID      int64   `json:"item_id"`
-	Name        string  `json:"name"`
-	Barcode     string  `json:"barcode"`
-	Category    string  `json:"category"`
-	ExpiryDate  string  `json:"expiry_date"`
-	DaysLeft    int     `json:"days_left"`
-	Quantity    float64 `json:"quantity"`
-	RecordID    int64   `json:"record_id,omitempty"`
-	Status      string  `json:"status"` // "expired", "critical" (<=3 days), "warning" (<=7 days)
+	ItemID     int64   `json:"item_id"`
+	Name       string  `json:"name"`
+	Barcode    string  `json:"barcode"`
+	Category   string  `json:"category"`
+	ExpiryDate string  `json:"expiry_date"`
+	DaysLeft   int     `json:"days_left"`
+	Quantity   float64 `json:"quantity"`
+	RecordID   int64   `json:"record_id,omitempty"`
+	Status     string  `json:"status"` // "expired", "critical" (<=3 days), "warning" (<=7 days)
 }
 
 type ExpiryAlertsResponse struct {
@@ -203,7 +203,7 @@ type ShoppingItem struct {
 	AvgDailyConsume float64 `json:"avg_daily_consume"`
 	RecommendedQty  float64 `json:"recommended_qty"` // threshold + avg*days - current
 	DaysUntilEmpty  int     `json:"days_until_empty"`
-	Priority        string  `json:"priority"` // high/medium/low
+	Priority        string  `json:"priority"`  // high/medium/low
 	IsManual        bool    `json:"is_manual"` // true if added manually
 	Notes           string  `json:"notes"`
 }

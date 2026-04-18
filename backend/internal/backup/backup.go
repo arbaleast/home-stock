@@ -11,19 +11,19 @@ import (
 )
 
 type ExportedData struct {
-	Version           string                    `json:"version"`
-	ExportedAt        string                    `json:"exported_at"`
-	Categories        []model.Category          `json:"categories"`
-	Items             []model.Item              `json:"items"`
-	Inventory         []model.Inventory         `json:"inventory"`
+	Version            string                    `json:"version"`
+	ExportedAt         string                    `json:"exported_at"`
+	Categories         []model.Category          `json:"categories"`
+	Items              []model.Item              `json:"items"`
+	Inventory          []model.Inventory         `json:"inventory"`
 	ConsumptionRecords []model.ConsumptionRecord `json:"consumption_records"`
 }
 
 type BackupResult struct {
-	CategoryCount int `json:"category_count"`
-	ItemCount     int `json:"item_count"`
+	CategoryCount  int `json:"category_count"`
+	ItemCount      int `json:"item_count"`
 	InventoryCount int `json:"inventory_count"`
-	RecordCount   int `json:"record_count"`
+	RecordCount    int `json:"record_count"`
 }
 
 func Export(db *sql.DB) (*ExportedData, error) {
@@ -117,10 +117,10 @@ func ExportToFile(db *sql.DB, path string) (*BackupResult, error) {
 		return nil, err
 	}
 	return &BackupResult{
-		CategoryCount: len(data.Categories),
-		ItemCount:     len(data.Items),
+		CategoryCount:  len(data.Categories),
+		ItemCount:      len(data.Items),
 		InventoryCount: len(data.Inventory),
-		RecordCount:   len(data.ConsumptionRecords),
+		RecordCount:    len(data.ConsumptionRecords),
 	}, nil
 }
 
@@ -190,10 +190,10 @@ func Import(db *sql.DB, data *ExportedData) (*BackupResult, error) {
 	}
 
 	return &BackupResult{
-		CategoryCount: len(data.Categories),
-		ItemCount:     len(data.Items),
+		CategoryCount:  len(data.Categories),
+		ItemCount:      len(data.Items),
 		InventoryCount: len(data.Inventory),
-		RecordCount:   len(data.ConsumptionRecords),
+		RecordCount:    len(data.ConsumptionRecords),
 	}, nil
 }
 

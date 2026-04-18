@@ -414,13 +414,13 @@ func (s *Service) GetShoppingList(days int) (*model.ShoppingListResponse, error)
 // AddShoppingListItem adds a manual item to the shopping list.
 func (s *Service) AddShoppingListItem(req *model.AddShoppingListItemRequest) error {
 	item := &repository.ManualShoppingItem{
-		ItemID:          req.ItemID,
-		Name:            req.Name,
-		Unit:            req.Unit,
-		CategoryName:    req.CategoryName,
-		CurrentQty:      req.CurrentQty,
+		ItemID:         req.ItemID,
+		Name:           req.Name,
+		Unit:           req.Unit,
+		CategoryName:   req.CategoryName,
+		CurrentQty:     req.CurrentQty,
 		RecommendedQty: req.RecommendedQty,
-		Notes:           req.Notes,
+		Notes:          req.Notes,
 	}
 	return s.repo.AddShoppingListItem(item)
 }
@@ -434,5 +434,3 @@ func (s *Service) GetItemForShoppingList(itemID int64) (*repository.ItemForShopp
 func (s *Service) DeleteShoppingListItem(id int64) error {
 	return s.repo.DeleteShoppingListItem(id)
 }
-
-

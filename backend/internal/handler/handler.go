@@ -14,16 +14,16 @@ import (
 	"github.com/gin-gonic/gin"
 
 	"home-stock/internal/backup"
-	"home-stock/internal/monitor"
 	"home-stock/internal/model"
+	"home-stock/internal/monitor"
 	"home-stock/internal/productdb"
 	"home-stock/internal/repository"
 	"home-stock/internal/service"
 )
 
 type Handler struct {
-	repo     *repository.Repository
-	svc      *service.Service
+	repo *repository.Repository
+	svc  *service.Service
 }
 
 func New(repo *repository.Repository, svc *service.Service) *Handler {
@@ -445,12 +445,12 @@ func (h *Handler) GetItemForShoppingList(c *gin.Context) {
 		recommended = 1
 	}
 	c.JSON(http.StatusOK, gin.H{
-		"item_id":          item.ItemID,
-		"name":             item.Name,
-		"brand":            item.Brand,
-		"category_name":    item.CategoryName,
-		"unit":             item.Unit,
-		"current_qty":      item.CurrentQty,
+		"item_id":         item.ItemID,
+		"name":            item.Name,
+		"brand":           item.Brand,
+		"category_name":   item.CategoryName,
+		"unit":            item.Unit,
+		"current_qty":     item.CurrentQty,
 		"recommended_qty": recommended,
 	})
 }
