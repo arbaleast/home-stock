@@ -128,6 +128,15 @@ dependencies {
     testImplementation("androidx.test:core:1.5.0")
     testImplementation("org.robolectric:robolectric:4.11")
     testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3")
+    testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.7.3")
+    testImplementation("org.mockito.kotlin:mockito-kotlin:4.1.0") {
+        because("tests require mockito-kotlin 4.x API (mockito 5.x incompatible)")
+    }
+    testImplementation("org.mockito:mockito-inline:4.5.1") {
+        because("Mockito 4.x requires inline mock maker for mocking final classes")
+    }
+    testImplementation("androidx.arch.core:core-testing:2.2.0")
+    testImplementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.6.2")
     androidTestImplementation("androidx.test.ext:junit:1.1.5")
     androidTestImplementation("androidx.test.espresso:espresso-core:3.5.1")
     androidTestImplementation(platform("androidx.compose:compose-bom:2023.10.01"))
@@ -138,4 +147,24 @@ dependencies {
 
 kapt {
     correctErrorTypes = true
+}
+
+// Release signing config — ANDROID_KEYSTORE_PATH set by CI triggers this
+val keystorePath = System.getenv("ANDROID_KEYSTORE_PATH")
+if (keystorePath != null) {
+    android {
+        signingConfigs {
+            create("release") {
+                storeFile = file(keystorePath)
+                storePassword = System.getenv("ANDROID_KEYSTORE_PASSWORD") ?: ""
+                keyAlias = System.getenv("ANDROID_KEY_ALIAS") ?: ""
+                keyPassword = System.getenv("ANDROID_KEY_PASSWORD") ?: ""
+            }
+        }
+        buildTypes {
+            getByName("release") {
+                signingConfig = signingConfigs.getByName("release")
+            }
+        }
+    }
 }
