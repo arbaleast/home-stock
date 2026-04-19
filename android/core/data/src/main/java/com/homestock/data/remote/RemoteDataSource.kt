@@ -1,5 +1,7 @@
 package com.homestock.data.remote
 
+import com.homestock.data.api.BackupData
+import com.homestock.data.api.BackupResult
 import com.homestock.data.api.HomeStockApi
 import com.homestock.data.model.*
 import javax.inject.Inject
@@ -111,6 +113,17 @@ class RemoteDataSource @Inject constructor(
     suspend fun batchImportItems(req: BatchImportRequest): BatchImportResult? {
         val resp = api.batchImportItems(req)
         return if (resp.isSuccessful) resp.body() else null
+    }
+
+    // --- Backup & Restore ---
+    suspend fun exportBackup(): Result<BackupData> = safeApi {
+        val resp = api.exportBackup()
+        if (resp.isSuccessful) resp.body()!! else throw Exception("导出失败: ${resp.code()}")
+    }
+
+    suspend fun importBackup(data: BackupData): Result<BackupResult> = safeApi {
+        val resp = api.importBackup(data)
+        if (resp.isSuccessful) resp.body()!! else throw Exception("导入失败: ${resp.code()}")
     }
 
     private suspend fun <T> safeApi(block: suspend () -> T): Result<T> {

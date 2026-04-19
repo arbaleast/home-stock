@@ -1,5 +1,6 @@
 package com.homestock.data.api
 
+import com.google.gson.annotations.SerializedName
 import com.homestock.data.model.*
 import retrofit2.Response
 import retrofit2.http.*
@@ -90,7 +91,37 @@ interface HomeStockApi {
 
     @GET("health")
     suspend fun healthCheck(): Response<HealthInfo>
+
+    // Backup & Restore
+    @GET("backup/export")
+    suspend fun exportBackup(): Response<BackupData>
+
+    @POST("backup/import")
+    suspend fun importBackup(@Body data: BackupData): Response<BackupResult>
 }
+
+data class BackupData(
+    val version: String = "1.0",
+    val exported_at: String = "",
+    val categories: List<Category> = emptyList(),
+    val items: List<Item> = emptyList(),
+    val inventory: List<BackupInventory> = emptyList(),
+    val consumption_records: List<ConsumptionRecord> = emptyList()
+)
+
+data class BackupInventory(
+    val id: Long,
+    @SerializedName("item_id") val itemId: Long,
+    val quantity: Double,
+    @SerializedName("updated_at") val updatedAt: String
+)
+
+data class BackupResult(
+    @SerializedName("category_count") val category_count: Int = 0,
+    @SerializedName("item_count") val item_count: Int = 0,
+    @SerializedName("inventory_count") val inventory_count: Int = 0,
+    @SerializedName("record_count") val record_count: Int = 0
+)
 
 data class HealthInfo(
     val ts: String?,

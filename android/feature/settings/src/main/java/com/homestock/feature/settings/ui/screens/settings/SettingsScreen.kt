@@ -2,6 +2,7 @@ package com.homestock.feature.settings.ui.screens.settings
 
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.os.LocaleListCompat
+import android.app.Activity
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.clickable
@@ -16,6 +17,8 @@ import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.BarChart
 import androidx.compose.material.icons.filled.ShoppingCart
 import androidx.compose.material.icons.filled.Upload
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -26,16 +29,32 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.google.gson.Gson
 import com.homestock.data.UpdateCheckResult
 import com.homestock.data.UpdateService
+import com.homestock.data.api.BackupData
+import com.homestock.data.api.BackupResult
+import com.homestock.data.repository.HomeStockRepository
 import com.homestock.data.repository.SettingsRepository
 import com.homestock.feature.settings.R
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import java.util.Locale
 import javax.inject.Inject
+
+data class BackupUiState(
+    val isExporting: Boolean = false,
+    val isImporting: Boolean = false,
+    val exportResult: BackupData? = null,
+    val exportError: String? = null,
+    val importResult: BackupResult? = null,
+    val importError: String? = null,
+    val showExportSuccess: Boolean = false,
+    val showImportSuccess: Boolean = false
+)
 
 data class SettingsUiState(
     val serverUrl: String = SettingsRepository.DEFAULT_URL,
@@ -48,13 +67,15 @@ data class SettingsUiState(
     val latestVersion: String = "",
     val releaseNotes: String = "",
     val releaseUrl: String = "",
-    val updateError: String = ""
+    val updateError: String = "",
+    val backupState: BackupUiState = BackupUiState()
 )
 
 @HiltViewModel
 class SettingsViewModel @Inject constructor(
     private val settingsRepository: SettingsRepository,
-    private val updateService: UpdateService
+    private val updateService: UpdateService,
+    private val homeStockRepository: HomeStockRepository
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(SettingsUiState())
@@ -122,6 +143,41 @@ class SettingsViewModel @Inject constructor(
     fun hideUpdateDialog() {
         _uiState.value = _uiState.value.copy(showUpdateDialog = false)
     }
+
+    // --- Backup & Restore ---
+    fun exportBackup() {
+        viewModelScope.launch {
+            _uiState.update { it.copy(backupState = it.backupState.copy(isExporting = true, exportError = null, showExportSuccess = false)) }
+            val result = homeStockRepository.exportBackup()
+            result.fold(
+                onSuccess = { data ->
+                    _uiState.update { it.copy(backupState = it.backupState.copy(isExporting = false, exportResult = data, showExportSuccess = true)) }
+                },
+                onFailure = { e ->
+                    _uiState.update { it.copy(backupState = it.backupState.copy(isExporting = false, exportError = e.message)) }
+                }
+            )
+        }
+    }
+
+    fun importBackup(data: BackupData) {
+        viewModelScope.launch {
+            _uiState.update { it.copy(backupState = it.backupState.copy(isImporting = true, importError = null, showImportSuccess = false)) }
+            val result = homeStockRepository.importBackup(data)
+            result.fold(
+                onSuccess = { res ->
+                    _uiState.update { it.copy(backupState = it.backupState.copy(isImporting = false, importResult = res, showImportSuccess = true)) }
+                },
+                onFailure = { e ->
+                    _uiState.update { it.copy(backupState = it.backupState.copy(isImporting = false, importError = e.message)) }
+                }
+            )
+        }
+    }
+
+    fun clearBackupState() {
+        _uiState.update { it.copy(backupState = BackupUiState()) }
+    }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -149,6 +205,58 @@ fun SettingsScreen(
             else -> Locale.SIMPLIFIED_CHINESE
         }
         AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(locale.toLanguageTag()))
+    }
+
+    // File picker for import
+    val gson = Gson()
+    val context = LocalContext.current
+    val filePickerLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.OpenDocument()
+    ) { uri ->
+        if (uri != null) {
+            try {
+                val json = context.contentResolver.openInputStream(uri)?.bufferedReader()?.use { it.readText() }
+                if (json != null) {
+                    val data = gson.fromJson(json, BackupData::class.java)
+                    viewModel.importBackup(data)
+                }
+            } catch (e: Exception) {
+                // error handled by viewModel
+            }
+        }
+    }
+
+    // File creator for export
+    val fileCreatorLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.CreateDocument("application/json")
+    ) { uri ->
+        if (uri != null) {
+            val data = uiState.backupState.exportResult
+            if (data != null) {
+                try {
+                    val json = gson.toJson(data)
+                    context.contentResolver.openOutputStream(uri)?.use { it.write(json.toByteArray()) }
+                    viewModel.clearBackupState()
+                } catch (e: Exception) {
+                    // error handled by viewModel
+                }
+            }
+        }
+    }
+
+    // Auto-trigger save dialog when export succeeds
+    LaunchedEffect(uiState.backupState.showExportSuccess) {
+        if (uiState.backupState.showExportSuccess && uiState.backupState.exportResult != null) {
+            fileCreatorLauncher.launch("homestock_backup_${System.currentTimeMillis()}.json")
+        }
+    }
+
+    // Auto-dismiss success when import succeeds
+    LaunchedEffect(uiState.backupState.showImportSuccess) {
+        if (uiState.backupState.showImportSuccess) {
+            kotlinx.coroutines.delay(2000)
+            viewModel.clearBackupState()
+        }
     }
 
     Column(modifier = Modifier.fillMaxSize()) {
@@ -264,6 +372,60 @@ fun SettingsScreen(
                     viewModel.checkForUpdate()
                 }
             )
+
+            Divider()
+
+            // Backup & Restore section
+            ListItem(
+                headlineContent = { Text("导出备份") },
+                supportingContent = { Text("将所有数据导出为 JSON 文件") },
+                leadingContent = {
+                    if (uiState.backupState.isExporting) {
+                        CircularProgressIndicator(modifier = Modifier.size(24.dp), strokeWidth = 2.dp)
+                    } else {
+                        Icon(Icons.Default.Download, contentDescription = null)
+                    }
+                },
+                modifier = Modifier.clickable {
+                    if (!uiState.backupState.isExporting) {
+                        viewModel.exportBackup()
+                    }
+                }
+            )
+
+            ListItem(
+                headlineContent = { Text("导入备份") },
+                supportingContent = { Text("从 JSON 文件恢复数据") },
+                leadingContent = {
+                    if (uiState.backupState.isImporting) {
+                        CircularProgressIndicator(modifier = Modifier.size(24.dp), strokeWidth = 2.dp)
+                    } else {
+                        Icon(Icons.Default.Upload, contentDescription = null)
+                    }
+                },
+                modifier = Modifier.clickable {
+                    if (!uiState.backupState.isImporting) {
+                        filePickerLauncher.launch(arrayOf("application/json"))
+                    }
+                }
+            )
+
+            if (uiState.backupState.exportError != null) {
+                Text(
+                    text = "导出失败: ${uiState.backupState.exportError}",
+                    color = MaterialTheme.colorScheme.error,
+                    style = MaterialTheme.typography.bodySmall,
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)
+                )
+            }
+            if (uiState.backupState.importError != null) {
+                Text(
+                    text = "导入失败: ${uiState.backupState.importError}",
+                    color = MaterialTheme.colorScheme.error,
+                    style = MaterialTheme.typography.bodySmall,
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)
+                )
+            }
         }
 
         Spacer(modifier = Modifier.weight(1f))

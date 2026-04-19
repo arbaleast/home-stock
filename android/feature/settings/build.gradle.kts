@@ -64,5 +64,6 @@ dependencies {
     androidTestImplementation(libs.androidx.test.espresso.core)
     implementation(libs.androidx.appcompat)
     implementation(libs.kotlinx.coroutines.play.services)
+    implementation("com.google.code.gson:gson:2.10.1")
 }
 

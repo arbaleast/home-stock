@@ -1,5 +1,7 @@
 package com.homestock.data.repository
 
+import com.homestock.data.api.BackupData
+import com.homestock.data.api.BackupResult
 import com.homestock.data.local.*
 import com.homestock.data.model.*
 import com.homestock.data.sync.SyncManager
@@ -14,9 +16,22 @@ import javax.inject.Singleton
 
 @Singleton
 class HomeStockRepository @Inject constructor(
-    private val syncManager: SyncManager
+    private val syncManager: SyncManager,
+    private val remoteDataSource: com.homestock.data.remote.RemoteDataSource
 ) {
     private val dateFormatter = DateTimeFormatter.ISO_LOCAL_DATE
+
+    // Backup & Restore (bypass normal sync)
+    suspend fun exportBackup(): Result<BackupData> = remoteDataSource.exportBackup()
+
+    suspend fun importBackup(data: BackupData): Result<BackupResult> {
+        val result = remoteDataSource.importBackup(data)
+        if (result.isSuccess) {
+            // After import, force a full sync to pull the new data
+            syncManager.fullSync()
+        }
+        return result
+    }
 
     fun getCategories(): Flow<List<Category>> = syncManager.getCategoriesLocalFlow().map { list -> list.map { it.toModel() } }
 
