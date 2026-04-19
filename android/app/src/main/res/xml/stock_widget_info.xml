@@ -9,4 +9,4 @@
     android:resizeMode="horizontal|vertical"
     android:widgetCategory="home_screen"
     android:previewLayout="@layout/widget_stock"
-    android:description="@string/app_name" />
+    android:description="@string/widget_description" />

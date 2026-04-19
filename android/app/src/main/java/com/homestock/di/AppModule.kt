@@ -128,7 +128,10 @@ object NetworkModule {
 object RepositoryModule {
     @Provides
     @Singleton
-    fun provideRepository(syncManager: SyncManager): HomeStockRepository {
-        return HomeStockRepository(syncManager)
+    fun provideRepository(
+        syncManager: SyncManager,
+        remoteDataSource: com.homestock.data.remote.RemoteDataSource
+    ): HomeStockRepository {
+        return HomeStockRepository(syncManager, remoteDataSource)
     }
 }

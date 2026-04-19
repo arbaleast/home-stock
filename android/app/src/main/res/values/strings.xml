@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">HomeStock</string>
+    <string name="widget_description">HomeStock 库存监控</string>
     <!-- Navigation -->
     <string name="nav_inventory">库存</string>
     <string name="nav_scan">扫码</string>
