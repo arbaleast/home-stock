@@ -38,6 +38,7 @@ class LocalDataSource @Inject constructor(
     fun getInventoryByCategoryFlow(categoryId: Long): Flow<List<ItemWithInventoryEntity>> = inventoryDao.getByCategory(categoryId)
     suspend fun getInventoryByItemId(itemId: Long): InventoryEntity? = inventoryDao.getByItemId(itemId)
     suspend fun upsertInventory(entity: InventoryEntity) = inventoryDao.upsert(entity)
+    suspend fun upsertInventories(entities: List<InventoryEntity>) = inventoryDao.upsertAll(entities)
     suspend fun deleteAllInventory() = inventoryDao.deleteAll()
     suspend fun upsertInventory(itemId: Long, quantity: Double, updatedAt: String) {
         val existing = inventoryDao.getByItemId(itemId)

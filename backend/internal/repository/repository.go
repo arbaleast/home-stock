@@ -26,8 +26,15 @@ func (r *Repository) BeginTx() (*sql.Tx, error) {
 
 // Category operations
 
-func (r *Repository) GetCategories() ([]model.Category, error) {
-	rows, err := r.db.Query("SELECT id, name, created_at FROM categories ORDER BY id")
+func (r *Repository) GetCategories(since string) ([]model.Category, error) {
+	query := "SELECT id, name, created_at FROM categories"
+	var args []interface{}
+	if since != "" {
+		query += " WHERE created_at > ?"
+		args = append(args, since)
+	}
+	query += " ORDER BY id"
+	rows, err := r.db.Query(query, args...)
 	if err != nil {
 		return nil, err
 	}
@@ -77,13 +84,28 @@ func (r *Repository) GetCategoryByID(id int64) (*model.Category, error) {
 
 // Item operations
 
-func (r *Repository) GetItems(categoryID *int64) ([]model.Item, error) {
+func (r *Repository) GetItems(categoryID *int64, since string) ([]model.Item, error) {
 	var rows *sql.Rows
 	var err error
 	if categoryID != nil {
-		rows, err = r.db.Query("SELECT id, barcode, name, brand, category_id, unit, threshold, expiry_days, created_at, updated_at FROM items WHERE category_id = ? ORDER BY name", *categoryID)
+		query := "SELECT id, barcode, name, brand, category_id, unit, threshold, expiry_days, created_at, updated_at FROM items WHERE category_id = ?"
+		var args []interface{}
+		args = append(args, *categoryID)
+		if since != "" {
+			query += " AND updated_at > ?"
+			args = append(args, since)
+		}
+		query += " ORDER BY name"
+		rows, err = r.db.Query(query, args...)
 	} else {
-		rows, err = r.db.Query("SELECT id, barcode, name, brand, category_id, unit, threshold, expiry_days, created_at, updated_at FROM items ORDER BY name")
+		query := "SELECT id, barcode, name, brand, category_id, unit, threshold, expiry_days, created_at, updated_at FROM items"
+		var args []interface{}
+		if since != "" {
+			query += " WHERE updated_at > ?"
+			args = append(args, since)
+		}
+		query += " ORDER BY name"
+		rows, err = r.db.Query(query, args...)
 	}
 	if err != nil {
 		return nil, err
@@ -227,7 +249,7 @@ func (r *Repository) SetInventoryQuantity(itemID int64, qty float64) error {
 	return err
 }
 
-func (r *Repository) GetItemsWithInventory(categoryID *int64, lowStockOnly bool) ([]model.ItemWithInventory, error) {
+func (r *Repository) GetItemsWithInventory(categoryID *int64, lowStockOnly bool, since string) ([]model.ItemWithInventory, error) {
 	query := `
 		SELECT i.id, i.barcode, i.name, i.brand, i.category_id, i.unit, i.threshold, i.expiry_days, i.created_at, i.updated_at,
 		       c.name, COALESCE(inv.quantity, 0)
@@ -243,6 +265,10 @@ func (r *Repository) GetItemsWithInventory(categoryID *int64, lowStockOnly bool)
 	}
 	if lowStockOnly {
 		query += " AND COALESCE(inv.quantity, 0) <= i.threshold"
+	}
+	if since != "" {
+		query += " AND i.updated_at > ?"
+		args = append(args, since)
 	}
 	query += " ORDER BY i.name"
 

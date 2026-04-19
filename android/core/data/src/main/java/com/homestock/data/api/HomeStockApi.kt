@@ -6,7 +6,7 @@ import retrofit2.http.*
 
 interface HomeStockApi {
     @GET("categories")
-    suspend fun getCategories(): Response<List<Category>>
+    suspend fun getCategories(@Query("since") since: String? = null): Response<List<Category>>
 
     @POST("categories")
     suspend fun createCategory(@Body req: CreateCategoryRequest): Response<Category>
@@ -18,7 +18,10 @@ interface HomeStockApi {
     suspend fun deleteCategory(@Path("id") id: Long): Response<OkResponse>
 
     @GET("items")
-    suspend fun getItems(@Query("category_id") categoryId: Long? = null): Response<List<Item>>
+    suspend fun getItems(
+        @Query("category_id") categoryId: Long? = null,
+        @Query("since") since: String? = null
+    ): Response<List<Item>>
 
     @GET("items/barcode/{barcode}")
     suspend fun getItemByBarcode(@Path("barcode") barcode: String): Response<BarcodeResponse>
@@ -38,7 +41,8 @@ interface HomeStockApi {
     @GET("inventory")
     suspend fun getInventory(
         @Query("category_id") categoryId: Long? = null,
-        @Query("low_stock") lowStock: Boolean = false
+        @Query("low_stock") lowStock: Boolean = false,
+        @Query("since") since: String? = null
     ): Response<List<ItemWithInventory>>
 
     @POST("inventory/add")

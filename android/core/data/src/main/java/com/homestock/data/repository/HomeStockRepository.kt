@@ -76,7 +76,7 @@ class HomeStockRepository @Inject constructor(
         }
     }
 
-    suspend fun sync(): SyncState = syncManager.fullSync()
+    suspend fun sync(): SyncState = syncManager.deltaSync()
 
     suspend fun isOnline(): Boolean = syncManager.isOnline()
 

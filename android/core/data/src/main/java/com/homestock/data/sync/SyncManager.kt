@@ -48,19 +48,48 @@ class SyncManager @Inject constructor(
         return cap.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
     }
 
-    suspend fun fullSync(): SyncState = withContext(Dispatchers.IO) {
+    suspend fun deltaSync(): SyncState = withContext(Dispatchers.IO) {
         try {
             pushPendingConsumptions()
-            val categories = remote.getCategories()
+            val since = local.getLastSyncTime()
+            // Delta: only fetch records updated since last sync
+            val categories = remote.getCategories(since)
             local.insertCategories(categories.map {
                 CategoryEntity(it.id, it.name, it.createdAt)
             })
-            val items = remote.getItems()
+            val items = remote.getItems(since)
             local.insertItems(items.map {
                 ItemEntity(it.id, it.barcode, it.name, it.brand, it.categoryId,
                     it.unit, it.threshold, 0, it.createdAt, it.updatedAt)
             })
-            val invList = remote.getInventory(null, false)
+            val invList = remote.getInventory(null, false, since)
+            local.upsertInventories(invList.map { iwi ->
+                InventoryEntity(id = 0, itemId = iwi.id, quantity = iwi.quantity, updatedAt = iwi.updatedAt)
+            })
+            val now = LocalDate.now().format(dateFormatter)
+            local.setLastSyncTime(now)
+            widgetUpdater.onSyncCompleted()
+            SyncState.Success(now)
+        } catch (e: Exception) {
+            // Delta failed, fall back to full sync
+            fullSync()
+        }
+    }
+
+    // Full sync: re-downloads everything (fallback or initial sync)
+    suspend fun fullSync(): SyncState = withContext(Dispatchers.IO) {
+        try {
+            pushPendingConsumptions()
+            val categories = remote.getCategories(null)
+            local.insertCategories(categories.map {
+                CategoryEntity(it.id, it.name, it.createdAt)
+            })
+            val items = remote.getItems(null)
+            local.insertItems(items.map {
+                ItemEntity(it.id, it.barcode, it.name, it.brand, it.categoryId,
+                    it.unit, it.threshold, 0, it.createdAt, it.updatedAt)
+            })
+            val invList = remote.getInventory(null, false, null)
             local.deleteAllInventory()
             invList.forEach { iwi ->
                 local.upsertInventory(InventoryEntity(

@@ -93,7 +93,8 @@ func (h *Handler) RegisterRoutes(r *gin.Engine) {
 // Categories
 
 func (h *Handler) GetCategories(c *gin.Context) {
-	cats, err := h.repo.GetCategories()
+	since := c.Query("since")
+	cats, err := h.repo.GetCategories(since)
 	if err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
 		return
@@ -157,7 +158,8 @@ func (h *Handler) GetItems(c *gin.Context) {
 			catID = &id
 		}
 	}
-	items, err := h.repo.GetItems(catID)
+	since := c.Query("since")
+	items, err := h.repo.GetItems(catID, since)
 	if err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
 		return
@@ -239,8 +241,9 @@ func (h *Handler) GetInventory(c *gin.Context) {
 		}
 	}
 	lowStock := c.Query("low_stock") == "1"
+	since := c.Query("since")
 
-	items, err := h.repo.GetItemsWithInventory(catID, lowStock)
+	items, err := h.repo.GetItemsWithInventory(catID, lowStock, since)
 	if err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
 		return

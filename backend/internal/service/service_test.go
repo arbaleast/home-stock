@@ -114,7 +114,7 @@ func (r *mockRepo) ConsumeInventoryTx(itemID int64, qty float64, recordDate stri
 	return nil
 }
 
-func (r *mockRepo) GetItems(categoryID *int64) ([]model.Item, error) {
+func (r *mockRepo) GetItems(categoryID *int64, since string) ([]model.Item, error) {
 	var items []model.Item
 	for _, i := range r.items {
 		if categoryID == nil || i.CategoryID == *categoryID {
@@ -471,7 +471,7 @@ func (r *testRepo) ConsumeInventoryTx(itemID int64, qty float64, recordDate stri
 	return nil
 }
 
-func (r *testRepo) GetItems(categoryID *int64) ([]model.Item, error) {
+func (r *testRepo) GetItems(categoryID *int64, since string) ([]model.Item, error) {
 	var items []model.Item
 	for _, v := range r.data {
 		if i, ok := v.(*model.Item); ok {

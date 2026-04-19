@@ -100,6 +100,9 @@ interface InventoryDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsert(inventory: InventoryEntity)
 
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertAll(inventories: List<InventoryEntity>)
+
     @Query("DELETE FROM inventory WHERE itemId = :itemId")
     suspend fun deleteByItemId(itemId: Long)
 

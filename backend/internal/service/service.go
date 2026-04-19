@@ -91,7 +91,7 @@ func (s *Service) ConsumeInventory(req model.ConsumeRequest) error {
 
 // Forecast calculates estimated empty date per item using simple exponential smoothing
 func (s *Service) Forecast(days int) (*model.ForecastResponse, error) {
-	items, err := s.repo.GetItems(nil)
+	items, err := s.repo.GetItems(nil, "")
 	if err != nil {
 		return nil, err
 	}

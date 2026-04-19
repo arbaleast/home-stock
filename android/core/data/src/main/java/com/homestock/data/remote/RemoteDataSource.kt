@@ -25,7 +25,7 @@ class RemoteDataSource @Inject constructor(
         if (resp.isSuccessful) Unit else throw Exception("删除品类失败: ${resp.code()}")
     }
 
-    suspend fun getCategories(): List<Category> = api.getCategories().body() ?: emptyList()
+    suspend fun getCategories(since: String? = null): List<Category> = api.getCategories(since).body() ?: emptyList()
 
     // --- Item ---
     suspend fun createItem(req: CreateItemRequest): Result<Item> = safeApi {
@@ -33,11 +33,11 @@ class RemoteDataSource @Inject constructor(
         if (resp.isSuccessful) resp.body()!! else throw Exception("创建商品失败: ${resp.code()}")
     }
 
-    suspend fun getItems(): List<Item> = api.getItems().body() ?: emptyList()
+    suspend fun getItems(since: String? = null): List<Item> = api.getItems(since = since).body() ?: emptyList()
 
     // --- Inventory ---
-    suspend fun getInventory(itemId: Long?, withZero: Boolean): List<ItemWithInventory> {
-        val resp = api.getInventory(itemId, withZero)
+    suspend fun getInventory(itemId: Long?, withZero: Boolean, since: String? = null): List<ItemWithInventory> {
+        val resp = api.getInventory(itemId, withZero, since)
         return if (resp.isSuccessful) resp.body() ?: emptyList() else emptyList()
     }
 
