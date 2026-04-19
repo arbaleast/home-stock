@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="screen_inventory">库存</string>
+    <string name="nav_history">历史</string>
+    <string name="refresh">刷新</string>
+    <string name="inventory_low_stock_only">仅低库存</string>
+    <string name="inventory_search_hint">搜索商品名称或条码</string>
+    <string name="clear">清除</string>
+    <string name="view">查看</string>
+    <string name="inventory_low_stock_count">有 %1$d 个商品库存不足</string>
+</resources>

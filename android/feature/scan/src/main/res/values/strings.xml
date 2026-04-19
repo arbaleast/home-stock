@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ScanScreen -->
+    <string name="scan_guide_text">将条码对准扫描框</string>
+    <string name="scan_guide_subtext">或点击右侧按钮识别商品</string>
+    <string name="scan_permission_required">需要相机权限来扫描条码</string>
+    <string name="grant_permission">授权</string>
+    <string name="identify_item">识别物品</string>
+    <string name="take_photo_recognize">拍照识别文字</string>
+    <string name="scan_result">扫描结果</string>
+    <string name="current_stock">当前库存: %1$s %2$s</string>
+    <string name="quantity">数量</string>
+    <string name="consume">消耗</string>
+    <string name="stock_in">入库</string>
+    <string name="continue_scanning">继续扫描</string>
+    <string name="product_identified">商品识别</string>
+    <string name="add_to_stock">添加到库存</string>
+    <string name="cancel">取消</string>
+    <string name="add">添加</string>
+    <string name="select_category">选择商品类别</string>
+    <string name="recognized_text">识别到的文字：</string>
+    <string name="select_category_hint">点击选择商品类别（可手动输入名称）</string>
+    <string name="stock_in_success">入库成功！</string>
+    <string name="consume_success">消耗成功！</string>
+    <string name="product_not_registered">商品未注册</string>
+    <string name="please_register_first">请先在"添加商品"页面注册此商品</string>
+
+    <!-- OcrCaptureScreen -->
+    <string name="take_photo">拍照识别</string>
+    <string name="camera_permission_required">需要相机权限来识别商品文字</string>
+    <string name="point_at_packaging">将商品包装文字对准镜头</string>
+    <string name="auto_recognize_info">自动识别品名、品牌、保质期</string>
+    <string name="recognition_result">识别结果</string>
+    <string name="product_name">品名</string>
+    <string name="brand">品牌</string>
+    <string name="category">品类</string>
+    <string name="unit">单位</string>
+    <string name="expiry_days">保质期</string>
+    <string name="not_recognized">未识别</string>
+    <string name="will_jump_to_add">确认后将跳转至添加商品页面</string>
+    <string name="close">关闭</string>
+    <string name="no_text_recognized">未识别到文字，请确保商品包装文字清晰可见</string>
+    <string name="recognition_failed">识别失败: %1$s</string>
+    <string name="cannot_get_image">无法获取图像</string>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="screen_shopping_list">采购清单</string>
+    <string name="refresh">刷新</string>
+    <string name="error_retry">重试</string>
+    <string name="shopping_empty">暂无待采购商品</string>
+    <string name="shopping_priority_high">紧急</string>
+    <string name="shopping_priority_medium">普通</string>
+    <string name="shopping_priority_low">低</string>
+    <string name="shopping_stock">库存: %1$.1f%2$s</string>
+    <string name="shopping_recommend">建议采购: %1$.1f%2$s</string>
+    <string name="shopping_days_left">约%1$d天用完</string>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="screen_stats">统计面板</string>
+    <string name="stats_monthly">月度</string>
+    <string name="stats_category">类目</string>
+    <string name="stats_top">TOP</string>
+    <string name="stats_consumed">消耗</string>
+    <string name="stats_added">入库</string>
+    <string name="refresh">刷新</string>
+    <string name="error_retry">重试</string>
+    <string name="screen_empty">暂无数据</string>
+</resources>

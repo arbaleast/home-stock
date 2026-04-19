@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- AddItemScreen -->
+    <string name="add_item_submit">添加商品</string>
+    <string name="add_item_mode_single">单个添加</string>
+    <string name="add_item_expiry_days">保质期(天)</string>
+    <string name="nav_batch_import">批量导入</string>
+    <string name="nav_scan">扫码</string>
+    <string name="batch_import_submit">批量导入</string>
+    <string name="cancel">取消</string>
+    <string name="screen_batch_import">批量导入商品</string>
+
+    <!-- BatchImportScreen -->
+    <string name="result_import">导入结果</string>
+    <string name="result_success">导入成功: %1$d</string>
+    <string name="result_skip">跳过: %1$d</string>
+    <string name="btn_add_row">添加一行</string>
+    <string name="add_item_barcode">条码 *</string>
+    <string name="add_item_name">商品名称 *</string>
+    <string name="add_item_brand">品牌</string>
+    <string name="add_item_category">品类 *</string>
+    <string name="add_item_unit">单位 *</string>
+    <string name="add_item_threshold">预警阈值 *</string>
+    <string name="batch_import_item_index">商品 %1$d</string>
+    <string name="delete">删除</string>
+</resources>

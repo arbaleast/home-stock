@@ -1,0 +1,29 @@
+{
+  "products": [
+    {"barcode": "69012345", "name": "可口可乐", "brand": "可口可乐", "category": "饮料", "unit": "瓶", "expiry_days": 365, "common_names": ["可乐", "可口可乐汽水"]},
+    {"barcode": "69178780", "name": "农夫山泉", "brand": "农夫山泉", "category": "饮料", "unit": "瓶", "expiry_days": 730, "common_names": ["矿泉水", "瓶装水"]},
+    {"barcode": "69202317", "name": "康师傅方便面", "brand": "康师傅", "category": "食品", "unit": "袋", "expiry_days": 365, "common_names": ["泡面", "方便面"]},
+    {"barcode": "69024302", "name": "伊利纯牛奶", "brand": "伊利", "category": "乳制品", "unit": "盒", "expiry_days": 180, "common_names": ["牛奶", "纯牛奶", "伊利牛奶"]},
+    {"barcode": "69234565", "name": "农夫山泉2", "brand": "农夫山泉", "category": "饮料", "unit": "瓶", "expiry_days": 730, "common_names": ["矿泉水", "瓶装水"]},
+    {"barcode": "69547638", "name": "蒙牛特仑苏", "brand": "蒙牛", "category": "乳制品", "unit": "盒", "expiry_days": 180, "common_names": ["牛奶", "纯牛奶"]},
+    {"barcode": "69369643", "name": "娃哈哈纯净水", "brand": "娃哈哈", "category": "饮料", "unit": "瓶", "expiry_days": 730, "common_names": ["矿泉水", "纯净水"]},
+    {"barcode": "69104088", "name": "旺旺雪饼", "brand": "旺旺", "category": "食品", "unit": "袋", "expiry_days": 365, "common_names": ["雪饼", "仙贝"]},
+    {"barcode": "69091501", "name": "奥利奥饼干", "brand": "亿滋", "category": "食品", "unit": "盒", "expiry_days": 365, "common_names": ["巧克力饼干", "奥利奥"]},
+    {"barcode": "69247595", "name": "王老吉凉茶", "brand": "王老吉", "category": "饮料", "unit": "罐", "expiry_days": 730, "common_names": ["凉茶", "加多宝"]},
+    {"barcode": "69125280", "name": "海天酱油", "brand": "海天", "category": "调味品", "unit": "瓶", "expiry_days": 730, "common_names": ["酱油", "生抽"]},
+    {"barcode": "69378563", "name": "金龙鱼食用油", "brand": "金龙鱼", "category": "调味品", "unit": "瓶", "expiry_days": 540, "common_names": ["食用油", "调和油"]},
+    {"barcode": "69234567", "name": "农夫山泉1", "brand": "农夫山泉", "category": "饮料", "unit": "瓶", "expiry_days": 730, "common_names": ["矿泉水", "瓶装水"]},
+    {"barcode": "69456102", "name": "维达纸巾", "brand": "维达", "category": "日用品", "unit": "包", "expiry_days": 1095, "common_names": ["纸巾", "卫生纸"]},
+    {"barcode": "69567890", "name": "飘柔洗发水", "brand": "飘柔", "category": "日用品", "unit": "瓶", "expiry_days": 1095, "common_names": ["洗发水", "洗发露"]},
+    {"barcode": "69203045", "name": "康师傅冰红茶", "brand": "康师傅", "category": "饮料", "unit": "瓶", "expiry_days": 365, "common_names": ["冰红茶", "红茶饮料"]},
+    {"barcode": "69302052", "name": "蒙牛酸酸乳", "brand": "蒙牛", "category": "乳制品", "unit": "盒", "expiry_days": 180, "common_names": ["酸奶", "乳饮料"]},
+    {"barcode": "69161680", "name": "汰渍洗衣粉", "brand": "汰渍", "category": "日用品", "unit": "袋", "expiry_days": 1095, "common_names": ["洗衣粉", "洗涤剂"]},
+    {"barcode": "69401520", "name": "桂格麦片", "brand": "桂格", "category": "食品", "unit": "袋", "expiry_days": 365, "common_names": ["麦片", "早餐麦片"]},
+    {"barcode": "69211658", "name": "青岛啤酒", "brand": "青岛啤酒", "category": "酒类", "unit": "瓶", "expiry_days": 365, "common_names": ["啤酒", "青啤"]},
+    {"barcode": "69382345", "name": "哇哈哈AD钙奶", "brand": "娃哈哈", "category": "乳制品", "unit": "瓶", "expiry_days": 180, "common_names": ["AD钙奶", "乳饮料"]},
+    {"barcode": "69543210", "name": "三只松鼠坚果", "brand": "三只松鼠", "category": "食品", "unit": "袋", "expiry_days": 270, "common_names": ["坚果", "零食"]},
+    {"barcode": "69202020", "name": "雪碧", "brand": "雪碧", "category": "饮料", "unit": "瓶", "expiry_days": 365, "common_names": ["柠檬汽水", "汽水"]},
+    {"barcode": "69333333", "name": "百岁山", "brand": "百岁山", "category": "饮料", "unit": "瓶", "expiry_days": 730, "common_names": ["矿泉水", "瓶装水"]},
+    {"barcode": "69252525", "name": "芬达", "brand": "芬达", "category": "饮料", "unit": "瓶", "expiry_days": 365, "common_names": ["橙味汽水", "汽水"]}
+  ]
+}

@@ -1,0 +1,16 @@
+-- Merging decision tree log ---
+manifest
+ADDED from /vol1/1000/projects/home-stock/android/core/data/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest5614600834334016807.xml:2:13-83
+INJECTED from /vol1/1000/projects/home-stock/android/core/data/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest5614600834334016807.xml:2:13-83
+	package
+		INJECTED from /vol1/1000/projects/home-stock/android/core/data/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest5614600834334016807.xml
+	xmlns:android
+		ADDED from /vol1/1000/projects/home-stock/android/core/data/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest5614600834334016807.xml:2:23-81
+uses-sdk
+INJECTED from /vol1/1000/projects/home-stock/android/core/data/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest5614600834334016807.xml reason: use-sdk injection requested
+INJECTED from /vol1/1000/projects/home-stock/android/core/data/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest5614600834334016807.xml
+INJECTED from /vol1/1000/projects/home-stock/android/core/data/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest5614600834334016807.xml
+	android:targetSdkVersion
+		INJECTED from /vol1/1000/projects/home-stock/android/core/data/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest5614600834334016807.xml
+	android:minSdkVersion
+		INJECTED from /vol1/1000/projects/home-stock/android/core/data/build/intermediates/tmp/ProcessLibraryManifest/debug/tempAndroidManifest5614600834334016807.xml

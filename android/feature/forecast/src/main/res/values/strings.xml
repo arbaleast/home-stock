@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ForecastScreen -->
+    <string name="screen_forecast">消耗预测</string>
+    <string name="forecast_status_critical">严重不足</string>
+    <string name="forecast_status_warning">即将用完</string>
+    <string name="forecast_status_normal">充足</string>
+    <string name="forecast_status_insufficient_data">数据不足</string>
+    <string name="forecast_status_infinite">长期未消耗</string>
+    <string name="forecast_daily_consume">日均消耗: %1$s</string>
+    <string name="forecast_est_empty">预计 %1$s 用完</string>
+    <string name="forecast_remaining">剩余 %1$d</string>
+    <string name="error_unknown">未知错误</string>
+    <string name="error_retry">重试</string>
+    <string name="screen_empty">暂无数据</string>
+</resources>

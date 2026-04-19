@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<baseline version="1.0">
+    <file name="src/main/java/com/homestock/feature/shopping/ui/screens/shopping/ShoppingListScreen.kt">
+        <error line="3" column="1" source="import-ordering" />
+        <error line="4" column="1" source="no-wildcard-imports" />
+        <error line="8" column="1" source="no-wildcard-imports" />
+        <error line="9" column="1" source="no-wildcard-imports" />
+        <error line="71" column="1" source="max-line-length" />
+        <error line="86" column="1" source="max-line-length" />
+        <error line="86" column="13" source="argument-list-wrapping" />
+        <error line="86" column="94" source="argument-list-wrapping" />
+        <error line="86" column="139" source="argument-list-wrapping" />
+        <error line="86" column="143" source="argument-list-wrapping" />
+        <error line="86" column="144" source="argument-list-wrapping" />
+        <error line="110" column="1" source="max-line-length" />
+        <error line="114" column="1" source="max-line-length" />
+        <error line="114" column="85" source="argument-list-wrapping" />
+        <error line="114" column="121" source="argument-list-wrapping" />
+        <error line="117" column="1" source="max-line-length" />
+        <error line="117" column="118" source="argument-list-wrapping" />
+        <error line="117" column="133" source="argument-list-wrapping" />
+        <error line="117" column="156" source="argument-list-wrapping" />
+        <error line="117" column="157" source="argument-list-wrapping" />
+        <error line="147" column="1" source="max-line-length" />
+        <error line="147" column="22" source="argument-list-wrapping" />
+        <error line="147" column="33" source="argument-list-wrapping" />
+        <error line="147" column="79" source="argument-list-wrapping" />
+        <error line="147" column="109" source="argument-list-wrapping" />
+        <error line="147" column="136" source="argument-list-wrapping" />
+        <error line="147" column="138" source="argument-list-wrapping" />
+        <error line="147" column="139" source="argument-list-wrapping" />
+        <error line="151" column="1" source="max-line-length" />
+        <error line="151" column="66" source="argument-list-wrapping" />
+        <error line="151" column="118" source="argument-list-wrapping" />
+        <error line="151" column="144" source="argument-list-wrapping" />
+        <error line="162" column="1" source="max-line-length" />
+        <error line="162" column="26" source="argument-list-wrapping" />
+        <error line="162" column="95" source="argument-list-wrapping" />
+        <error line="162" column="139" source="argument-list-wrapping" />
+        <error line="162" column="157" source="argument-list-wrapping" />
+        <error line="163" column="1" source="max-line-length" />
+        <error line="163" column="26" source="argument-list-wrapping" />
+        <error line="163" column="103" source="argument-list-wrapping" />
+        <error line="163" column="148" source="argument-list-wrapping" />
+        <error line="163" column="178" source="argument-list-wrapping" />
+        <error line="163" column="199" source="argument-list-wrapping" />
+        <error line="166" column="1" source="max-line-length" />
+        <error line="166" column="26" source="argument-list-wrapping" />
+        <error line="166" column="64" source="argument-list-wrapping" />
+        <error line="166" column="110" source="argument-list-wrapping" />
+        <error line="166" column="140" source="argument-list-wrapping" />
+        <error line="166" column="161" source="argument-list-wrapping" />
+        <error line="167" column="1" source="max-line-length" />
+        <error line="167" column="26" source="argument-list-wrapping" />
+        <error line="167" column="92" source="argument-list-wrapping" />
+        <error line="167" column="137" source="argument-list-wrapping" />
+        <error line="167" column="155" source="argument-list-wrapping" />
+    </file>
+</baseline>

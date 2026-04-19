@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="screen_history_title">消耗记录</string>
+    <string name="history_start">开始日期</string>
+    <string name="history_end">结束日期</string>
+    <string name="history_to">至</string>
+    <string name="refresh">刷新</string>
+    <string name="error_retry">重试</string>
+    <string name="screen_empty">暂无数据</string>
+</resources>

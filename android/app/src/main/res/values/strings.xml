@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">HomeStock</string>
+    <!-- Navigation -->
+    <string name="nav_inventory">库存</string>
+    <string name="nav_scan">扫码</string>
+    <string name="nav_forecast">预测</string>
+    <string name="nav_add_item">添加</string>
+    <string name="nav_settings">设置</string>
+    <string name="nav_category">品类</string>
+    <string name="nav_history">历史</string>
+    <string name="nav_stats">统计</string>
+    <string name="nav_shopping_list">采购</string>
+    <string name="nav_batch_import">批量导入</string>
+    <!-- Settings -->
+    <string name="settings_server_url">服务器地址</string>
+    <string name="settings_language">语言</string>
+    <!-- AddItem -->
+    <string name="add_item_barcode">条码 *</string>
+    <string name="add_item_name">商品名称 *</string>
+    <string name="add_item_brand">品牌</string>
+    <string name="add_item_category">品类 *</string>
+    <string name="add_item_unit">单位 *</string>
+    <string name="add_item_default_unit">件</string>
+    <string name="add_item_stock_threshold">库存阈值</string>
+    <string name="add_item_expiry_days">保质期(天)</string>
+    <string name="add_item_threshold">预警阈值 *</string>
+    <string name="add_item_submit">添加商品</string>
+    <string name="add_item_success">添加成功！</string>
+    <string name="add_item_required">请填写必填项</string>
+    <!-- Batch import -->
+    <string name="batch_import_json">JSON</string>
+    <string name="batch_import_hint">[{"barcode":"1","name":"商品","category_id":1,"unit":"瓶","threshold":2}]</string>
+    <string name="batch_import_submit">批量导入</string>
+    <string name="batch_import_success">导入成功: %1$d 条, 跳过: %2$d 条</string>
+    <string name="batch_import_error">请输入JSON</string>
+    <!-- Stats -->
+    <string name="stats_monthly">月度</string>
+    <string name="stats_category">类目</string>
+    <string name="stats_top">TOP</string>
+    <string name="stats_consumed">消耗</string>
+    <string name="stats_added">入库</string>
+    <!-- Shopping list -->
+    <string name="shopping_empty">暂无待采购商品</string>
+    <string name="shopping_priority_high">紧急</string>
+    <string name="shopping_priority_medium">普通</string>
+    <string name="shopping_priority_low">低</string>
+    <string name="shopping_stock">库存: %1$.1f%2$s</string>
+    <string name="shopping_recommend">建议采购: %1$.1f%2$s</string>
+    <string name="shopping_days_left">约%1$d天用完</string>
+    <!-- Settings menu -->
+    <string name="settings_stats_panel">统计面板</string>
+    <string name="settings_stats_panel_desc">月度趋势/类目占比/TOP消耗</string>
+    <string name="settings_shopping_list">采购清单</string>
+    <string name="settings_shopping_list_desc">智能推荐采购项</string>
+    <string name="settings_batch_import">批量导入</string>
+    <string name="settings_batch_import_desc">批量新增商品</string>
+    <!-- Screen titles -->
+    <string name="screen_inventory">库存</string>
+    <string name="screen_category">品类管理</string>
+    <string name="screen_history">历史记录</string>
+    <string name="screen_history_title">变动历史</string>
+    <string name="screen_stats">统计面板</string>
+    <string name="screen_shopping_list">采购清单</string>
+    <string name="screen_batch_import">批量导入商品</string>
+    <string name="result_import">导入结果</string>
+    <string name="result_success">导入成功: %1$d</string>
+    <string name="result_skip">跳过: %1$d</string>
+    <string name="btn_confirm">确定</string>
+    <string name="btn_add_row">添加一行</string>
+    <string name="btn_import">导入</string>
+    <string name="batch_import_item_index">商品 %1$d</string>
+    <string name="batch_import_error_minimum">请至少填写一条完整商品信息</string>
+    <string name="batch_import_error_item">错误: %1$s</string>
+    <string name="screen_empty">暂无数据</string>
+    <string name="screen_no_items">暂无待采购商品</string>
+    <!-- General -->
+    <string name="error_network">网络错误</string>
+    <string name="error_retry">重试</string>
+    <string name="loading">加载中...</string>
+    <string name="confirm">确认</string>
+    <string name="cancel">取消</string>
+    <string name="save">保存</string>
+    <string name="delete">删除</string>
+    <string name="back">返回</string>
+    <!-- Forecast -->
+    <string name="screen_forecast">消耗预测</string>
+    <string name="forecast_status_critical">严重不足</string>
+    <string name="forecast_status_warning">即将用完</string>
+    <string name="forecast_status_normal">充足</string>
+    <string name="forecast_status_insufficient_data">数据不足</string>
+    <string name="forecast_status_infinite">长期未消耗</string>
+    <string name="error_unknown">未知错误</string>
+    <string name="forecast_daily_consume">日均消耗: %1$s</string>
+    <string name="forecast_est_empty">预计 %1$s 用完</string>
+    <string name="forecast_remaining">剩余 %1$d</string>
+    <string name="notification_consumption_title_critical">🔴 %1$d 个物品即将用完！</string>
+    <string name="notification_consumption_title_warning">🟠 %1$d 个物品库存不足</string>
+    <string name="notification_consumption_summary">%1$d 个物品需要注意</string>
+    <!-- History -->
+    <string name="history_start">开始</string>
+    <string name="history_to">至</string>
+    <string name="history_end">结束</string>
+    <string name="history_query">查询</string>
+    <!-- AddItem -->
+    <string name="add_item_default_unit_bottle">瓶</string>
+    <string name="add_item_fail">添加失败</string>
+    <string name="import_fail">导入失败</string>
+    <string name="add_item_mode_single">单个添加</string>
+    <!-- Inventory -->
+    <string name="inventory_low_stock_only">仅低库存</string>
+    <string name="inventory_search_hint">搜索商品名称或条码</string>
+    <string name="clear">清除</string>
+    <string name="view">查看</string>
+    <string name="inventory_no_match">未找到匹配商品</string>
+    <string name="inventory_low_stock">低库存</string>
+    <string name="inventory_low_stock_count">有 %1$d 个商品库存不足</string>
+    <string name="refresh">刷新</string>
+    <!-- Update -->
+    <string name="settings_check_update">检查更新</string>
+    <string name="settings_checking">检查中...</string>
+    <string name="update_available">发现新版本</string>
+    <string name="update_message">最新版本: %1$s，当前版本: %2$s</string>
+    <string name="update_download">下载更新</string>
+    <string name="update_later">稍后</string>
+</resources>

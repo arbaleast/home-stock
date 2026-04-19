@@ -1,0 +1,14 @@
+root = true
+
+[*.{kt,kts}]
+ktlint_code_style = android
+max_line_length = 120
+indent_size = 4
+indent_style = space
+
+# Compose files use wildcard imports heavily — disable
+[*.kt]
+ktlint_no_wildcard_imports = disabled
+
+[*.gradle.kts]
+max_line_length = off
