@@ -9,4 +9,5 @@
     android:resizeMode="horizontal|vertical"
     android:widgetCategory="home_screen"
     android:previewLayout="@layout/widget_stock"
-    android:description="@string/widget_description" />
+    android:description="@string/widget_description"
+    android:configure="com.homestock.widget.WidgetConfigActivity" />

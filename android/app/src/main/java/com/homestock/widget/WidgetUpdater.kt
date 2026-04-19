@@ -61,9 +61,9 @@ class WidgetUpdater @Inject constructor(
             val lowStockItems: List<ItemWithInventoryEntity> = inventoryDao.getLowStock().first()
             val count = lowStockItems.size
 
-            // Build top items string (name|quantity|threshold|||...)
+            // Build top items string (itemId|name|quantity|threshold|||...)
             val topItemsStr = lowStockItems.take(5).joinToString("|||") { item ->
-                "${item.item.name}|${item.quantity.toInt()}|${item.item.threshold}"
+                "${item.item.id}|${item.item.name}|${item.quantity.toInt()}|${item.item.threshold}"
             }
 
             val now = LocalDateTime.now().format(dateFormatter)
