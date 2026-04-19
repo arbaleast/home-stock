@@ -11,7 +11,7 @@ androidx-activity = "1.8.1"
 androidx-appcompat = "1.6.1"
 androidx-arch-testing = "2.2.0"
 androidx-camera = "1.3.0"
-androidx-compose-bom = "2023.10.01"
+androidx-compose-bom = "2024.02.00"
 androidx-core = "1.12.0"
 androidx-datastore = "1.0.0"
 androidx-hilt = "1.2.0"
@@ -83,6 +83,7 @@ accompanist-permissions = { module = "com.google.accompanist:accompanist-permiss
 # Hilt
 hilt-android = { module = "com.google.dagger:hilt-android", version.ref = "hilt" }
 hilt-android-compiler = { module = "com.google.dagger:hilt-android-compiler", version.ref = "hilt" }
+hilt-android-testing = { module = "com.google.dagger:hilt-android-testing", version.ref = "hilt" }
 
 # Networking
 retrofit = { module = "com.squareup.retrofit2:retrofit", version.ref = "retrofit" }

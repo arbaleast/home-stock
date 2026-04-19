@@ -4,7 +4,9 @@ import android.content.Context
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.stringPreferencesKey
+import com.homestock.feature.settings.ui.screens.log.LogStore
 import com.homestock.data.api.HomeStockApi
+import com.homestock.data.UpdateService
 import com.homestock.data.local.AppDatabase
 import com.homestock.data.local.LocalDataSource
 import com.homestock.data.remote.RemoteDataSource
@@ -70,23 +72,23 @@ object NetworkModule {
         val urlInterceptor = Interceptor { chain ->
             val originalRequest = chain.request()
             val serverUrl = resolveServerUrl(dataStore)
-            android.util.Log.d("HomeStock", "resolveServerUrl -> $serverUrl")
-            val basePath = serverUrl.removePrefix("http://").removePrefix("https://").substringAfter("/")
-            val pathSegments = originalRequest.url.encodedPathSegments
-            android.util.Log.d("HomeStock", "basePath=$basePath pathSegments=$pathSegments")
+            LogStore.d("Network", "resolveServerUrl -> $serverUrl")
             val javaUrl = URL(serverUrl)
+            val basePath = javaUrl.path ?: "/"
+            val pathSegments = originalRequest.url.encodedPathSegments
+            LogStore.d("Network", "basePath=$basePath pathSegments=$pathSegments")
             val host = javaUrl.host ?: serverUrl
             val port = if (javaUrl.port == -1) 8084 else javaUrl.port
-            android.util.Log.d("HomeStock", "host=$host port=$port")
+            LogStore.d("Network", "host=$host port=$port")
             val newUrlBuilder = HttpUrl.Builder()
                 .scheme("http")
                 .host(host)
                 .port(port)
-                .encodedPath("/$basePath")
+                .encodedPath(basePath)
             pathSegments.forEach { segment -> newUrlBuilder.addEncodedPathSegment(segment) }
             originalRequest.url.query?.let { newUrlBuilder.query(it) }
             val newUrl = newUrlBuilder.build()
-            android.util.Log.d("HomeStock", "URL rewrite: ${originalRequest.url} -> $newUrl")
+            LogStore.d("Network", "URL rewrite: ${originalRequest.url} -> $newUrl")
             chain.proceed(originalRequest.newBuilder().url(newUrl).build())
         }
         return OkHttpClient.Builder()
@@ -101,9 +103,11 @@ object NetworkModule {
         val prefs = runBlocking { dataStore.data.first() }
         val urlString = prefs[stringPreferencesKey("server_url")] ?: "http://10.0.2.2:8084"
         val noScheme = urlString.removePrefix("http://").removePrefix("https://")
-        val cleanHost = noScheme.substringBefore(":").substringBefore("/")
-        val port = noScheme.substringAfter(":", "8084").substringBefore("/")
-        return "http://$cleanHost:$port/api/v1"
+        val hostAndPort = noScheme.substringBefore("/").substringBefore("?")
+        val urlPath = noScheme.removePrefix(hostAndPort)
+        // If user provided a path (e.g. /api/v1), use it; otherwise default to /api/v1
+        val basePath = if (urlPath.isNotEmpty()) urlPath else "/api/v1"
+        return "http://$hostAndPort$basePath"
     }
 
     @Provides

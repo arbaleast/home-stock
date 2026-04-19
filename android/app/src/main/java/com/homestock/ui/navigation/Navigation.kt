@@ -117,7 +117,7 @@ fun HomeStockNavigation() {
                 bottomNavItems.forEach { screen ->
                     val selected = currentDestination?.hierarchy?.any { it.route == screen.route } == true
                     NavigationBarItem(
-                        icon = { Icon(screen.icon, contentDescription = null) },
+                        icon = { Icon(screen.icon, contentDescription = screen.route) },
                         label = { Text(stringResource(screen.titleResId)) },
                         selected = selected,
                         onClick = {

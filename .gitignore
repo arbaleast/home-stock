@@ -2,8 +2,7 @@
 android/.gradle/
 android/build/
 android/app/build/
-android/*/build/
-android/feature/*/build/
+android/**/build/
 android/app/*.apk
 android/app/*.aab
 android/gradle.properties.local

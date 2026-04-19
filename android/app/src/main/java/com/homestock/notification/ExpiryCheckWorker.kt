@@ -5,6 +5,7 @@ import androidx.hilt.work.HiltWorker
 import androidx.work.*
 import com.homestock.data.api.HomeStockApi
 import com.homestock.data.local.AppDatabase
+import com.homestock.data.model.ForecastItem
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
 import java.util.concurrent.TimeUnit
@@ -52,13 +53,40 @@ class ExpiryCheckWorker @AssistedInject constructor(
         }
 
         try {
-            // Check consumption forecast alerts
+            // Check low stock alerts via inventory endpoint (quantity <= threshold)
+            val inventoryResp = api.getInventory(lowStock = true)
+            if (inventoryResp.isSuccessful) {
+                val items = inventoryResp.body() ?: emptyList()
+                if (items.isNotEmpty()) {
+                    // Adapt to ForecastItem for reuse of existing notification
+                    val forecasts = items.map { item ->
+                        ForecastItem(
+                            itemId = item.id,
+                            name = item.name,
+                            category = "",
+                            status = if (item.quantity <= 0) "critical" else "warning",
+                            daysUntilEmpty = 0,
+                            currentQty = item.quantity,
+                            avgDailyConsume = 0.0,
+                            estimatedEmptyDate = null
+                        )
+                    }
+                    notificationHelper.showConsumptionNotification(forecasts)
+                }
+            }
+        } catch (_: Exception) {
+            // Low stock check failed, skip
+        }
+
+        try {
+            // Check consumption forecast via forecast endpoint (days until empty)
             val forecastResp = api.getForecast(30)
             if (forecastResp.isSuccessful) {
-                val forecasts = forecastResp.body()?.forecasts ?: emptyList()
-                val alertForecasts = forecasts.filter { it.status == "critical" || it.status == "warning" }
-                if (alertForecasts.isNotEmpty()) {
-                    notificationHelper.showConsumptionNotification(alertForecasts)
+                val resp = forecastResp.body()
+                val forecasts = resp?.forecasts?.filter { it.status == "critical" || it.status == "warning" }
+                    ?: emptyList()
+                if (forecasts.isNotEmpty()) {
+                    notificationHelper.showConsumptionNotification(forecasts)
                 }
             }
         } catch (_: Exception) {
