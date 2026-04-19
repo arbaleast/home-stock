@@ -13,4 +13,6 @@
     <string name="error_unknown">未知错误</string>
     <string name="error_retry">重试</string>
     <string name="screen_empty">暂无数据</string>
+    <string name="forecast_insufficient_data">消费数据不足</string>
+    <string name="forecast_insufficient_data_hint">持续使用后会出现预测数据</string>
 </resources>

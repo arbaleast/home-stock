@@ -141,11 +141,11 @@ class AddItemViewModel @Inject constructor(
     }
 
     fun updateThreshold(threshold: Int) {
-        _uiState.value = _uiState.value.copy(threshold = threshold)
+        if (threshold >= 0) _uiState.value = _uiState.value.copy(threshold = threshold)
     }
 
     fun updateExpiryDays(expiryDays: Int) {
-        _uiState.value = _uiState.value.copy(expiryDays = expiryDays)
+        if (expiryDays >= 0) _uiState.value = _uiState.value.copy(expiryDays = expiryDays)
     }
 
     fun toggleScanner() {

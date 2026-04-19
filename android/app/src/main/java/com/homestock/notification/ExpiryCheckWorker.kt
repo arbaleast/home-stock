@@ -39,8 +39,13 @@ class ExpiryCheckWorker @AssistedInject constructor(
             val expiryResp = api.getExpiryAlerts(7)
             if (expiryResp.isSuccessful) {
                 val alerts = expiryResp.body()?.alerts ?: emptyList()
-                val criticalAlerts = alerts.filter { it.status == "expired" || it.status == "critical" }
-                notificationHelper.showExpiryNotification(criticalAlerts)
+                val criticalAlerts = alerts.filter { alert ->
+                    !isAlreadyNotified(ctx, alert.itemId)
+                }.filter { it.status == "expired" || it.status == "critical" }
+                if (criticalAlerts.isNotEmpty()) {
+                    notificationHelper.showExpiryNotification(criticalAlerts)
+                    criticalAlerts.forEach { alert -> markNotified(ctx, alert.itemId) }
+                }
             }
         } catch (_: Exception) {
             // Network error
@@ -52,7 +57,9 @@ class ExpiryCheckWorker @AssistedInject constructor(
             if (forecastResp.isSuccessful) {
                 val forecasts = forecastResp.body()?.forecasts ?: emptyList()
                 val alertForecasts = forecasts.filter { it.status == "critical" || it.status == "warning" }
-                notificationHelper.showConsumptionNotification(alertForecasts)
+                if (alertForecasts.isNotEmpty()) {
+                    notificationHelper.showConsumptionNotification(alertForecasts)
+                }
             }
         } catch (_: Exception) {
             // Forecast check failed, skip
@@ -76,6 +83,9 @@ class ExpiryCheckWorker @AssistedInject constructor(
 
     companion object {
         const val WORK_NAME = "expiry_check"
+        private const val PREFS = "expiry_notified"
+        private const val KEY_PREFIX = "notified_"
+        private const val NOTIFY_INTERVAL_MS = 24 * 60 * 60 * 1000L // 24 hours
 
         fun schedule(context: Context) {
             val constraints = Constraints.Builder()
@@ -106,6 +116,32 @@ class ExpiryCheckWorker @AssistedInject constructor(
                 )
                 .build()
             WorkManager.getInstance(context).enqueue(request)
+        }
+
+        /**
+         * Check if item was already notified within the last 24 hours.
+         * Returns true if should skip notification (already notified recently).
+         */
+        fun isAlreadyNotified(context: Context, itemId: Long): Boolean {
+            val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            val timestamp = prefs.getLong("$KEY_PREFIX$itemId", 0L)
+            val now = System.currentTimeMillis()
+            if (timestamp > 0 && now - timestamp < NOTIFY_INTERVAL_MS) {
+                return true
+            }
+            // Clean up stale entry
+            if (timestamp > 0) prefs.edit().remove("$KEY_PREFIX$itemId").apply()
+            return false
+        }
+
+        /**
+         * Record that an item was notified now.
+         */
+        fun markNotified(context: Context, itemId: Long) {
+            context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+                .edit()
+                .putLong("$KEY_PREFIX$itemId", System.currentTimeMillis())
+                .apply()
         }
     }
 }

@@ -12,6 +12,7 @@ import com.homestock.data.UpdateService
 import com.homestock.data.repository.HomeStockRepository
 import com.homestock.data.repository.SettingsRepository
 import com.homestock.ui.navigation.HomeStockNavHost
+import com.homestock.ui.navigation.HomeStockNavigation
 import com.homestock.ui.theme.HomeStockTheme
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.CoroutineScope
@@ -60,7 +61,7 @@ class MainActivity : AppCompatActivity() {
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
                 ) {
-                    HomeStockNavHost()
+                    HomeStockNavigation()
                 }
             }
         }

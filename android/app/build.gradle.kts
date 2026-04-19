@@ -10,6 +10,8 @@ android {
     compileSdk = 34
 
     defaultConfig {
+        versionCode = 6
+        versionName = "1.0.0"
         minSdk = 26
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
@@ -34,6 +36,21 @@ android {
 
     composeOptions {
         kotlinCompilerExtensionVersion = "1.5.5"
+    }
+}
+
+val outputsDir = project.layout.buildDirectory.dir("outputs/apk/debug")
+val copyDebugApk = tasks.register<Copy>("copyDebugApk") {
+    from(outputsDir.map { it.dir("app-debug.apk") })
+    into("/vol1/1000/downloads")
+    doLast {
+        println("APK copied to /vol1/1000/downloads/app-debug.apk")
+    }
+}
+
+afterEvaluate {
+    tasks.named("assembleDebug") {
+        finalizedBy(copyDebugApk)
     }
 }
 
@@ -100,6 +117,12 @@ dependencies {
     testImplementation(libs.junit)
     testImplementation(libs.androidx.test.core)
     testImplementation(libs.robolectric)
+    testImplementation(libs.mockito.kotlin)
+    testImplementation("io.mockk:mockk:1.13.10")
+    androidTestImplementation(platform(libs.androidx.compose.bom))
+    androidTestImplementation(libs.bundles.compose.test)
+    androidTestImplementation(libs.androidx.test.ext.junit)
+    androidTestImplementation(libs.androidx.test.espresso.core)
 }
 
 ksp {

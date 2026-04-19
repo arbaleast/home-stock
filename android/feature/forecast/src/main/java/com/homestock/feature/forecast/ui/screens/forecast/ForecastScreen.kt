@@ -30,7 +30,8 @@ import javax.inject.Inject
 data class ForecastUiState(
     val forecasts: List<ForecastItem> = emptyList(),
     val isLoading: Boolean = false,
-    val error: String? = null
+    val error: String? = null,
+    val allItemsInsufficientData: Boolean = false // true when forecasts exist but all have insufficient_data status
 )
 
 @HiltViewModel
@@ -50,10 +51,14 @@ class ForecastViewModel @Inject constructor(
             _uiState.value = _uiState.value.copy(isLoading = true, error = null)
             repository.getForecast().collect { result ->
                 if (result.isSuccess) {
+                    val forecasts = result.getOrNull() ?: emptyList()
+                    val allInsufficient = forecasts.isNotEmpty() &&
+                        forecasts.all { it.status == "insufficient_data" || it.status == "infinite" }
                     _uiState.value = _uiState.value.copy(
                         isLoading = false,
-                        forecasts = result.getOrNull() ?: emptyList(),
-                        error = null
+                        forecasts = forecasts,
+                        error = null,
+                        allItemsInsufficientData = allInsufficient
                     )
                 } else {
                     _uiState.value = _uiState.value.copy(
@@ -90,10 +95,28 @@ fun ForecastScreen(
                     Button(onClick = { viewModel.loadForecast() }) { Text(stringResource(R.string.error_retry)) }
                 }
             }
-            uiState.forecasts.isEmpty() -> Box(
+            uiState.forecasts.isEmpty() && !uiState.allItemsInsufficientData -> Box(
                 modifier = Modifier.fillMaxSize(),
                 contentAlignment = Alignment.Center
             ) { Text(stringResource(R.string.screen_empty)) }
+            uiState.allItemsInsufficientData -> Box(
+                modifier = Modifier.fillMaxSize(),
+                contentAlignment = Alignment.Center
+            ) {
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Text(
+                        stringResource(R.string.forecast_insufficient_data),
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Text(
+                        stringResource(R.string.forecast_insufficient_data_hint),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            }
             else -> LazyColumn(
                 modifier = Modifier.fillMaxSize(),
                 contentPadding = PaddingValues(16.dp),

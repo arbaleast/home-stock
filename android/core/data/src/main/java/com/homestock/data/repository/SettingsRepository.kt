@@ -15,7 +15,7 @@ class SettingsRepository @Inject constructor(
     companion object {
         private val SERVER_URL_KEY = stringPreferencesKey("server_url")
         private val LANGUAGE_KEY = stringPreferencesKey("language")
-        const val DEFAULT_URL = "http://10.0.2.2:8084"
+        const val DEFAULT_URL = "http://10.113.45.143:8084"
         const val LANG_ZH = "zh"
         const val LANG_EN = "en"
     }

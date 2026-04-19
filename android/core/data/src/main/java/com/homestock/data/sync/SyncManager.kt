@@ -160,7 +160,11 @@ class SyncManager @Inject constructor(
             recordDate = recordDate, expiryDate = null, createdAt = now, pendingSync = 1
         ))
         if (isOnline()) {
-            try { remote.addInventoryByItem(AddInventoryByItemRequest(itemId = itemId, quantity = quantity, recordDate = recordDate)) } catch (_: Exception) {}
+            try {
+                remote.addInventoryByItem(AddInventoryByItemRequest(itemId = itemId, quantity = quantity, recordDate = recordDate))
+            } catch (e: Exception) {
+                // 网络失败，本地已记录 pendingSync=1，下次 sync() 会自动推送
+            }
         }
         widgetUpdater.onInventoryChanged()
         return Result.success(Unit)
@@ -177,7 +181,11 @@ class SyncManager @Inject constructor(
             recordDate = recordDate, expiryDate = null, createdAt = now, pendingSync = 1
         ))
         if (isOnline()) {
-            try { remote.consumeInventory(ConsumeRequest(itemId = itemId, quantity = quantity, recordDate = recordDate)) } catch (_: Exception) {}
+            try {
+                remote.consumeInventory(ConsumeRequest(itemId = itemId, quantity = quantity, recordDate = recordDate))
+            } catch (e: Exception) {
+                // 网络失败，本地已记录 pendingSync=1，下次 sync() 会自动推送
+            }
         }
         widgetUpdater.onInventoryChanged()
         return Result.success(Unit)
